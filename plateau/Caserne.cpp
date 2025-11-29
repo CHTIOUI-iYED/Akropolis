@@ -1,7 +1,7 @@
 #include "Caserne.h"
 #include <vector>
 
-Caserne::Caserne(int id, bool v) : Quartier(id, v) {}
+//Caserne::Caserne(int id) : Quartier(id) {}
 
 //Caserne::Caserne(const Caserne& q) : Quartier(q) {}
 

@@ -2,7 +2,7 @@
 #include <vector>
 
 
-Habitation::Habitation(int id, bool v) : Quartier(id, v) {
+Habitation::Habitation(int id) : Quartier(id), id_chaine_mere(-1) {
     this->id_chaine_mere = 0 ;
 }
 

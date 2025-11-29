@@ -3,7 +3,7 @@
 #include <set>
 void Joueur::confirmer_emplacement(Chantier& chantier){
 	cite->maj_cite();
-	chantier.maj_chantier();
+	chantier.maj_chantier(*(cite->get_tuile_temporaire()));
 
 }
 void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t) {
@@ -68,7 +68,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
 
 Tuile* Joueur::choisir_tuile(int rang, Chantier& chantier) {
 
-	if (chantier.calculer_cout_tuile_i(rang) > nb_pierres)
+	if (chantier.calculer_cout_piocher_tuile(rang) > nb_pierres)
 		throw JoueurException("Cette tuile est trop chère.");
 	cite->set_tuile_temporaire(chantier.get_tuile(rang));
 }
@@ -80,7 +80,7 @@ void Joueur::maj_score() {
 
         const Coordonnee& coord = tuple.first;
         Hexagone& hex = cite->recherche_hexagone(coord);
-
+        //si c'est une place
         if (hex.get_constru()->get_type_construction() != "Habitation") // a voir, car habitation a aussi une methode est valide qui doit servir. on peut juste mettre a false tout le temps, ainsi le premier if est inutile
         {
             if (hex.get_constru()->est_valide()) {

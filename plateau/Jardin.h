@@ -4,8 +4,7 @@
 
 class Jardin : public Quartier {
 public:
-    Jardin(int id, bool v);
-    //Jardin(const Jardin& q);
+    using Quartier::Quartier;    //Jardin(const Jardin& q);
     //Jardin& operator=(const Jardin& q);
     bool lac(std::vector<Construction*>& voisins);
     std::string get_type_construction() const override;

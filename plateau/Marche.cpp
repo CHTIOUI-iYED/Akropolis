@@ -2,7 +2,7 @@
 #include "Place.h"
 #include <vector>
 
-Marche::Marche(int id, bool v) : Quartier(id, v) {}
+//Marche::Marche(int id, bool v) : Quartier(id, v) {}
 
 //Marche::Marche(const Marche& q) : Quartier(q) {}
 

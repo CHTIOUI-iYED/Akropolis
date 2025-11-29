@@ -12,7 +12,8 @@ void Cite::maj_cite(){
     habitations.clear();
 
 	for (const Coordonnee& c : position_temporaire) {
-		carte.at(c)->set_constru(tuile_temporaire->get_constru(i)); //on maj l'hexagone
+        Construction* constru = tuile_temporaire->get_constru(i);
+		carte.at(c)->set_constru(*constru); //on maj l'hexagone
 		i++;
         //hexagone mis a jour, on met a jour les chaines
         //il faut recalculer toutes les chaines
@@ -75,17 +76,18 @@ void Cite::set_position_temporaire(std::vector<Coordonnee>& c){
 	position_temporaire = c;
 }
 std::vector<Habitation*> Cite::get_hab_voisins(const Coordonnee& c) const {
-	std::vector<Hexagone*> hex_voisins;
-	const auto& voisins = c.get_voisines();
+    std::vector<Habitation*> hab_voisins;
+    const auto& voisins = c.get_voisines();
 
-	for (const Coordonnee& v : voisins) {
-		if ((carte.at(v).get()->get_constru()->get_type_construction() == "Habitation"))
-			hex_voisins.push_back(carte.at(v).get());
-
-	}
-	return hex_voisins;
+    for (const Coordonnee& v : voisins) {
+        auto hex = carte.at(v).get();
+        auto constru = hex->get_constru();
+        if (constru && constru->get_type_construction() == "Habitation") {
+            hab_voisins.push_back(dynamic_cast<Habitation*>(constru));
+        }
+    }
+    return hab_voisins;
 }
-
 
 std::vector<Hexagone*> Cite::get_voisins(const Coordonnee& c) const{
 	std::vector<Hexagone*> hex_voisins;

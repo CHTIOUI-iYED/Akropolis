@@ -4,7 +4,7 @@
 
 class Temple : public Quartier {
 public:
-    Temple(int id, bool v);
+    using Quartier::Quartier;
     //Temple(const Temple& q);
     //Temple& operator=(const Temple& q);
     std::string get_type_construction() const override;

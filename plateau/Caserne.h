@@ -4,7 +4,7 @@
 
 class Caserne : public Quartier {
 public:
-    Caserne(int id, bool v);
+    using Quartier::Quartier;
     //Caserne(const Caserne& q);
     //Caserne& operator=(const Caserne& q);
     std::string get_type_construction() const override;

@@ -30,6 +30,8 @@ public:
     Hexagone& recherche_hexagone(const Coordonnee& c) const;
     void maj_cite();
     void set_tuile_temporaire(Tuile* t);
+    Tuile* get_tuile_temporaire() const { return tuile_temporaire; }
+
     const std::vector<Coordonnee>& get_position_temporaire() const { return position_temporaire; }
     void set_position_temporaire(std::vector<Coordonnee>& t);
     std::vector<Hexagone*> get_voisins(const Coordonnee& c) const; 

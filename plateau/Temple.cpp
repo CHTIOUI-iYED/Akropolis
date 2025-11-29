@@ -1,7 +1,7 @@
 #include "Temple.h"
 #include <vector>
 
-Temple::Temple(int id, bool v) : Quartier(id, v) {}
+//Temple::Temple(int id, bool v) : Quartier(id, v) {}
 
 //Temple::Temple(const Temple& q) : Quartier(q) {}
 

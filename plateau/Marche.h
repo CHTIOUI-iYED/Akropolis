@@ -3,7 +3,7 @@
 #include <vector>
 class Marche : public Quartier {
 public:
-    Marche(int id, bool v);
+    using Quartier::Quartier;
     //Marche(const Marche& q);
     //Marche& operator=(const Marche& q);
     std::string get_type_construction() const override;

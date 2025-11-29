@@ -7,7 +7,7 @@ private:
     int id_chaine_mere;
 public:
  
-    Habitation(int id, bool v);
+    Habitation(int id);
     //Habitation(const Habitation& q);
     //Habitation& operator=(const Habitation& q);
     bool habitation_voisine(std::vector<Construction*>& voisins) const;

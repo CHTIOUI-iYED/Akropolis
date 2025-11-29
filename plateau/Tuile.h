@@ -1,27 +1,48 @@
 #pragma once
 #include "../abstract/Construction.h"
 
+#pragma once
+#include "../abstract/Construction.h"
+#include <vector>
+enum class TypeConstruction {
+    K,
+    J,
+    M,
+    C,
+    T,
+    H,
+    PB,
+    PV,
+    PR,
+    PJ,
+    PP
+};
+
+
 class Tuile {
 private:
-    Construction* construction;
+    int id_tuile;
+    std::vector<Construction*> agencement;
+    Construction* creerConstruction(TypeConstruction t);
 public:
-    Construction& get_constru(int id);
+    void afficher_tuile();
+    void rotation_tuile(int nb_rota);
+    int get_id() const { return id_tuile; }
+    bool operator==(const Tuile& autre) const;
+    Construction* get_constru(int rang) { return agencement[rang]; }
+    Tuile(int id, TypeConstruction t1, TypeConstruction t2, TypeConstruction t3) :id_tuile(id) 
+    {
+        agencement.push_back(creerConstruction(t1));
+        agencement.push_back(creerConstruction(t2));
+        agencement.push_back(creerConstruction(t3));
+    };
+    ~Tuile() {
+        for (auto c : agencement)
+            delete c;
+    }
 };
 
 
 
-//using namespace std;
-//
-//class Tuile
-//{
-//private:
-//    int id_tuile;
-//    string nature_tuile; //habitation, marché, ...
-//
-//public:
-//    concevoir_tuile(int id_tuile = 0, const string &type = "inconnue") : id_tuile(id_tuile), nature_tuile(nature_tuile){}
-//    int getNature_tuile() const { return id_tuile; }
-//    const string &getNature_tuile() const { return nature_tuile;}
-//
-//    void afficher_tuile() const { cout << "La tuile" << id_tuile << "représente" << nature_tuile << endl;}
-//}tuile;
+
+

@@ -4,7 +4,7 @@
 #include <iostream>
 #include <algorithm> 
 #include "Joueur.h"
-#include "Chantier.h" 
+#include "../plateau/Chantier.h" 
 
 class Partie {
 private:

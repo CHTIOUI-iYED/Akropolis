@@ -17,8 +17,8 @@ Partie::Partie(int j, bool c, const bool var[5], const std::vector<std::string>&
     int taille_noms = noms.size();
     for (int i = 0; i < nb_joueurs; ++i) {
         std::string nom = (i < taille_noms) ? noms[i] : "Joueur " + std::to_string(i + 1);
-        Joueur* nouveau = new Joueur(i, nom);
-        nouveau->ajouter_pierres(i + 1);
+        Joueur* nouveau = new Joueur(60, 60, 0, nom);
+        nouveau->set_nb_pierres(i + 1);
         joueurs.push_back(nouveau);
     }
 }
@@ -69,7 +69,7 @@ void Partie::jouer() {
                     std::cout << "> Coordonnees (X Y) : ";
                     std::cin >> x >> y;
                     j->placer_tuiles_temporairement(Coordonnee(x, y), Coordonnee(x + 1, y), Coordonnee(x, y + 1), nullptr);
-                    j->afficher_cite();
+                    j->get_cite()->afficher_cite();
                     std::cout << "> Action ? (tourner / changer / confirmer) : ";
                     std::cin >> input;
                     if (input == "tourner") {
@@ -83,6 +83,7 @@ void Partie::jouer() {
                     else if (input == "confirmer") {
                         j->confirmer_emplacement(*chantier);
                         j->maj_score();
+                        chantier->maj_chantier()
                         std::cout << "Coup valide !" << std::endl;
                         placement_confirme = true;
                         tour_termine = true; 

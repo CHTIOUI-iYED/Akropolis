@@ -1,7 +1,7 @@
 #include "Jardin.h"
 #include <vector>
 
-Jardin::Jardin(int id, bool v) : Quartier(id, v) {}
+//Jardin::Jardin(int id, bool v) : Quartier(id, v) {}
 
 //Jardin::Jardin(const Jardin& q) : Quartier(q) {}
 
