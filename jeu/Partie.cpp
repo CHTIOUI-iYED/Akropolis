@@ -18,7 +18,7 @@ Partie::Partie(int j, bool c, const bool var[5], const std::vector<std::string>&
     int taille_noms = noms.size();
     for (int i = 0; i < nb_joueurs; ++i) {
         std::string nom = (i < taille_noms) ? noms[i] : "Joueur " + std::to_string(i + 1);
-        Joueur* nouveau = new Joueur(60, 60, 0, nom);
+        Joueur* nouveau = new Joueur(5, 5, 0, nom); // ATTENTION, devrait etre passé par partie?
         nouveau->set_nb_pierres(i + 1);
         joueurs.push_back(nouveau);
     }
@@ -61,10 +61,11 @@ void Partie::jouer() {
                     std::cout << "Entree invalide." << std::endl;
                     continue; 
                 }
-                if (!j->choisir_tuile(index_tuile, *chantier)) {
-                    std::cout << "Choix impossible (Index invalide ou pas assez de pierres)." << std::endl;
-                    continue; 
-                }
+                j->choisir_tuile(index_tuile, *chantier);
+                //if (!j->choisir_tuile(index_tuile, *chantier)) {
+                //    std::cout << "Choix impossible (Index invalide ou pas assez de pierres)." << std::endl;
+                //    continue; 
+                //}
                 bool placement_confirme = false;
                 while (!placement_confirme) {
                     int x, y;

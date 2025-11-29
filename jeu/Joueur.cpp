@@ -9,28 +9,39 @@ void Joueur::confirmer_emplacement(Chantier& chantier){
 void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t) {
 
     // Important : Ne pas oublier de catch() dans Jouer.
+    if (!cite->contient(c1) || !cite->contient(c2) || !cite->contient(c3))
+        throw JoueurException("Coordonnée hors plateau.");
 	if (not(trio_coordonnees_voisines(c1, c2, c3))){
+
         throw JoueurException("Ce ne sont pas 3 coordonnées voisines.");
     }
     else{
         //Vérifier si on ne pose pas dans le vide, si c'est dans la continuité du reste de la Cité :
         bool continuite = false;
-        for (const Coordonnee c : c1.get_voisines()){
-            if (not((cite->recherche_hexagone(c)).get_est_vide()) && not(c==c1)) {
-                continuite = true;
-            }
-        }
-        for (const Coordonnee c : c2.get_voisines()){
-            if (not((cite->recherche_hexagone(c)).get_est_vide()) && not(c==c2)) {
-                continuite = true;
-            }
-        }
-        for (const Coordonnee c : c3.get_voisines()){
-            if (not((cite->recherche_hexagone(c)).get_est_vide()) && not(c==c3)) {
+
+        // --- Vérification autour de c1 ---
+        for (const Coordonnee& c : c1.get_voisines()) {
+            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->recherche_hexagone(c).get_est_vide()) {
                 continuite = true;
             }
         }
 
+        // --- Vérification autour de c2 ---
+        for (const Coordonnee& c : c2.get_voisines()) {
+            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->recherche_hexagone(c).get_est_vide()) {
+                continuite = true;
+            }
+        }
+
+        // --- Vérification autour de c3 ---
+        for (const Coordonnee& c : c3.get_voisines()) {
+            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->recherche_hexagone(c).get_est_vide()) {
+                continuite = true;
+            }
+        }
         if (not(continuite)){
             throw JoueurException("Impossible de poser ici, il faut que ce soit dans la continuité du reste de la Cité.");
         }
@@ -66,7 +77,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
     }
 }
 
-Tuile* Joueur::choisir_tuile(int rang, Chantier& chantier) {
+void Joueur::choisir_tuile(int rang, Chantier& chantier) {
 
 	if (chantier.calculer_cout_piocher_tuile(rang) > nb_pierres)
 		throw JoueurException("Cette tuile est trop chère.");

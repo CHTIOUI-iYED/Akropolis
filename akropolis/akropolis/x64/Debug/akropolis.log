@@ -1,0 +1,3 @@
+﻿  Partie.cpp
+C:\Users\PC\Akropolis\jeu\Partie.cpp(18,21): warning C4267: 'initialisation' : conversion de 'size_t' en 'int', perte possible de données
+  akropolis.vcxproj -> C:\Users\PC\Akropolis\akropolis\x64\Debug\akropolis.exe

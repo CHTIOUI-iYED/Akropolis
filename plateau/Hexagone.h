@@ -11,10 +11,13 @@ private:
 public:
     Hexagone() : construction(nullptr), etage(0), est_vide(true) {}
 
+
     void afficher_hexagone() const;
-    void set_constru(Construction& c) { construction = &c; }
+    void set_constru(Construction* c) { construction = c; }
     Construction* get_constru() const { return construction; }
     int get_etage() const { return etage; }
     bool get_est_vide() const {return est_vide;}
+    void set_est_vide(bool vide) { est_vide = vide; }
+
 };
 

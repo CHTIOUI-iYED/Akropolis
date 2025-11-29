@@ -3,6 +3,7 @@
 #include "../plateau/Chantier.h"
 #include "../exceptions/JoueurException.h"
 #include <string>
+#include <iostream>
 #include<memory>
 class Joueur {
 private:
@@ -18,7 +19,7 @@ public:
     int get_score() { return score; }
     void placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t);
     void confirmer_emplacement(Chantier& chantier);
-    Tuile* choisir_tuile(int rang, Chantier& chantier);// pas besoin de la mettre dans joueur (?)
+    void choisir_tuile(int rang, Chantier& chantier);// pas besoin de la mettre dans joueur (?)
     const std::string& getNom() { return nom; }
     Cite* get_cite() { return cite.get(); }
 
