@@ -78,9 +78,9 @@ public:
     explicit Chantier(int nb_joueurs); //constructeur
     int calculer_cout_piocher_tuile(int i) const;       // retourne le cot de la tuile i
     void afficher_chantier() const;       // affiche la rivire
-    void maj_chantier(const Tuile& tuile_a_supprimer);                  // met  jour aprs qu'un joueur prend une tuile
+    void maj_chantier(Tuile* tuile_a_supprimer);
     Tuile* get_tuile(int i) const { return pioche[i]; }
-    int get_taille() const { return taille_de_pioche; }
-    bool est_vide() const { return pioche.size() > 1;}
+    int get_taille() const { return taille_chantier; }
+    bool est_vide() const;
     ~Chantier() = default;
 };

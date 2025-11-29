@@ -133,7 +133,10 @@
     <ClCompile Include="..\plateau\ChaineHabitation.cpp" />
     <ClCompile Include="..\plateau\Chantier.cpp" />
     <ClCompile Include="..\plateau\Cite.cpp" />
-    <ClCompile Include="..\plateau\Coordonnee.cpp" />
+    <ClCompile Include="..\plateau\Coordonnee.cpp">
+      <DeploymentContent>true</DeploymentContent>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
+    </ClCompile>
     <ClCompile Include="..\plateau\Habitation.cpp" />
     <ClCompile Include="..\plateau\Hexagone.cpp" />
     <ClCompile Include="..\plateau\Jardin.cpp" />
@@ -154,7 +157,9 @@
     <ClInclude Include="..\plateau\ChaineHabitation.h" />
     <ClInclude Include="..\plateau\Chantier.h" />
     <ClInclude Include="..\plateau\Cite.h" />
-    <ClInclude Include="..\plateau\Coordonnee.h" />
+    <ClInclude Include="..\plateau\Coordonnee.h">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">False</ExcludedFromBuild>
+    </ClInclude>
     <ClInclude Include="..\plateau\Habitation.h" />
     <ClInclude Include="..\plateau\Hexagone.h" />
     <ClInclude Include="..\plateau\Jardin.h" />

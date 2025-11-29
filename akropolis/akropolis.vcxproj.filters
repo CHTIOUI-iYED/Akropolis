@@ -32,7 +32,6 @@
     <ClInclude Include="..\plateau\ChaineHabitation.h" />
     <ClInclude Include="..\plateau\Chantier.h" />
     <ClInclude Include="..\plateau\Cite.h" />
-    <ClInclude Include="..\plateau\Coordonnee.h" />
     <ClInclude Include="..\plateau\Habitation.h" />
     <ClInclude Include="..\plateau\Hexagone.h" />
     <ClInclude Include="..\plateau\Jardin.h" />
@@ -40,6 +39,7 @@
     <ClInclude Include="..\plateau\Place.h" />
     <ClInclude Include="..\plateau\Temple.h" />
     <ClInclude Include="..\plateau\Tuile.h" />
+    <ClInclude Include="..\plateau\Coordonnee.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="akropolis.layout" />

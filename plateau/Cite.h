@@ -19,10 +19,13 @@ public:
     Cite(int longueur, int largeur) : tuile_temporaire(nullptr) {
         for (int x = 0; x < longueur; x++) {
             for (int y = 0; y < largeur; y++) {
-                Coordonnee c = Coordonnee(x,y);
-                carte[c] = std::unique_ptr<Hexagone>();
+                Coordonnee c(x, y);
+                carte[c] = std::make_unique<Hexagone>(); 
             }
         }
+    
+
+
     }
     std::vector<Habitation*>get_hab_voisins(const Coordonnee& c) const;
     std::map<int, Chaine_habitation>& get_habitations() { return habitations; }

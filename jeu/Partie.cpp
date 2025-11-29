@@ -14,6 +14,7 @@ Partie& Partie::get_instance() { return *instance; }
 Partie::Partie(int j, bool c, const bool var[5], const std::vector<std::string>& noms): nb_joueurs(j), courante(c){
     for (int i = 0; i < 5; ++i) variantes[i] = var[i];
     chantier = new Chantier(nb_joueurs);
+    std::cout << "creation chantier";
     int taille_noms = noms.size();
     for (int i = 0; i < nb_joueurs; ++i) {
         std::string nom = (i < taille_noms) ? noms[i] : "Joueur " + std::to_string(i + 1);
@@ -47,6 +48,7 @@ void Partie::jouer() {
             chantier->afficher_chantier();
             bool tour_termine = false;
             while (!tour_termine) {
+                Cite* cite = j->get_cite();
                 int index_tuile = -1;
                 std::cout << "> Choisir tuile (0-" << chantier->get_taille() - 1 << ") ou 'save'/'quit' : ";
                 std::cin >> input;
@@ -66,14 +68,19 @@ void Partie::jouer() {
                 bool placement_confirme = false;
                 while (!placement_confirme) {
                     int x, y;
-                    std::cout << "> Coordonnees (X Y) : ";
-                    std::cin >> x >> y;
-                    j->placer_tuiles_temporairement(Coordonnee(x, y), Coordonnee(x + 1, y), Coordonnee(x, y + 1), nullptr);
+                    std::vector<Coordonnee> coordonnes;
+                    for (size_t i = 0; i < 3; i++) {
+                        std::cout << "> Coordonnees (X Y) : ";
+                        std::cin >> x >> y;
+                        coordonnes.push_back(Coordonnee(x, y));
+
+                    }
+                    j->placer_tuiles_temporairement(coordonnes[0], coordonnes[1], coordonnes[2], cite->get_tuile_temporaire());
                     j->get_cite()->afficher_cite();
                     std::cout << "> Action ? (tourner / changer / confirmer) : ";
                     std::cin >> input;
                     if (input == "tourner") {
-                        j->tourner_tuile_temporaire();
+                        cite->get_tuile_temporaire()->rotation_tuile(1);
                         std::cout << "Rotation effectuee." << std::endl;
                     }
                     else if (input == "changer") {
@@ -83,16 +90,12 @@ void Partie::jouer() {
                     else if (input == "confirmer") {
                         j->confirmer_emplacement(*chantier);
                         j->maj_score();
-                        chantier->maj_chantier()
                         std::cout << "Coup valide !" << std::endl;
                         placement_confirme = true;
                         tour_termine = true; 
                     }
                 }
             }
-        }
-        if (courante) {
-            chantier->maj_chantier();
         }
     }
     std::cout << "=== PARTIE TERMINEE ===" << std::endl;

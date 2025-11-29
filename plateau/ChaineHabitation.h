@@ -36,7 +36,7 @@ public:
 
     Chaine_habitation()
         : habitations(),
-          id_chaine(next_id++),   // id généré automatiquement
+          id_chaine(-1),   // id généré automatiquement
           longueur(0)
     {}
 
@@ -52,6 +52,4 @@ public:
 
 };
 
-// Initialisation du compteur d'id
-int Chaine_habitation::next_id = 0;
 

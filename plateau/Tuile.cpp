@@ -17,7 +17,7 @@ Construction* Tuile::creerConstruction(TypeConstruction t)
     case TypeConstruction::T: return new Temple(id_tuile);
     case TypeConstruction::M: return new Marche(id_tuile);
     case TypeConstruction::C: return new Caserne(id_tuile);
-    //case TypeConstruction::H: return new Habitation(id_tuile);
+    case TypeConstruction::H: return new Habitation(id_tuile);
     case TypeConstruction::PB: return new Place(id_tuile, "bleu", 1);
     case TypeConstruction::PV: return new Place(id_tuile, "vert", 3);
     case TypeConstruction::PR: return new Place(id_tuile, "rouge", 2);

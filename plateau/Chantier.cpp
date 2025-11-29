@@ -15,8 +15,8 @@ int Chantier::calculer_cout_piocher_tuile(int i) const {
 
 void Chantier::afficher_chantier() const {
     cout << "Rivière :\n";
-    for (int i = 0; i < taille_de_pioche; ++i) { // revoir ça
-        cout << "Tuile: " << i + 1 << " cout = " << i;
+    for (int i = 0; i < taille_chantier; ++i) { // revoir ça
+        cout << "Tuile: " << i + 1 << " cout = " << i << std::endl;
         pioche[i]->afficher_tuile();
     }
 }
@@ -36,7 +36,7 @@ void Chantier::afficher_chantier() const {
 //    }
 //}
 
-void Chantier::maj_chantier(const Tuile& tuile_a_supprimer) {
+void Chantier::maj_chantier(Tuile* tuile_a_supprimer) {
     // Chercher la tuile dans la pioche
     auto it = std::find(pioche.begin(), pioche.end(), tuile_a_supprimer);
 
@@ -60,15 +60,15 @@ Chantier::Chantier(int nb_jouers)
 
 {
     switch (nb_jouers) {
-    case 2: { taille_de_pioche = 37; }
-    case 3: { taille_de_pioche = 49; }
-    case 4: { taille_de_pioche = 61; }
+    case 2: { taille_de_pioche = 37; break; }
+    case 3: { taille_de_pioche = 49; break; }
+    case 4: { taille_de_pioche = 61; break; }
     }
 
     switch (nb_jouers) {
-    case 2: { taille_max_chantier = 4; taille_chantier = 4; }
-    case 3: { taille_max_chantier = 5; taille_chantier = 5; }
-    case 4: { taille_max_chantier = 6; taille_chantier = 6; }
+    case 2: { taille_max_chantier = 4; taille_chantier = 4; break; }
+    case 3: { taille_max_chantier = 5; taille_chantier = 5; break; }
+    case 4: { taille_max_chantier = 6; taille_chantier = 6; break; }
     }
 
     int j = 0;
@@ -84,4 +84,11 @@ Chantier::Chantier(int nb_jouers)
         );
         j += 3;
     }
+}
+bool Chantier::est_vide() const {
+    if (pioche.size() < 2) {
+        std::cout << "vide";
+        return true;
+    }
+    return false;
 }

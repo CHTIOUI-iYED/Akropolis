@@ -2,12 +2,17 @@
 //
 
 #include <iostream>
-#include "../plateau/Carriere.h"
+#include "../jeu/Partie.h"
 
 int main()
 {
-    Carriere c = Carriere(3);
-    std::cout << "Hello World!\n";
+	bool variantes[5] = { false, false, false, false, false };
+	std::vector<std::string> noms = { "Alice", "Bob" };
+
+	// Crée ou récupère l'instance unique
+	Partie& partie = Partie::get_instance(2, true, variantes, noms);
+	partie.jouer();
+	return 0;
 }
 
 // Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage

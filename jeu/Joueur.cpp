@@ -3,7 +3,7 @@
 #include <set>
 void Joueur::confirmer_emplacement(Chantier& chantier){
 	cite->maj_cite();
-	chantier.maj_chantier(*(cite->get_tuile_temporaire()));
+	chantier.maj_chantier(cite->get_tuile_temporaire());
 
 }
 void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t) {
@@ -80,15 +80,18 @@ void Joueur::maj_score() {
 
         const Coordonnee& coord = tuple.first;
         Hexagone& hex = cite->recherche_hexagone(coord);
-        //si c'est une place
-        if (hex.get_constru()->get_type_construction() != "Habitation") // a voir, car habitation a aussi une methode est valide qui doit servir. on peut juste mettre a false tout le temps, ainsi le premier if est inutile
-        {
-            if (hex.get_constru()->est_valide()) {
-                score += hex.get_etage();
+        Construction* constr = hex.get_constru();
+        if (constr) {
+            if (hex.get_constru()->get_type_construction() != "Habitation") // a voir, car habitation a aussi une methode est valide qui doit servir. on peut juste mettre a false tout le temps, ainsi le premier if est inutile
+            {
+                if (hex.get_constru()->est_valide()) {
+                    score += hex.get_etage();
+                }
+
             }
-      
         }
     }
+    
 
     
     int max = 0;
