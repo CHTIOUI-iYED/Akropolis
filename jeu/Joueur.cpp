@@ -2,8 +2,8 @@
 #include <vector>
 #include <set>
 void Joueur::confirmer_emplacement(Chantier& chantier){
+    chantier.maj_chantier(cite->get_tuile_temporaire());
 	cite->maj_cite();
-	chantier.maj_chantier(cite->get_tuile_temporaire());
 
 }
 void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t) {

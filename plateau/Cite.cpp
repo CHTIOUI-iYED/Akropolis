@@ -146,8 +146,19 @@ void Cite::afficher_cite() const {
     for (int y = 0; y < 5; y++) {
         if (y % 2 != 0) std::cout << " "; // décale les lignes impaires
         for (int x = 0; x < 5; x++) {
-            Coordonnee c(x, y);
-            if (carte.at(c)->get_est_vide())
+
+            Coordonnee c(x, y);//obliger de créer à chaque fois?
+			//afichage si tuile temporaire
+            if (tuile_temporaire) {
+                //vérifier si la coordonnée fait partie de la tuile temporaire
+                auto it = std::find(position_temporaire.begin(), position_temporaire.end(), c);
+                size_t index = std::distance(position_temporaire.begin(), it);
+                std::cout << index;
+                Construction* constru_temp = tuile_temporaire->get_constru(index);
+
+                constru_temp->get_type_construction();
+			}   
+            else if (carte.at(c)->get_est_vide())
                 std::cout << "." << " ";
             else 
                 std::cout << carte.at(c)->get_constru()->get_type_construction() << " ";
