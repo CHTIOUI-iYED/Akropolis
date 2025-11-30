@@ -1,3 +1,0 @@
-﻿  Joueur.cpp
-C:\Users\PC\Akropolis\jeu\Joueur.cpp(8,75): warning C4267: 'argument' : conversion de 'size_t' en 'int', perte possible de données
-  akropolis.vcxproj -> C:\Users\PC\Akropolis\akropolis\x64\Debug\akropolis.exe
