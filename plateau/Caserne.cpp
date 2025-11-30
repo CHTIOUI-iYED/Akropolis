@@ -12,7 +12,7 @@
     return *this;
 }*/
 
-bool Caserne::est_valide(std::vector<Construction*>& voisins) {
+bool Caserne::est_valide(const std::vector<Construction*>& voisins) const {
     for (Construction* c : voisins) {
         if (c == nullptr) return true; 
     }

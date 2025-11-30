@@ -1,13 +1,7 @@
 #include "Tuile.h" 
 #include <iostream> 
 #include <string> 
-#include "./Carriere.h"
-#include "./Jardin.h"
-#include "./Temple.h"
-#include "./Marche.h"
-#include "./Caserne.h"
-#include "./Habitation.h"
-#include "./Place.h"
+
 
 Construction* Tuile::creerConstruction(TypeConstruction t)
 {

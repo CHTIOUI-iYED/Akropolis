@@ -30,7 +30,7 @@ bool Coordonnee::est_voisine(const Coordonnee& c) const
 // Vérifie si 3 coordonnées sont des voisines :
 bool trio_coordonnees_voisines(const Coordonnee& c1, const Coordonnee& c2, const Coordonnee& c3){
     return
-        c1.est_voisine(c2) && c1.est_voisine(c3) &&
-        c2.est_voisine(c1) && c2.est_voisine(c3) &&
-        c3.est_voisine(c1) && c3.est_voisine(c2);
+        (c1.est_voisine(c2) || c1.est_voisine(c3)) &&
+        (c2.est_voisine(c1) || c2.est_voisine(c3)) &&
+        (c3.est_voisine(c1) || c3.est_voisine(c2));
 }

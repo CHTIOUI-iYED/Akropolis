@@ -16,20 +16,10 @@ private:
     //il faudra gérer le fait de séparer une chaine d'habitation (ou pas)
  
 public:
-    Cite(int longueur, int largeur) : tuile_temporaire(nullptr) {
-        for (int x = 0; x < longueur; x++) {
-            for (int y = 0; y < largeur; y++) {
-                Coordonnee c(x, y);
-                carte[c] = std::make_unique<Hexagone>(); 
-            }
-        }
-    
-
-
-    }
+    Cite(int longueur, int largeur);
     std::vector<Habitation*>get_hab_voisins(const Coordonnee& c) const;
     std::map<int, Chaine_habitation>& get_habitations() { return habitations; }
-    void afficher_cite();
+    void afficher_cite() const ;
     Hexagone& recherche_hexagone(const Coordonnee& c) const;
     void maj_cite();
     void set_tuile_temporaire(Tuile* t);
@@ -37,7 +27,10 @@ public:
 
     const std::vector<Coordonnee>& get_position_temporaire() const { return position_temporaire; }
     void set_position_temporaire(std::vector<Coordonnee>& t);
-    std::vector<Hexagone*> get_voisins(const Coordonnee& c) const; 
+    std::vector<Construction*> get_voisins(const Coordonnee& c) const; 
     const std::map<Coordonnee, std::unique_ptr<Hexagone>>& get_carte() const { return carte; }
+    bool contient(const Coordonnee& c) const {
+        return carte.find(c) != carte.end();
+    }
 
 };

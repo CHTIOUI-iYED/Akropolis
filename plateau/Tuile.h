@@ -1,8 +1,13 @@
 #pragma once
 #include "../abstract/Construction.h"
+#include "./Carriere.h"
+#include "./Jardin.h"
+#include "./Temple.h"
+#include "./Marche.h"
+#include "./Caserne.h"
+#include "./Habitation.h"
+#include "./Place.h"
 
-#pragma once
-#include "../abstract/Construction.h"
 #include <vector>
 enum class TypeConstruction {
     K,
@@ -36,6 +41,8 @@ public:
         agencement.push_back(creerConstruction(t2));
         agencement.push_back(creerConstruction(t3));
     };
+
+
     ~Tuile() {
         for (auto c : agencement)
             delete c;

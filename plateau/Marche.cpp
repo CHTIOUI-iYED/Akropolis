@@ -13,7 +13,7 @@
     return *this;
 }*/
 
-bool Marche::est_valide(std::vector<Construction*>& voisins) {
+bool Marche::est_valide(const std::vector<Construction*>& voisins)const {
     for (Construction* voisin : voisins) {
         if (voisin->get_type_construction() == "Marche") {
             return false; 

@@ -2,35 +2,64 @@
 #include <vector>
 #include <set>
 void Joueur::confirmer_emplacement(Chantier& chantier){
+    for (size_t i = 0; i < cite->get_position_temporaire().size(); i++) {
+        Coordonnee c = cite->get_position_temporaire()[i];
+        Hexagone& hex = cite->recherche_hexagone(c);
+        Construction* constru = cite->get_tuile_temporaire()->get_constru(i);
+        hex.set_est_vide(false);
+
+        if (constru) {
+            if (constru->get_type_construction()=="Carrrière"){
+                nb_pierres += 1;
+
+			}
+            hex.set_etage(hex.get_etage() + 1);
+
+        }
+
+        hex.set_constru(constru);
+
+	}
+    chantier.maj_chantier(cite->get_tuile_temporaire());
 	cite->maj_cite();
-	chantier.maj_chantier(cite->get_tuile_temporaire());
 
 }
 void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t) {
 
     // Important : Ne pas oublier de catch() dans Jouer.
+    if (!cite->contient(c1) || !cite->contient(c2) || !cite->contient(c3))
+        throw JoueurException("Coordonnée hors plateau.");
 	if (not(trio_coordonnees_voisines(c1, c2, c3))){
+
         throw JoueurException("Ce ne sont pas 3 coordonnées voisines.");
     }
     else{
         //Vérifier si on ne pose pas dans le vide, si c'est dans la continuité du reste de la Cité :
         bool continuite = false;
-        for (const Coordonnee c : c1.get_voisines()){
-            if (not((cite->recherche_hexagone(c)).get_est_vide()) && not(c==c1)) {
-                continuite = true;
-            }
-        }
-        for (const Coordonnee c : c2.get_voisines()){
-            if (not((cite->recherche_hexagone(c)).get_est_vide()) && not(c==c2)) {
-                continuite = true;
-            }
-        }
-        for (const Coordonnee c : c3.get_voisines()){
-            if (not((cite->recherche_hexagone(c)).get_est_vide()) && not(c==c3)) {
+
+        // --- Vérification autour de c1 ---
+        for (const Coordonnee& c : c1.get_voisines()) {
+            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->recherche_hexagone(c).get_est_vide()) {
                 continuite = true;
             }
         }
 
+        // --- Vérification autour de c2 ---
+        for (const Coordonnee& c : c2.get_voisines()) {
+            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->recherche_hexagone(c).get_est_vide()) {
+                continuite = true;
+            }
+        }
+
+        // --- Vérification autour de c3 ---
+        for (const Coordonnee& c : c3.get_voisines()) {
+            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->recherche_hexagone(c).get_est_vide()) {
+                continuite = true;
+            }
+        }
         if (not(continuite)){
             throw JoueurException("Impossible de poser ici, il faut que ce soit dans la continuité du reste de la Cité.");
         }
@@ -66,7 +95,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
     }
 }
 
-Tuile* Joueur::choisir_tuile(int rang, Chantier& chantier) {
+void Joueur::choisir_tuile(int rang, Chantier& chantier) {
 
 	if (chantier.calculer_cout_piocher_tuile(rang) > nb_pierres)
 		throw JoueurException("Cette tuile est trop chère.");
@@ -75,6 +104,11 @@ Tuile* Joueur::choisir_tuile(int rang, Chantier& chantier) {
 void Joueur::maj_score() {
 
     auto& chaines = cite->get_habitations();
+    int bonus_jardin = 0;
+    int bonus_habitation = 0;
+    int bonus_temple = 0;
+    int bonus_caserne = 0;
+    int bonus_marche = 0;
 
     for (auto& tuple : cite->get_carte()) {
 
@@ -82,15 +116,27 @@ void Joueur::maj_score() {
         Hexagone& hex = cite->recherche_hexagone(coord);
         Construction* constr = hex.get_constru();
         if (constr) {
-            if (hex.get_constru()->get_type_construction() != "Habitation") // a voir, car habitation a aussi une methode est valide qui doit servir. on peut juste mettre a false tout le temps, ainsi le premier if est inutile
-            {
-                if (hex.get_constru()->est_valide()) {
-                    score += hex.get_etage();
-                }
+            if (constr->get_type_construction() == "Place") {
+                std::string couleur = dynamic_cast<Place*>(constr)->getCouleur();
 
+                if (couleur == "jaune") // a revoir
+                    bonus_marche += 3;
+                else if (couleur == "violet")
+                    bonus_temple += 2;
+                else if (couleur == "rouge")
+                    bonus_caserne += 3;
+                else if (couleur == "vert")
+                    bonus_jardin += 2;
+                else bonus_caserne += 2;
+
+            }
+
+            if (constr->est_valide(cite->get_voisins(coord))) {
+                score += 1 + hex.get_etage();
             }
         }
     }
+    
     
 
     
