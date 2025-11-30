@@ -129,13 +129,13 @@ std::vector<Habitation*> Cite::get_hab_voisins(const Coordonnee& c) const {
     return hab_voisins;
 }
 
-std::vector<Hexagone*> Cite::get_voisins(const Coordonnee& c) const{
-	std::vector<Hexagone*> hex_voisins;
+std::vector<Construction*> Cite::get_voisins(const Coordonnee& c) const{
+	std::vector<Construction*> hex_voisins;
 	const auto& voisins = c.get_voisines();
 
 	for (const Coordonnee& v : voisins) {
-        if (v.getX()<5 && v.getY()<5)  //ajout de contrainte de longueur larger <5
-		    hex_voisins.push_back(carte.at(v).get());
+        if (contient(v)) 
+		    hex_voisins.push_back(carte.at(v).get()->get_constru());
 
 	}
 	return hex_voisins;
@@ -150,18 +150,20 @@ void Cite::afficher_cite() const {
             Coordonnee c(x, y);//obliger de créer à chaque fois?
 			//afichage si tuile temporaire
             if (tuile_temporaire) {
-                //vérifier si la coordonnée fait partie de la tuile temporaire
                 auto it = std::find(position_temporaire.begin(), position_temporaire.end(), c);
-                size_t index = std::distance(position_temporaire.begin(), it);
-                std::cout << index;
-                Construction* constru_temp = tuile_temporaire->get_constru(index);
+                if (it != position_temporaire.end()) {
+                    size_t index = std::distance(position_temporaire.begin(), it);
+                    Construction* constru_temp = tuile_temporaire->get_constru(index);
 
-                constru_temp->get_type_construction();
-			}   
-            else if (carte.at(c)->get_est_vide())
-                std::cout << "." << " ";
-            else 
-                std::cout << carte.at(c)->get_constru()->get_type_construction() << " ";
+                    // Exemple d'affichage du type de construction
+                    std::cout << constru_temp->get_type_construction();
+                }
+                else if (carte.at(c)->get_est_vide())
+                    std::cout << "." << " ";
+                else
+                    std::cout << carte.at(c)->get_constru()->get_type_construction() << " ";
+
+            }
 
         }
         std::cout << std::endl;

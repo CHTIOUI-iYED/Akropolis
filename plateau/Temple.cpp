@@ -12,7 +12,7 @@
     return *this;
 }*/
 
-bool Temple::est_valide(std::vector<Construction*>& voisins) {
+bool Temple::est_valide(const std::vector<Construction*>& voisins) const{
     if (voisins.size() < 6) {
         return false;
     }

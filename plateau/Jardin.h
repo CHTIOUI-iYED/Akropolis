@@ -8,6 +8,6 @@ public:
     //Jardin& operator=(const Jardin& q);
     bool lac(std::vector<Construction*>& voisins);
     std::string get_type_construction() const override;
-    bool est_valide(std::vector<Construction*>& voisins) override;
+    bool est_valide(const std::vector<Construction*>& voisins) const override;
 
 };

@@ -4,7 +4,7 @@
 
 class Quartier : public Construction {
 protected:
-	virtual bool est_valide(std::vector<Construction*>& voisins) = 0;
+	virtual bool est_valide(const std::vector<Construction*>& voisins) const = 0;
 	virtual std::string get_type_construction() const  = 0;
 public:
 	using Construction::Construction;

@@ -2,6 +2,24 @@
 #include <vector>
 #include <set>
 void Joueur::confirmer_emplacement(Chantier& chantier){
+    for (size_t i = 0; i < cite->get_position_temporaire().size(); i++) {
+        Coordonnee c = cite->get_position_temporaire()[i];
+        Hexagone& hex = cite->recherche_hexagone(c);
+        Construction* constru = cite->get_tuile_temporaire()->get_constru(i);
+        hex.set_est_vide(false);
+
+        if (constru) {
+            if (constru->get_type_construction()=="Carrrière"){
+                nb_pierres += 1;
+
+			}
+            hex.set_etage(hex.get_etage() + 1);
+
+        }
+
+        hex.set_constru(constru);
+
+	}
     chantier.maj_chantier(cite->get_tuile_temporaire());
 	cite->maj_cite();
 
@@ -86,6 +104,11 @@ void Joueur::choisir_tuile(int rang, Chantier& chantier) {
 void Joueur::maj_score() {
 
     auto& chaines = cite->get_habitations();
+    int bonus_jardin = 0;
+    int bonus_habitation = 0;
+    int bonus_temple = 0;
+    int bonus_caserne = 0;
+    int bonus_marche = 0;
 
     for (auto& tuple : cite->get_carte()) {
 
@@ -93,15 +116,27 @@ void Joueur::maj_score() {
         Hexagone& hex = cite->recherche_hexagone(coord);
         Construction* constr = hex.get_constru();
         if (constr) {
-            if (hex.get_constru()->get_type_construction() != "Habitation") // a voir, car habitation a aussi une methode est valide qui doit servir. on peut juste mettre a false tout le temps, ainsi le premier if est inutile
-            {
-                if (hex.get_constru()->est_valide()) {
-                    score += hex.get_etage();
-                }
+            if (constr->get_type_construction() == "Place") {
+                std::string couleur = dynamic_cast<Place*>(constr)->getCouleur();
 
+                if (couleur == "jaune") // a revoir
+                    bonus_marche += 3;
+                else if (couleur == "violet")
+                    bonus_temple += 2;
+                else if (couleur == "rouge")
+                    bonus_caserne += 3;
+                else if (couleur == "vert")
+                    bonus_jardin += 2;
+                else bonus_caserne += 2;
+
+            }
+
+            if (constr->est_valide(cite->get_voisins(coord))) {
+                score += 1 + hex.get_etage();
             }
         }
     }
+    
     
 
     

@@ -9,7 +9,7 @@ public:
     Place(int id, const std::string& couleur, int etoiles)
         : Construction(id), couleur(couleur), nb_etoiles(etoiles) {
     }
-
+    bool est_valide(const std::vector<Construction*>& voisins) const override { return false; }
     std::string getCouleur() const { return couleur; }
     std::string get_type_construction() const override { return "Place"; }
 };

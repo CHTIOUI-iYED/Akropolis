@@ -12,7 +12,7 @@
     return *this;
 }*/
 
-bool Jardin::est_valide(std::vector<Construction*>& voisins) {
+bool Jardin::est_valide(const std::vector<Construction*>& voisins)const {
     return true;
 }
 std::string Jardin::get_type_construction() const {

@@ -27,7 +27,7 @@ public:
 
     const std::vector<Coordonnee>& get_position_temporaire() const { return position_temporaire; }
     void set_position_temporaire(std::vector<Coordonnee>& t);
-    std::vector<Hexagone*> get_voisins(const Coordonnee& c) const; 
+    std::vector<Construction*> get_voisins(const Coordonnee& c) const; 
     const std::map<Coordonnee, std::unique_ptr<Hexagone>>& get_carte() const { return carte; }
     bool contient(const Coordonnee& c) const {
         return carte.find(c) != carte.end();
