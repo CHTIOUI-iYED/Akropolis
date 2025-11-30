@@ -1,6 +1,17 @@
-# Visual Studio
-.vs/
-*.user
-*.suo
-*.VC.db
-*.VC.VC.opendb
+# Visual Studio / MSVC build
+x64/
+*.obj
+*.obj.enc
+*.exe
+*.pdb
+*.ilk
+*.log
+*.tlog
+*.cache
+*.o
+*.dll
+*.lib
+
+# Generated folders
+Debug/
+Release/
