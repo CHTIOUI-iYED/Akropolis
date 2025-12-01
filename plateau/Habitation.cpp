@@ -1,6 +1,6 @@
 #include "Habitation.h"
 #include <vector>
-
+#include<iostream>
 
 Habitation::Habitation(int id) : Quartier(id), id_chaine_mere(-1) {
     this->id_chaine_mere = 0 ;
@@ -27,4 +27,9 @@ bool Habitation::habitation_voisine(std::vector<Construction*>& voisins) const {
 }
 std::string Habitation::get_type_construction() const {
     return "Habitation";
+}
+
+void Habitation::afficher_construction() const {
+    std::cout << "H ";
+    return;
 }

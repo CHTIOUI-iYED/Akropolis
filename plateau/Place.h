@@ -12,4 +12,5 @@ public:
     bool est_valide(const std::vector<Construction*>& voisins) const override { return false; }
     std::string getCouleur() const { return couleur; }
     std::string get_type_construction() const override { return "Place"; }
+    void afficher_construction() const override;
 };

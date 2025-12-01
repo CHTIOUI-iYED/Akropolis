@@ -1,5 +1,6 @@
 #include "Caserne.h"
 #include <vector>
+#include <iostream> 
 
 //Caserne::Caserne(int id) : Quartier(id) {}
 
@@ -28,4 +29,9 @@ bool Caserne::est_libre_3(std::vector<Construction*>& voisins) {
 }
 std::string Caserne::get_type_construction() const {
     return "Caserne";
+}
+
+void Caserne::afficher_construction() const {
+    std::cout << "C ";
+    return ;
 }

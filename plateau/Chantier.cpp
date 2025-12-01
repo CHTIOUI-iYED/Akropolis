@@ -1,6 +1,8 @@
 #include "Chantier.h"
 #include <iostream>
 #include <algorithm>
+#include <random>
+#include <array> // Add this include to fix E0070
 
 using namespace std;
 
@@ -12,15 +14,45 @@ Chantier::Chantier(int nb_joueurs) {
     default: throw runtime_error("Nombre de joueurs invalide");
     }
 
+   
+    std::random_device rd;
+    std::mt19937 g(rd());
+
+    // 1. On découpe en blocs de 3
+    std::vector<std::array<TypeConstruction, 3>> blocs;
+
+       
+    for (size_t i = 0; i + 2 < element.size(); i += 3) {
+         std::array<TypeConstruction, 3> arr;
+         arr[0] = element[i];
+         arr[1] = element[i + 1];
+         arr[2] = element[i + 2];
+         blocs.push_back(arr);
+        }
+
+     // 2. On mélange les blocs (pas les éléments internes)
+     std::shuffle(blocs.begin(), blocs.end(), g);
+
+     // 3. On reconstruit le vecteur
+     int index = 0;
+     for (auto& bloc : blocs) {
+         element[index++] = bloc[0];
+         element[index++] = bloc[1];
+         element[index++] = bloc[2];}
+
+
     // Création de toutes les tuiles
-    int j = 0;
-    for (int i = 0; i < taille_de_pioche; i++) {
-        pioche.push_back(new Tuile(i, element[j], element[j + 1], element[j + 2]));
-        j = (j + 3) % element.size();
+    size_t j = 0;
+    for (size_t i = 0; i < static_cast<size_t>(taille_de_pioche); i++) {
+        if (j + 2 < element.size()) {
+            pioche.push_back(new Tuile(static_cast<int>(i), element[j], element[j + 1], element[j + 2]));
+            j += 3;
+        }
     }
 
     // Le chantier commence avec le maximum possible
     taille_chantier = min(taille_max_chantier, (int)pioche.size());
+
 }
 
 int Chantier::calculer_cout_piocher_tuile(int i) const {
