@@ -1,7 +1,7 @@
 #include "Marche.h"
 #include "Place.h"
 #include <vector>
-
+#include <iostream>
 //Marche::Marche(int id, bool v) : Quartier(id, v) {}
 
 //Marche::Marche(const Marche& q) : Quartier(q) {}
@@ -34,4 +34,9 @@ bool Marche::variante_place(std::vector<Construction*>& voisins) {
 }
 std::string Marche::get_type_construction() const {
     return "Marche";
+}
+
+void Marche::afficher_construction() const {
+    std::cout << "M ";
+    return;
 }

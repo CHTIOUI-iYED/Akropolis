@@ -1,5 +1,6 @@
 #include "Temple.h"
 #include <vector>
+#include <iostream>
 
 //Temple::Temple(int id, bool v) : Quartier(id, v) {}
 
@@ -23,4 +24,9 @@ bool Temple::variante_hauteur(int etage) {
 }
 std::string Temple::get_type_construction() const {
     return "Temple";
+}
+
+void Temple::afficher_construction() const {
+    std::cout << "T ";
+    return;
 }

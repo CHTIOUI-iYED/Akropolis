@@ -120,14 +120,14 @@ void Joueur::maj_score() {
                 std::string couleur = dynamic_cast<Place*>(constr)->getCouleur();
 
                 if (couleur == "jaune") // a revoir
-                    bonus_marche += 3;
+                    bonus_marche += 2;
                 else if (couleur == "violet")
                     bonus_temple += 2;
                 else if (couleur == "rouge")
-                    bonus_caserne += 3;
+                    bonus_caserne += 2;
                 else if (couleur == "vert")
-                    bonus_jardin += 2;
-                else bonus_caserne += 2;
+                    bonus_jardin += 3;
+                else bonus_habitation += 1;
 
             }
 

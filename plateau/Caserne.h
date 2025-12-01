@@ -8,6 +8,7 @@ public:
     //Caserne(const Caserne& q);
     //Caserne& operator=(const Caserne& q);
     std::string get_type_construction() const override;
+    void afficher_construction() const override;
     bool est_valide(const std::vector<Construction*>& voisins) const override;
     bool est_libre_3(std::vector<Construction*>& voisins);
 };

@@ -1,6 +1,6 @@
 #include "Jardin.h"
 #include <vector>
-
+#include <iostream>
 //Jardin::Jardin(int id, bool v) : Quartier(id, v) {}
 
 //Jardin::Jardin(const Jardin& q) : Quartier(q) {}
@@ -17,4 +17,9 @@ bool Jardin::est_valide(const std::vector<Construction*>& voisins)const {
 }
 std::string Jardin::get_type_construction() const {
     return "Jardin";
+}
+
+void Jardin::afficher_construction() const {
+    std::cout << "J ";
+    return;
 }
