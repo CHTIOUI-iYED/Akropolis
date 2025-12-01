@@ -3,6 +3,9 @@
   "WorkspaceRootPath": "C:\\Users\\gaspa\\akropolis\\akropolis\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\gaspa\\akropolis\\plateau\\Cite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\gaspa\\akropolis\\plateau\\Chantier.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
@@ -21,19 +24,32 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "Cite.cpp",
+              "DocumentMoniker": "C:\\Users\\gaspa\\akropolis\\plateau\\Cite.cpp",
+              "RelativeDocumentMoniker": "..\\plateau\\Cite.cpp",
+              "ToolTip": "C:\\Users\\gaspa\\akropolis\\plateau\\Cite.cpp",
+              "RelativeToolTip": "..\\plateau\\Cite.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJ8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-01T19:56:19.817Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Chantier.cpp",
               "DocumentMoniker": "C:\\Users\\gaspa\\akropolis\\plateau\\Chantier.cpp",
               "RelativeDocumentMoniker": "..\\plateau\\Chantier.cpp",
               "ToolTip": "C:\\Users\\gaspa\\akropolis\\plateau\\Chantier.cpp",
               "RelativeToolTip": "..\\plateau\\Chantier.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAkAAAAAAAAAA==",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAkwCsAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-12-01T17:52:48.133Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Chantier.h",
               "DocumentMoniker": "C:\\Users\\gaspa\\akropolis\\plateau\\Chantier.h",
               "RelativeDocumentMoniker": "..\\plateau\\Chantier.h",
@@ -41,8 +57,7 @@
               "RelativeToolTip": "..\\plateau\\Chantier.h",
               "ViewState": "AgIAAAIAAAAAAAAAAAAAwBkAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-01T17:50:22.715Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-01T17:50:22.715Z"
             }
           ]
         }

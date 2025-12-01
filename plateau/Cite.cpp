@@ -156,12 +156,12 @@ void Cite::afficher_cite() const {
                     Construction* constru_temp = tuile_temporaire->get_constru(index);
 
                     // Exemple d'affichage du type de construction
-                    std::cout << constru_temp->get_type_construction();
+                    constru_temp->afficher_construction();
                 }
                 else if (carte.at(c)->get_est_vide())
                     std::cout << "." << " ";
                 else
-                    std::cout << carte.at(c)->get_constru()->get_type_construction() << " ";
+                    carte.at(c)->get_constru()->afficher_construction();
 
             }
 
