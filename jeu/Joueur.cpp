@@ -9,7 +9,7 @@ void Joueur::confirmer_emplacement(Chantier& chantier){
         hex.set_est_vide(false);
 
         if (constru) {
-            if (constru->get_type_construction()=="Carrrière"){
+            if (constru->get_type_construction()=="Carriere"){
                 nb_pierres += 1;
 
 			}

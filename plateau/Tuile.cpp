@@ -1,6 +1,7 @@
 #include "Tuile.h" 
 #include <iostream> 
 #include <string> 
+#include <algorithm>
 
 
 Construction* Tuile::creerConstruction(TypeConstruction t)

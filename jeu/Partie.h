@@ -25,4 +25,6 @@ public:
     int getNbJoueurs() const;
     std::vector<Joueur*> determiner_classement();
     void jouer();
+    Chantier* getChantier() const { return chantier; }
+    const std::vector<Joueur*>& getJoueurs() const { return joueurs; }
 };
