@@ -1,30 +1,19 @@
-#ifndef MAINWINDOW_H
-#define MAINWINDOW_H
-
+#pragma once
 #include <QMainWindow>
-#include "jeu/Partie.h"
+#include <QStackedWidget>
+#include "VueMenue.h"
+#include "VuePartie.h"
 
-QT_BEGIN_NAMESPACE
-namespace Ui { class MainWindow; }
-QT_END_NAMESPACE
-
-class MainWindow : public QMainWindow
-{
+class MainWindow : public QMainWindow {
     Q_OBJECT
+private:
+    QStackedWidget* stackedWidget;
+    VueMenu* vueMenu;
+    VuePartie* vuePartie;
 
 public:
     MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
 
-private slots:
-    void on_boutonSuivant_clicked();
-
-    // --- AJOUTE CETTE LIGNE ICI ---
-    void onTuileClicked();
-
-private:
-    Ui::MainWindow *ui;
-    int indexJoueurCourant = 0;
-    void miseAJourInterface();
+public slots:
+    void lancerPartie(); // Slot pour changer de vue
 };
-#endif // MAINWINDOW_H

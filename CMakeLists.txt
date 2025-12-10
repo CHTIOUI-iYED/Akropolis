@@ -8,6 +8,7 @@ include_directories(
     plateau
     regles
     exceptions
+    .  # Ajoute le dossier courant pour trouver MainWindow.h
 )
 
 set(CMAKE_AUTOUIC ON)
@@ -20,18 +21,34 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 
+# --- LISTE DE TOUS LES FICHIERS DU PROJET ---
 set(PROJECT_SOURCES
         main.cpp
-        mainwindow.cpp
-        mainwindow.h
-        mainwindow.ui
+        MainWindow.cpp       # AJOUTÉ (Indispensable !)
+        MainWindow.h         # AJOUTÉ (Indispensable !)
+
+        vuetuile.cpp
+        vuetuile.h
+        vuechantier.cpp
+        vuechantier.h
+        vuehexagone.cpp
+        vuehexagone.h
+        vueplateau.cpp
+        vueplateau.h
+        vuepartie.cpp
+        vuepartie.h
+        vuemenue.cpp         # Attention à l'orthographe "vuemenue" vue sur votre image
+        vuemenue.h
+        vuescore.cpp
+        vuescore.h
+
         # --- JEU ---
         jeu/Partie.cpp
         jeu/Partie.h
         jeu/Joueur.cpp
         jeu/Joueur.h
 
-        # --- PLATEAU (Tout est ici ?) ---
+        # --- PLATEAU ---
         plateau/Chantier.cpp
         plateau/Chantier.h
         plateau/Cite.cpp
@@ -43,7 +60,7 @@ set(PROJECT_SOURCES
         plateau/Coordonnee.cpp
         plateau/Coordonnee.h
 
-        # --- QUARTIERS (Si ils sont dans plateau, on change le chemin) ---
+        # --- QUARTIERS ---
         plateau/Jardin.cpp
         plateau/Jardin.h
         plateau/Caserne.cpp
@@ -76,18 +93,13 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(akropolis_app
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
+        # J'ai supprimé la liste en double ici qui causait des erreurs !
     )
-# Define target properties for Android with Qt 6 as:
-#    set_property(TARGET akropolis_app APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
-#                 ${CMAKE_CURRENT_SOURCE_DIR}/android)
-# For more information, see https://doc.qt.io/qt-6/qt-add-executable.html#target-creation
 else()
     if(ANDROID)
         add_library(akropolis_app SHARED
             ${PROJECT_SOURCES}
         )
-# Define properties for Android with Qt 5 after find_package() calls as:
-#    set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
     else()
         add_executable(akropolis_app
             ${PROJECT_SOURCES}
@@ -97,9 +109,6 @@ endif()
 
 target_link_libraries(akropolis_app PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
 
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
 if(${QT_VERSION} VERSION_LESS 6.1.0)
   set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.akropolis_app)
 endif()

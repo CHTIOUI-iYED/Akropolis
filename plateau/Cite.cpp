@@ -119,7 +119,7 @@ std::vector<Habitation*> Cite::get_hab_voisins(const Coordonnee& c) const {
     const auto& voisins = c.get_voisines();
 
     for (const Coordonnee& v : voisins) {
-        if (v.getX() < 5 && v.getY() < 5) {
+        if (contient(v)) {
             auto hex = carte.at(v).get();
             auto constru = hex->get_constru();
             if (constru && constru->get_type_construction() == "Habitation") {
