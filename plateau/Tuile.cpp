@@ -1,8 +1,7 @@
-#include "Tuile.h" 
-#include <iostream> 
-#include <string> 
+#include "Tuile.h"
+#include <iostream>
+#include <string>
 #include <algorithm>
-
 
 Construction* Tuile::creerConstruction(TypeConstruction t)
 {
@@ -54,6 +53,7 @@ void Tuile::rotation_tuile(int nb_rota)
         std::rotate(agencement.begin(), agencement.begin() + 1, agencement.end());
     }
 }
+
 bool Tuile::operator==(const Tuile& autre) const {
-    return id_tuile == autre.id_tuile; 
+    return id_tuile == autre.id_tuile;
 }

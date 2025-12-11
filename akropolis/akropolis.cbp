@@ -123,22 +123,20 @@
 				</Linker>
 			</Target>
 		</Build>
-		<Unit filename="../abstract/Construction.cpp" />
 		<Unit filename="../abstract/Construction.h" />
 		<Unit filename="../abstract/Quartier.cpp" />
 		<Unit filename="../abstract/Quartier.h" />
-		<Unit filename="../exceptions/Recouvrir.cpp" />
-		<Unit filename="../exceptions/Recouvrir.h" />
+		<Unit filename="../exceptions/JoueurException.cpp" />
+		<Unit filename="../exceptions/JoueurException.h" />
 		<Unit filename="../jeu/Joueur.cpp" />
 		<Unit filename="../jeu/Joueur.h" />
+		<Unit filename="../jeu/Score.cpp" />
+		<Unit filename="../jeu/Score.h" />
 		<Unit filename="../jeu/Partie.cpp" />
 		<Unit filename="../jeu/Partie.h" />
-		<Unit filename="../plateau/Carriere.cpp" />
 		<Unit filename="../plateau/Carriere.h" />
 		<Unit filename="../plateau/Caserne.cpp" />
 		<Unit filename="../plateau/Caserne.h" />
-		<Unit filename="../plateau/ChaineHabitation.cpp" />
-		<Unit filename="../plateau/ChaineHabitation.h" />
 		<Unit filename="../plateau/Chantier.cpp" />
 		<Unit filename="../plateau/Chantier.h" />
 		<Unit filename="../plateau/Cite.cpp" />

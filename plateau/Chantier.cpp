@@ -2,7 +2,7 @@
 #include <iostream>
 #include <algorithm>
 #include <random>
-#include <array> // Add this include to fix E0070
+#include <array> 
 
 using namespace std;
 
@@ -51,7 +51,7 @@ Chantier::Chantier(int nb_joueurs) {
     }
 
     // Le chantier commence avec le maximum possible
-    taille_chantier = min(taille_max_chantier, (int)pioche.size());
+    taille_chantier = min(taille_max_chantier, (int)pioche.size()); //A REVOIR
 
 }
 
@@ -76,6 +76,7 @@ void Chantier::maj_chantier(Tuile* tuile_a_supprimer) {
     auto it = find(pioche.begin(), pioche.end(), tuile_a_supprimer);
     if (it != pioche.end()) {
         pioche.erase(it);
+        tuile_usees.push_back(tuile_a_supprimer);
 
         // Diminution normale du chantier
         if (taille_chantier > 2) {
@@ -90,4 +91,11 @@ void Chantier::maj_chantier(Tuile* tuile_a_supprimer) {
 
 bool Chantier::est_vide() const {
     return pioche.size() < 2;
+}
+
+Chantier::~Chantier() {
+    for (auto t : pioche)
+        delete t;
+    for (auto t : tuile_usees)
+        delete t;
 }

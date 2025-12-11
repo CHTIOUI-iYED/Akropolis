@@ -2,18 +2,18 @@
 #include <iostream>
 void Place::afficher_construction() const {
     if (couleur == "bleu") {
-        std::cout << "PB";
+        std::cout << "eH";
     }
     else if (couleur == "vert") {
-        std::cout << "PV";
+        std::cout << "eJ";
     }
     else if (couleur == "jaune") {
-        std::cout << "PJ";
+        std::cout << "eM";
     }
     else if (couleur == "rouge") {
-        std::cout << "PR";
+        std::cout << "eC";
     }
     else if (couleur == "violet") {
-        std::cout << "PP";
+        std::cout << "eT";
     }
 }

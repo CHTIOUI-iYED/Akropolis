@@ -1,99 +1,176 @@
 # depslib dependency file v1.0
-1763289322 source:c:\users\r\desktop\lo21-projet\akropolis\abstract\construction.cpp
-	"Construction.h"
 
-1763289322 c:\users\r\desktop\lo21-projet\akropolis\abstract\construction.h
+1764897754 c:\users\r\desktop\lo21-projet\akropolis\abstract\construction.h
 	<string>
+	<vector>
 
-1764144060 source:c:\users\r\desktop\lo21-projet\akropolis\abstract\quartier.cpp
+1764677672 source:c:\users\r\desktop\lo21-projet\akropolis\abstract\quartier.cpp
 	"Quartier.h"
 
-1764144060 c:\users\r\desktop\lo21-projet\akropolis\abstract\quartier.h
+1764904023 c:\users\r\desktop\lo21-projet\akropolis\abstract\quartier.h
 	"Construction.h"
 	<vector>
 
-1763289322 source:c:\users\r\desktop\lo21-projet\akropolis\exceptions\recouvrir.cpp
-	"Recouvrir.h"
 
 1763289322 c:\users\r\desktop\lo21-projet\akropolis\exceptions\recouvrir.h
 
-1763289322 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\carriere.cpp
-	"Carriere.h"
 
-1763289322 c:\users\r\desktop\lo21-projet\akropolis\plateau\carriere.h
+1764904024 c:\users\r\desktop\lo21-projet\akropolis\plateau\carriere.h
 	"../abstract/Construction.h"
 	<string>
+	<iostream>
 
-1763923111 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\caserne.cpp
+1764897748 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\caserne.cpp
 	"Caserne.h"
 	<vector>
+	<iostream>
 
-1763923111 c:\users\r\desktop\lo21-projet\akropolis\plateau\caserne.h
+1764897744 c:\users\r\desktop\lo21-projet\akropolis\plateau\caserne.h
 	"../abstract/Quartier.h"
 	<vector>
 
-1764144060 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\chainehabitation.cpp
-	"ChaineHabitation.h"
 
 1764144060 c:\users\r\desktop\lo21-projet\akropolis\plateau\chainehabitation.h
 	<vector>
 	"Habitation.h"
 
-1764144060 c:\users\r\desktop\lo21-projet\akropolis\plateau\habitation.h
+1764904418 c:\users\r\desktop\lo21-projet\akropolis\plateau\habitation.h
 	"../abstract/Quartier.h"
 	<vector>
 
-1764147918 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\coordonnee.cpp
+1764677682 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\coordonnee.cpp
 	"Coordonnee.h"
 
-1764154989 c:\users\r\desktop\lo21-projet\akropolis\plateau\coordonnee.h
+1764904024 c:\users\r\desktop\lo21-projet\akropolis\plateau\coordonnee.h
 	<vector>
 
-1763289322 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\hexagone.cpp
+1764904024 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\hexagone.cpp
 	"Hexagone.h"
+	<iostream>
 
-1764155039 c:\users\r\desktop\lo21-projet\akropolis\plateau\hexagone.h
+1764904024 c:\users\r\desktop\lo21-projet\akropolis\plateau\hexagone.h
 	"../abstract/Construction.h"
 
-1764144060 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\jardin.cpp
+1764897707 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\jardin.cpp
 	"Jardin.h"
 	<vector>
+	<iostream>
 
-1764144060 c:\users\r\desktop\lo21-projet\akropolis\plateau\jardin.h
+1764897702 c:\users\r\desktop\lo21-projet\akropolis\plateau\jardin.h
 	"../abstract/Quartier.h"
 	<vector>
 
-1763289322 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\place.cpp
+1764677682 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\place.cpp
 	"Place.h"
+	<iostream>
 
-1763289322 c:\users\r\desktop\lo21-projet\akropolis\plateau\place.h
+1764904024 c:\users\r\desktop\lo21-projet\akropolis\plateau\place.h
+	<iostream>
 	"../abstract/Construction.h"
 
-1763923111 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\temple.cpp
+1764897683 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\temple.cpp
 	"Temple.h"
 	<vector>
+	<iostream>
 
-1763923111 c:\users\r\desktop\lo21-projet\akropolis\plateau\temple.h
+1764897675 c:\users\r\desktop\lo21-projet\akropolis\plateau\temple.h
 	"../abstract/Quartier.h"
 	<vector>
 
-1764145281 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\cite.cpp
+1764890462 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\cite.cpp
 	"Cite.h"
+	<set>
+	<iostream>
 
-1764143522 c:\users\r\desktop\lo21-projet\akropolis\plateau\cite.h
+1764904400 c:\users\r\desktop\lo21-projet\akropolis\plateau\cite.h
 	"Hexagone.h"
 	"Tuile.h"
 	"Coordonnee.h"
 	<map>
 	<memory>
 
-1764143522 c:\users\r\desktop\lo21-projet\akropolis\plateau\tuile.h
+1764904024 c:\users\r\desktop\lo21-projet\akropolis\plateau\tuile.h
 	"../abstract/Construction.h"
+	"./Carriere.h"
+	"./Jardin.h"
+	"./Temple.h"
+	"./Marche.h"
+	"./Caserne.h"
+	"./Habitation.h"
+	"./Place.h"
+	<vector>
 
-1763289322 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\tuile.cpp
+1764892857 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\tuile.cpp
 	"Tuile.h"
-
-1763289322 source:c:\users\r\desktop\lo21-projet\akropolis\akropolis\akropolis.cpp
 	<iostream>
-	"../plateau/Carriere.h"
+	<string>
+	<algorithm>
+
+1764677682 source:c:\users\r\desktop\lo21-projet\akropolis\akropolis\akropolis.cpp
+	<iostream>
+	"../jeu/Partie.h"
+
+1764904499 c:\users\r\desktop\lo21-projet\akropolis\plateau\marche.h
+	"../abstract/Quartier.h"
+	<vector>
+
+1764889017 c:\users\r\desktop\lo21-projet\akropolis\jeu\partie.h
+	<vector>
+	<string>
+	<iostream>
+	<algorithm>
+	"Joueur.h"
+	"../plateau/Chantier.h"
+
+1764904320 c:\users\r\desktop\lo21-projet\akropolis\jeu\joueur.h
+	"../plateau/Cite.h"
+	"../plateau/Chantier.h"
+	"../exceptions/JoueurException.h"
+	"./Score.h"
+	<string>
+	<iostream>
+	<memory>
+
+1764904024 c:\users\r\desktop\lo21-projet\akropolis\plateau\chantier.h
+	"Tuile.h"
+	<vector>
+
+1764677682 c:\users\r\desktop\lo21-projet\akropolis\exceptions\joueurexception.h
+	<stdexcept>
+	<string>
+
+1764904238 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\marche.cpp
+	"Marche.h"
+	"Place.h"
+	<vector>
+	<iostream>
+
+1764898645 c:\users\r\desktop\lo21-projet\akropolis\jeu\score.h
+	"../plateau/Cite.h"
+
+1764904024 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\chantier.cpp
+	"Chantier.h"
+	<iostream>
+	<algorithm>
+	<random>
+	<array>
+
+1764897713 source:c:\users\r\desktop\lo21-projet\akropolis\plateau\habitation.cpp
+	"Habitation.h"
+	<vector>
+	<iostream>
+
+1764888878 source:c:\users\r\desktop\lo21-projet\akropolis\jeu\joueur.cpp
+	<vector>
+	<set>
+
+1764890637 source:c:\users\r\desktop\lo21-projet\akropolis\jeu\partie.cpp
+	<iostream>
+	<limits>
+
+1764677682 source:c:\users\r\desktop\lo21-projet\akropolis\exceptions\joueurexception.cpp
+	"JoueurException.h"
+
+1764898136 source:c:\users\r\desktop\lo21-projet\akropolis\jeu\score.cpp
+	"Score.h"
 

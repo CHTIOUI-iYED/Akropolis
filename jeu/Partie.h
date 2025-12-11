@@ -2,18 +2,18 @@
 #include <vector>
 #include <string>
 #include <iostream>
-#include <algorithm> 
+#include <algorithm>
 #include "Joueur.h"
-#include "../plateau/Chantier.h" 
+#include "../plateau/Chantier.h"
 
 class Partie {
 private:
     static Partie* instance;
     const int nb_joueurs;
     bool courante;
-    bool variantes[5];
+    bool variantes[5]; //Ne pas supprimer ce commentaire : Habitation, Marche, Caserne, Temple, Jardin
     std::vector<Joueur*> joueurs;
-    Chantier* chantier; 
+    Chantier* chantier;
     Partie(int j, bool c, const bool var[5], const std::vector<std::string>& noms);
 public:
     Partie(const Partie&) = delete;
@@ -25,6 +25,5 @@ public:
     int getNbJoueurs() const;
     std::vector<Joueur*> determiner_classement();
     void jouer();
-    Chantier* getChantier() const { return chantier; }
-    const std::vector<Joueur*>& getJoueurs() const { return joueurs; }
+    const bool* get_variantes() const{ return variantes;}
 };

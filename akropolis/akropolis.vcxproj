@@ -123,14 +123,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\abstract\Construction.cpp" />
     <ClCompile Include="..\abstract\Quartier.cpp" />
-    <ClCompile Include="..\exceptions\Recouvrir.cpp" />
     <ClCompile Include="..\jeu\Joueur.cpp" />
     <ClCompile Include="..\jeu\Partie.cpp" />
-    <ClCompile Include="..\plateau\Carriere.cpp" />
+    <ClCompile Include="..\jeu\Score.cpp" />
     <ClCompile Include="..\plateau\Caserne.cpp" />
-    <ClCompile Include="..\plateau\ChaineHabitation.cpp" />
     <ClCompile Include="..\plateau\Chantier.cpp" />
     <ClCompile Include="..\plateau\Cite.cpp" />
     <ClCompile Include="..\plateau\Coordonnee.cpp">

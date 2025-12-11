@@ -1,5 +1,6 @@
 C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/akropolis_app_autogen/EWIEGA46WW/moc_mainwindow.cpp: C:/Users/chtio/Documents/akropolis/mainwindow.h \
   C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/akropolis_app_autogen/moc_predefs.h \
+  C:/Qt/6.10.1/mingw_64/include/QtCore/QVector \
   C:/Qt/6.10.1/mingw_64/include/QtCore/q17memory.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/q20functional.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/q20iterator.h \
@@ -126,6 +127,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtCore/qutf8stringview.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qvariant.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qvarlengtharray.h \
+  C:/Qt/6.10.1/mingw_64/include/QtCore/qvector.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qversiontagging.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qxptype_traits.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qyieldcpu.h \
@@ -142,8 +144,6 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtGui/qimage.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qkeysequence.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpaintdevice.h \
-  C:/Qt/6.10.1/mingw_64/include/QtGui/qpainter.h \
-  C:/Qt/6.10.1/mingw_64/include/QtGui/qpainterpath.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpalette.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpen.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpicture.h \
@@ -164,9 +164,6 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QCheckBox \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGraphicsPolygonItem \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGraphicsScene \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGraphicsView \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGroupBox \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLabel \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLineEdit \
@@ -174,21 +171,21 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QPushButton \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QRadioButton \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QStackedWidget \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QVBoxLayout \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QWidget \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractbutton.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcheckbox.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgraphicsitem.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgraphicsscene.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgraphicsview.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgroupbox.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlabel.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayout.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayoutitem.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlineedit.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qmainwindow.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qpushbutton.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qradiobutton.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qscrollarea.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qsizepolicy.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qstackedwidget.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtabwidget.h \
@@ -409,6 +406,5 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h \
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
-  C:/Users/chtio/Documents/akropolis/VueMenue.h \
-  C:/Users/chtio/Documents/akropolis/VuePartie.h \
-  C:/Users/chtio/Documents/akropolis/VuePlateau.h
+  C:/Users/chtio/Documents/akropolis/vuemenue.h \
+  C:/Users/chtio/Documents/akropolis/vuepartie.h

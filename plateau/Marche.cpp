@@ -15,18 +15,20 @@
 
 bool Marche::est_valide(const std::vector<Construction*>& voisins)const {
     for (Construction* voisin : voisins) {
-        if (voisin->get_type_construction() == "Marche") {
-            return false; 
+        if (voisin){
+            if (voisin->get_type_construction() == "Marche") {
+            return false;
+            }
         }
     }
-    return true; 
+    return true;
 }
-bool Marche::variante_place(std::vector<Construction*>& voisins) {
+bool Marche::est_valide_variante(const std::vector<Construction*>& voisins, const int etage) const{
     for (Construction* voisin : voisins) {
         if (voisin != nullptr) {
             Place* p = dynamic_cast<Place*>(voisin);
             if (p != nullptr && p->getCouleur() == "Rouge") {
-                return true; 
+                return true;
             }
         }
     }

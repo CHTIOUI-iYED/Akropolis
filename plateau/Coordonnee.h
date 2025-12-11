@@ -27,7 +27,8 @@ public:
 
     // Vérifie si une autre coordonée est sa voisine :
     bool est_voisine(const Coordonnee& c) const;
+	~Coordonnee() = default;
 };
 
 // Vérifie si 3 coordonnées sont des voisines :
-bool trio_coordonnees_voisines(const Coordonnee& c1, const Coordonnee& c2, const Coordonnee& c3);
+bool trio_coordonnees_voisines(const Coordonnee& c1, const Coordonnee& c2, const Coordonnee& c3) ;

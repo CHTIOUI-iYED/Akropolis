@@ -41,6 +41,15 @@ public:
         agencement.push_back(creerConstruction(t2));
         agencement.push_back(creerConstruction(t3));
     };
+    Tuile(int id, TypeConstruction t1, TypeConstruction t2, TypeConstruction t3, TypeConstruction t4) :id_tuile(id)
+    {
+        agencement.push_back(creerConstruction(t1));
+        agencement.push_back(creerConstruction(t2));
+        agencement.push_back(creerConstruction(t3));
+        agencement.push_back(creerConstruction(t4));
+
+    };
+
 
 
     ~Tuile() {

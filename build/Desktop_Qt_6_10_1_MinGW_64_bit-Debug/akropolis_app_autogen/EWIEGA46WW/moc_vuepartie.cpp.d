@@ -50,7 +50,6 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtCore/qglobalstatic.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qhash.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qhashfunctions.h \
-  C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevice.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevicebase.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qiterable.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qiterator.h \
@@ -122,7 +121,6 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtCore/qtversionchecks.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qtypeinfo.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qtypes.h \
-  C:/Qt/6.10.1/mingw_64/include/QtCore/qurl.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qutf8stringview.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qvariant.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qvarlengtharray.h \
@@ -142,40 +140,20 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtGui/qimage.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qkeysequence.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpaintdevice.h \
-  C:/Qt/6.10.1/mingw_64/include/QtGui/qpainter.h \
-  C:/Qt/6.10.1/mingw_64/include/QtGui/qpainterpath.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpalette.h \
-  C:/Qt/6.10.1/mingw_64/include/QtGui/qpen.h \
-  C:/Qt/6.10.1/mingw_64/include/QtGui/qpicture.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpixelformat.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpixmap.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpolygon.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qregion.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qrgb.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qrgba64.h \
-  C:/Qt/6.10.1/mingw_64/include/QtGui/qtextdocument.h \
-  C:/Qt/6.10.1/mingw_64/include/QtGui/qtextoption.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qtgui-config.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qtguiexports.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qtguiglobal.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qtransform.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGraphicsPolygonItem \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGraphicsScene \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGraphicsView \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLabel \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QPushButton \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QWidget \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractbutton.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractscrollarea.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgraphicsitem.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgraphicsscene.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgraphicsview.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlabel.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qpushbutton.h \
-  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qscrollarea.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qsizepolicy.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgets-config.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgetsexports.h \
@@ -393,5 +371,4 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/sys/types.h \
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h \
   C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
-  C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
-  C:/Users/chtio/Documents/akropolis/VuePlateau.h
+  C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h

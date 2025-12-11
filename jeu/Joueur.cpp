@@ -1,23 +1,35 @@
 ﻿#include "Joueur.h"
 #include <vector>
 #include <set>
+#include <iostream>
 void Joueur::confirmer_emplacement(Chantier& chantier){
     for (size_t i = 0; i < cite->get_position_temporaire().size(); i++) {
         Coordonnee c = cite->get_position_temporaire()[i];
         Hexagone& hex = cite->recherche_hexagone(c);
+        Construction* ancienne_constru = hex.get_constru();
         Construction* constru = cite->get_tuile_temporaire()->get_constru(i);
         hex.set_est_vide(false);
 
-        if (constru) {
-            if (constru->get_type_construction()=="Carriere"){
+        if (ancienne_constru) {
+            if (ancienne_constru->get_type_construction()=="carriere"){
                 nb_pierres += 1;
-
 			}
             hex.set_etage(hex.get_etage() + 1);
-
         }
 
-        hex.set_constru(constru);
+        if (constru){
+            if (constru->get_type_construction()=="Habitation"){
+                Habitation* h = dynamic_cast<Habitation*>(constru);
+                h->rejoindre_des_chaines(cite->get_voisins(c), hex.get_etage());
+
+                hex.set_constru(h);
+            }else{
+                hex.set_constru(constru);
+            }
+        }else{
+            hex.set_constru(nullptr); //Il faudrait raise une erreur ici noramlement
+        }
+
 
 	}
     chantier.maj_chantier(cite->get_tuile_temporaire());
@@ -39,7 +51,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
 
         // --- Vérification autour de c1 ---
         for (const Coordonnee& c : c1.get_voisines()) {
-            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->contient(c)) continue; 
             if (!cite->recherche_hexagone(c).get_est_vide()) {
                 continuite = true;
             }
@@ -47,7 +59,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
 
         // --- Vérification autour de c2 ---
         for (const Coordonnee& c : c2.get_voisines()) {
-            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->contient(c)) continue;   
             if (!cite->recherche_hexagone(c).get_est_vide()) {
                 continuite = true;
             }
@@ -55,7 +67,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
 
         // --- Vérification autour de c3 ---
         for (const Coordonnee& c : c3.get_voisines()) {
-            if (!cite->contient(c)) continue;       // 🔥 AJOUT ICI
+            if (!cite->contient(c)) continue; 
             if (!cite->recherche_hexagone(c).get_est_vide()) {
                 continuite = true;
             }
@@ -67,6 +79,9 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
             Hexagone& h1 = cite->recherche_hexagone(c1);
             Hexagone& h2 = cite->recherche_hexagone(c2);
             Hexagone& h3 = cite->recherche_hexagone(c3);
+            std::cout << "h1 vide ? " << h1.get_est_vide() << "\n";
+            std::cout << "h2 vide ? " << h2.get_est_vide() << "\n";
+            std::cout << "h3 vide ? " << h3.get_est_vide() << "\n";
 
             //Vérifier si tout les Hexagones sur lesquels on construit sont vides :
             if ((h1.get_est_vide()) && (h2.get_est_vide()) && (h3.get_est_vide())){
@@ -78,9 +93,17 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
                 bool etage_uniforme = (h1.get_etage() == h2.get_etage()) && (h2.get_etage() == h3.get_etage());
 
                 // Vérifier qu'on construit à cheval entre deux tuiles :
-                bool a_cheval = ((h1.get_constru())->get_id_mere() != (h2.get_constru())->get_id_mere())
-                            || ((h2.get_constru())->get_id_mere() != (h3.get_constru())->get_id_mere())
-                            || ((h3.get_constru())->get_id_mere() != (h1.get_constru())->get_id_mere());
+                Construction* cons1 = h1.get_constru();
+                Construction* cons2 = h2.get_constru();
+                Construction* cons3 = h3.get_constru();
+
+                bool a_cheval = false;
+
+                if (cons1 && cons2 && cons3) {
+                    a_cheval = (cons1->get_id_mere() != cons2->get_id_mere())
+                        || (cons2->get_id_mere() != cons3->get_id_mere())
+                        || (cons3->get_id_mere() != cons1->get_id_mere());
+                }
 
                 if (not(etage_uniforme)){
                     throw JoueurException("Impossible de construire sur plusieurs étages à la fois.");
@@ -101,51 +124,7 @@ void Joueur::choisir_tuile(int rang, Chantier& chantier) {
 		throw JoueurException("Cette tuile est trop chère.");
 	cite->set_tuile_temporaire(chantier.get_tuile(rang));
 }
-void Joueur::maj_score() {
 
-    auto& chaines = cite->get_habitations();
-    int bonus_jardin = 0;
-    int bonus_habitation = 0;
-    int bonus_temple = 0;
-    int bonus_caserne = 0;
-    int bonus_marche = 0;
-
-    for (auto& tuple : cite->get_carte()) {
-
-        const Coordonnee& coord = tuple.first;
-        Hexagone& hex = cite->recherche_hexagone(coord);
-        Construction* constr = hex.get_constru();
-        if (constr) {
-            if (constr->get_type_construction() == "Place") {
-                std::string couleur = dynamic_cast<Place*>(constr)->getCouleur();
-
-                if (couleur == "jaune") // a revoir
-                    bonus_marche += 2;
-                else if (couleur == "violet")
-                    bonus_temple += 2;
-                else if (couleur == "rouge")
-                    bonus_caserne += 2;
-                else if (couleur == "vert")
-                    bonus_jardin += 3;
-                else bonus_habitation += 1;
-
-            }
-
-            if (constr->est_valide(cite->get_voisins(coord))) {
-                score += 1 + hex.get_etage();
-            }
-        }
-    }
-    
-    
-
-    
-    int max = 0;
-    for (auto& tuple : chaines) {
-        
-            if (tuple.second > max)
-                max = tuple.second.get_longueur();
-        }
-    score += max;
-    }
-
+void Joueur::changer_tuile() {
+	cite->set_tuile_temporaire(nullptr);
+}

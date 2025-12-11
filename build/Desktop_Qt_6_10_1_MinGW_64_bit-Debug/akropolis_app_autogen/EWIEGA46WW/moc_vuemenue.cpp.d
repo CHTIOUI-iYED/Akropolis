@@ -1,5 +1,6 @@
 C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/akropolis_app_autogen/EWIEGA46WW/moc_vuemenue.cpp: C:/Users/chtio/Documents/akropolis/vuemenue.h \
   C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/akropolis_app_autogen/moc_predefs.h \
+  C:/Qt/6.10.1/mingw_64/include/QtCore/QVector \
   C:/Qt/6.10.1/mingw_64/include/QtCore/q17memory.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/q20functional.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/q20iterator.h \
@@ -50,6 +51,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtCore/qglobalstatic.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qhash.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qhashfunctions.h \
+  C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevice.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevicebase.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qiterable.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qiterator.h \
@@ -125,6 +127,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtCore/qutf8stringview.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qvariant.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qvarlengtharray.h \
+  C:/Qt/6.10.1/mingw_64/include/QtCore/qvector.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qversiontagging.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qxptype_traits.h \
   C:/Qt/6.10.1/mingw_64/include/QtCore/qyieldcpu.h \
@@ -143,6 +146,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpaintdevice.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpalette.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpen.h \
+  C:/Qt/6.10.1/mingw_64/include/QtGui/qpicture.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpixelformat.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpixmap.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qpolygon.h \
@@ -161,14 +165,21 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QCheckBox \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGroupBox \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLabel \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QPushButton \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QRadioButton \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QVBoxLayout \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QWidget \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractbutton.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcheckbox.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgroupbox.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlabel.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayout.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayoutitem.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlineedit.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qpushbutton.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qradiobutton.h \

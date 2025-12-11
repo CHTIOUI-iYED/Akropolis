@@ -13,13 +13,15 @@
     return *this;
 }*/
 
-bool Temple::est_valide(const std::vector<Construction*>& voisins) const{
-    if (voisins.size() < 6) {
-        return false;
+bool Temple::est_valide(const std::vector<Construction*>& voisins)const {
+    for (Construction* voisin : voisins) {
+        if (voisin == nullptr){
+            return false;
+        }
     }
-    return true; 
+    return true;
 }
-bool Temple::variante_hauteur(int etage) {
+bool Temple::est_valide_variante(const std::vector<Construction*>& voisins, const int etage) const{
     return (etage >= 1);
 }
 std::string Temple::get_type_construction() const {

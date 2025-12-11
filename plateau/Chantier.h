@@ -8,6 +8,7 @@ class Chantier {
 private:
     int taille_max_chantier;               // taille max du chantier
     int taille_chantier;
+    vector<Tuile*> tuile_usees;
     vector<Tuile*> pioche;    // tuiles disponibles dans le chantier
     int taille_de_pioche;// parler + ajouter au constructeur
     std::vector<TypeConstruction> element = {
@@ -82,5 +83,5 @@ public:
     Tuile* get_tuile(int i) const { return pioche[i]; }
     int get_taille() const { return taille_chantier; }
     bool est_vide() const;
-    ~Chantier() = default;
+	~Chantier();
 };
