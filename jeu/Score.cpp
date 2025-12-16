@@ -2,6 +2,7 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
+#include <algorithm>
 
 bool appartient(const std::vector<Coordonnee>& vec, Coordonnee element) {
     // std::find retourne un itérateur sur l'élément trouvé ou sur la fin du vecteur

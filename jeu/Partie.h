@@ -26,4 +26,6 @@ public:
     std::vector<Joueur*> determiner_classement();
     void jouer();
     const bool* get_variantes() const{ return variantes;}
+    Chantier* get_chantier() const { return chantier; }
+    const std::vector<Joueur*>& get_joueurs() const { return joueurs; }
 };

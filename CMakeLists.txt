@@ -6,9 +6,8 @@ include_directories(
     abstract
     jeu
     plateau
-    regles
     exceptions
-    .  # Ajoute le dossier courant pour trouver MainWindow.h
+    .
 )
 
 set(CMAKE_AUTOUIC ON)
@@ -24,8 +23,8 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
 # --- LISTE DE TOUS LES FICHIERS DU PROJET ---
 set(PROJECT_SOURCES
         main.cpp
-        MainWindow.cpp       # AJOUTÉ (Indispensable !)
-        MainWindow.h         # AJOUTÉ (Indispensable !)
+        MainWindow.cpp
+        MainWindow.h
 
         vuetuile.cpp
         vuetuile.h
@@ -37,7 +36,7 @@ set(PROJECT_SOURCES
         vueplateau.h
         vuepartie.cpp
         vuepartie.h
-        vuemenue.cpp         # Attention à l'orthographe "vuemenue" vue sur votre image
+        vuemenue.cpp
         vuemenue.h
         vuescore.cpp
         vuescore.h
@@ -47,6 +46,8 @@ set(PROJECT_SOURCES
         jeu/Partie.h
         jeu/Joueur.cpp
         jeu/Joueur.h
+        jeu/Score.cpp
+        jeu/Score.h
 
         # --- PLATEAU ---
         plateau/Chantier.cpp
@@ -59,8 +60,6 @@ set(PROJECT_SOURCES
         plateau/Tuile.h
         plateau/Coordonnee.cpp
         plateau/Coordonnee.h
-
-        # --- QUARTIERS ---
         plateau/Jardin.cpp
         plateau/Jardin.h
         plateau/Caserne.cpp
@@ -73,11 +72,10 @@ set(PROJECT_SOURCES
         plateau/Habitation.h
         plateau/Place.h
         plateau/Place.cpp
-        plateau/ChaineHabitation.cpp
-        plateau/ChaineHabitation.h
+        plateau/Carriere.h
+
 
         # --- ABSTRACT ---
-        abstract/Construction.cpp
         abstract/Construction.h
         abstract/Quartier.h
         abstract/Quartier.cpp
@@ -85,15 +83,13 @@ set(PROJECT_SOURCES
         # --- EXCEPTIONS ---
         exceptions/JoueurException.h
         exceptions/JoueurException.cpp
-        exceptions/Recouvrir.cpp
-        exceptions/Recouvrir.h
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(akropolis_app
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
-        # J'ai supprimé la liste en double ici qui causait des erreurs !
+        vueconstruction.h vueconstruction.cpp
     )
 else()
     if(ANDROID)

@@ -1,45 +1,25 @@
-#include "VuePlateau.h"
-#include <QPolygonF>
-#include <cmath> // pour cos, sin
+#include "vueplateau.h"
 #include <QPainter>
+// Ici, on inclut le vrai fichier car on en a besoin pour le code
+#include "plateau/Cite.h"
 
-// --- Implémentation de l'Item Hexagone ---
-HexagoneItem::HexagoneItem(int x, int y, int size) {
-    QPolygonF hexagon;
-    // Création géométrique de l'hexagone
-    for (int i = 0; i < 6; ++i) {
-        double angle_deg = 60 * i - 30;
-        double angle_rad = M_PI / 180 * angle_deg;
-        hexagon << QPointF(size * cos(angle_rad), size * sin(angle_rad));
-    }
-    setPolygon(hexagon);
-
-    // Calcul de la position écran (coord axiales vers pixels)
-    // C'est une approx, à ajuster selon votre classe Coordonnee
-    double w = size * sqrt(3);
-    double h = size * 2;
-    // Décalage basique pour l'exemple
-    setPos(x * w + (y % 2) * (w / 2), y * (h * 0.75));
-
-    setBrush(Qt::lightGray); // Couleur par défaut
-    setPen(QPen(Qt::black, 2));
+VuePlateau::VuePlateau(QWidget *parent) : QWidget(parent), cite(nullptr) {
+    // Initialisation
 }
 
-void HexagoneItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
-    QGraphicsPolygonItem::paint(painter, option, widget);
-    // Ici on pourra dessiner "C", "M", "H" au centre
-    painter->drawText(boundingRect(), Qt::AlignCenter, "H"); // Exemple H pour Habitation
+void VuePlateau::setCite(Cite* c) {
+    cite = c;      // On stocke le pointeur
+    rafraichir();  // On met à jour
 }
 
-// --- Implémentation de la Vue ---
-VuePlateau::VuePlateau(QWidget* parent) : QGraphicsView(parent) {
-    scene = new QGraphicsScene(this);
-    setScene(scene);
-    setRenderHint(QPainter::Antialiasing); // Pour que ce soit joli (pas pixelisé)
-    setBackgroundBrush(QBrush(QColor(50, 50, 50))); // Fond gris foncé
+void VuePlateau::rafraichir() {
+    update(); // Demande à Qt de redessiner (appellera paintEvent)
+}
 
-    // Test : Ajoutons quelques hexagones pour voir le rendu
-    scene->addItem(new HexagoneItem(0, 0));
-    scene->addItem(new HexagoneItem(1, 0));
-    scene->addItem(new HexagoneItem(0, 1));
+void VuePlateau::paintEvent(QPaintEvent *) {
+    QPainter painter(this);
+    // Dessine un fond gris pour voir la zone
+    painter.fillRect(rect(), Qt::lightGray);
+
+    // (Plus tard, le code de ton pote ira ici pour dessiner les hexagones de 'cite')
 }

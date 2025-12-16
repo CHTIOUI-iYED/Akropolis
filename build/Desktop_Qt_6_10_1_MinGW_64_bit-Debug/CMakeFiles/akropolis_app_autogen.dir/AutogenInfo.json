@@ -334,12 +334,6 @@
 			null
 		],
 		[
-			"C:/Users/chtio/Documents/akropolis/exceptions/Recouvrir.h",
-			"MU",
-			"RHBJBCZP5P/moc_Recouvrir.cpp",
-			null
-		],
-		[
 			"C:/Users/chtio/Documents/akropolis/jeu/Joueur.h",
 			"MU",
 			"BXPN2HZOU7/moc_Joueur.cpp",
@@ -352,21 +346,27 @@
 			null
 		],
 		[
+			"C:/Users/chtio/Documents/akropolis/jeu/Score.h",
+			"MU",
+			"BXPN2HZOU7/moc_Score.cpp",
+			null
+		],
+		[
 			"C:/Users/chtio/Documents/akropolis/mainwindow.h",
 			"MU",
 			"EWIEGA46WW/moc_mainwindow.cpp",
 			null
 		],
 		[
-			"C:/Users/chtio/Documents/akropolis/plateau/Caserne.h",
+			"C:/Users/chtio/Documents/akropolis/plateau/Carriere.h",
 			"MU",
-			"EDJEGNXR2A/moc_Caserne.cpp",
+			"EDJEGNXR2A/moc_Carriere.cpp",
 			null
 		],
 		[
-			"C:/Users/chtio/Documents/akropolis/plateau/ChaineHabitation.h",
+			"C:/Users/chtio/Documents/akropolis/plateau/Caserne.h",
 			"MU",
-			"EDJEGNXR2A/moc_ChaineHabitation.cpp",
+			"EDJEGNXR2A/moc_Caserne.cpp",
 			null
 		],
 		[
@@ -436,6 +436,12 @@
 			null
 		],
 		[
+			"C:/Users/chtio/Documents/akropolis/vueconstruction.h",
+			"MU",
+			"EWIEGA46WW/moc_vueconstruction.cpp",
+			null
+		],
+		[
 			"C:/Users/chtio/Documents/akropolis/vuehexagone.h",
 			"MU",
 			"EWIEGA46WW/moc_vuehexagone.cpp",
@@ -501,7 +507,6 @@
 		"C:/Users/chtio/Documents/akropolis/abstract",
 		"C:/Users/chtio/Documents/akropolis/jeu",
 		"C:/Users/chtio/Documents/akropolis/plateau",
-		"C:/Users/chtio/Documents/akropolis/regles",
 		"C:/Users/chtio/Documents/akropolis/exceptions",
 		"C:/Users/chtio/Documents/akropolis",
 		"C:/Qt/6.10.1/mingw_64/include/QtCore",
@@ -550,11 +555,6 @@
 	"SOURCES" : 
 	[
 		[
-			"C:/Users/chtio/Documents/akropolis/abstract/Construction.cpp",
-			"MU",
-			null
-		],
-		[
 			"C:/Users/chtio/Documents/akropolis/abstract/Quartier.cpp",
 			"MU",
 			null
@@ -564,21 +564,12 @@
 			"MU",
 			null
 		],
-		[
-			"C:/Users/chtio/Documents/akropolis/exceptions/Recouvrir.cpp",
-			"MU",
-			null
-		],
 		[ "C:/Users/chtio/Documents/akropolis/jeu/Joueur.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/jeu/Partie.cpp", "MU", null ],
+		[ "C:/Users/chtio/Documents/akropolis/jeu/Score.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/main.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/mainwindow.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/plateau/Caserne.cpp", "MU", null ],
-		[
-			"C:/Users/chtio/Documents/akropolis/plateau/ChaineHabitation.cpp",
-			"MU",
-			null
-		],
 		[ "C:/Users/chtio/Documents/akropolis/plateau/Chantier.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/plateau/Cite.cpp", "MU", null ],
 		[
@@ -598,6 +589,7 @@
 		[ "C:/Users/chtio/Documents/akropolis/plateau/Temple.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/plateau/Tuile.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/vuechantier.cpp", "MU", null ],
+		[ "C:/Users/chtio/Documents/akropolis/vueconstruction.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/vuehexagone.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/vuemenue.cpp", "MU", null ],
 		[ "C:/Users/chtio/Documents/akropolis/vuepartie.cpp", "MU", null ],

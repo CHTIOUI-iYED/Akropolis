@@ -66,11 +66,11 @@ VueMenu::VueMenu(QWidget *parent) : QWidget(parent) {
     QVBoxLayout* layoutVar = new QVBoxLayout(groupVariantes);
 
     QStringList nomsVariantes = {
-        "Habitations (Valeur > 10)",
-        "Marchés (Adjacence marché)",
-        "Casernes (Espaces vides)",
-        "Temples (Hauteur)",
-        "Jardins (Lac)"
+        "Habitations",
+        "Marchés",
+        "Casernes",
+        "Temples",
+        "Jardins"
     };
 
     for(const QString& nom : nomsVariantes) {

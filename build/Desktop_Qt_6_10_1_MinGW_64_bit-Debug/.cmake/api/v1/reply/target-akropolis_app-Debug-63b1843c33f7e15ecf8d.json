@@ -52,7 +52,7 @@
 			{
 				"command" : 3,
 				"file" : 1,
-				"line" : 93,
+				"line" : 89,
 				"parent" : 0
 			},
 			{
@@ -76,19 +76,19 @@
 			{
 				"command" : 4,
 				"file" : 1,
-				"line" : 124,
+				"line" : 120,
 				"parent" : 0
 			},
 			{
 				"command" : 5,
 				"file" : 1,
-				"line" : 110,
+				"line" : 106,
 				"parent" : 0
 			},
 			{
 				"command" : 8,
 				"file" : 1,
-				"line" : 22,
+				"line" : 21,
 				"parent" : 0
 			},
 			{
@@ -359,10 +359,6 @@
 				},
 				{
 					"backtrace" : 42,
-					"path" : "C:/Users/chtio/Documents/akropolis/regles"
-				},
-				{
-					"backtrace" : 42,
 					"path" : "C:/Users/chtio/Documents/akropolis/exceptions"
 				},
 				{
@@ -429,23 +425,22 @@
 				36,
 				38,
 				40,
-				43,
-				44,
-				46,
+				42,
+				45,
 				49,
 				51,
-				52
+				53
 			]
 		}
 	],
 	"dependencies" : 
 	[
 		{
-			"id" : "akropolis_app_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
-		},
-		{
 			"backtrace" : 0,
 			"id" : "akropolis_app_autogen::@6890427a1f51a3e7e1df"
+		},
+		{
+			"id" : "akropolis_app_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "akropolis_app::@6890427a1f51a3e7e1df",
@@ -577,12 +572,11 @@
 				36,
 				38,
 				40,
-				43,
-				44,
-				46,
+				42,
+				45,
 				49,
 				51,
-				52
+				53
 			]
 		},
 		{
@@ -609,12 +603,13 @@
 				37,
 				39,
 				41,
-				42,
-				45,
+				43,
+				44,
+				46,
 				47,
 				48,
 				50,
-				53
+				52
 			]
 		},
 		{
@@ -760,6 +755,17 @@
 		{
 			"backtrace" : 4,
 			"compileGroupIndex" : 0,
+			"path" : "jeu/Score.cpp",
+			"sourceGroupIndex" : 0
+		},
+		{
+			"backtrace" : 4,
+			"path" : "jeu/Score.h",
+			"sourceGroupIndex" : 1
+		},
+		{
+			"backtrace" : 4,
+			"compileGroupIndex" : 0,
 			"path" : "plateau/Chantier.cpp",
 			"sourceGroupIndex" : 0
 		},
@@ -880,20 +886,8 @@
 		},
 		{
 			"backtrace" : 4,
-			"compileGroupIndex" : 0,
-			"path" : "plateau/ChaineHabitation.cpp",
-			"sourceGroupIndex" : 0
-		},
-		{
-			"backtrace" : 4,
-			"path" : "plateau/ChaineHabitation.h",
+			"path" : "plateau/Carriere.h",
 			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 4,
-			"compileGroupIndex" : 0,
-			"path" : "abstract/Construction.cpp",
-			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 4,
@@ -924,14 +918,14 @@
 		},
 		{
 			"backtrace" : 4,
-			"compileGroupIndex" : 0,
-			"path" : "exceptions/Recouvrir.cpp",
-			"sourceGroupIndex" : 0
+			"path" : "vueconstruction.h",
+			"sourceGroupIndex" : 1
 		},
 		{
 			"backtrace" : 4,
-			"path" : "exceptions/Recouvrir.h",
-			"sourceGroupIndex" : 1
+			"compileGroupIndex" : 0,
+			"path" : "vueconstruction.cpp",
+			"sourceGroupIndex" : 0
 		},
 		{
 			"backtrace" : 0,

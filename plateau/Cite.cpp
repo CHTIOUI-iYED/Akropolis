@@ -2,6 +2,7 @@
 #include <set>
 #include <iostream>
 #include <iomanip>
+#include <algorithm>
 Hexagone& Cite::recherche_hexagone(const Coordonnee& c) const {
     auto it = carte.find(c);
     if (it == carte.end()) {

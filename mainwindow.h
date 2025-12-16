@@ -1,6 +1,8 @@
 #pragma once
+
 #include <QMainWindow>
 #include <QStackedWidget>
+
 #include "vuemenue.h"
 #include "vuepartie.h"
 
@@ -11,11 +13,15 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-private slots:
-    void onLancerPartie(); // Slot qui recevra le signal du menu
+public slots:
+    // Slot appelé quand le signal "signalLancerPartie" est émis par le menu
+    void onLancerPartie();
 
 private:
-    QStackedWidget* stackedWidget; // Pour changer de page
+    // Le widget qui gère les "pages" (Menu -> Jeu)
+    QStackedWidget* stackedWidget;
+
+    // Tes deux écrans principaux
     VueMenu* vueMenu;
     VuePartie* vuePartie;
 };

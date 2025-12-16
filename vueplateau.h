@@ -1,21 +1,25 @@
 #pragma once
-#include <QGraphicsView>
-#include <QGraphicsScene>
-#include <QGraphicsPolygonItem>
+#include <QWidget>
 
-// Classe interne pour dessiner un hexagone
-class HexagoneItem : public QGraphicsPolygonItem {
-public:
-    HexagoneItem(int x, int y, int size = 30);
-protected:
-    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
-};
+// On déclare juste que la classe Cite existe (pour éviter les erreurs d'inclusions circulaires)
+class Cite;
 
-class VuePlateau : public QGraphicsView {
+class VuePlateau : public QWidget {
     Q_OBJECT
-private:
-    QGraphicsScene* scene;
+
 public:
-    VuePlateau(QWidget* parent = nullptr);
-    void ajouterHexagone(int x, int y, QString type); // Méthode de test
+    explicit VuePlateau(QWidget *parent = nullptr);
+
+    // Fonction pour recevoir la cité
+    void setCite(Cite* c);
+
+    // Fonction pour redessiner
+    void rafraichir();
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
+
+private:
+    // C'EST CETTE LIGNE QUI MANQUAIT :
+    Cite* cite;
 };
