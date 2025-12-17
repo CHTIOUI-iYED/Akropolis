@@ -15,10 +15,12 @@ void VueConstruction::paintEvent(QPaintEvent *) {
     double h = height();
     QPointF centre(w / 2.0, h / 2.0);
     // On réduit un peu le rayon (-1) pour que les bords ne soient pas coupés
-    double rayon = qMin(w, h) / 2.0 - 1;
+    double rayon = qMin(w, h) / 2.0 - 6;
+
+    if (rayon < 1) rayon = 1;
 
     for (int i = 0; i < 6; ++i) {
-        double angle_deg = 60 * i - 30;
+        double angle_deg = 60 * i;
         double angle_rad = 3.14159 / 180.0 * angle_deg;
         hexagone << QPointF(centre.x() + rayon * cos(angle_rad),
                             centre.y() + rayon * sin(angle_rad));

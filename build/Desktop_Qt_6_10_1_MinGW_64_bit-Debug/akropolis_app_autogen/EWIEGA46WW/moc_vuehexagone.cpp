@@ -31,72 +31,72 @@ QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 QT_WARNING_DISABLE_GCC("-Wuseless-cast")
 namespace {
-struct qt_meta_tag_ZN11VueHexagoneE_t {};
+struct qt_meta_tag_ZN11VuehexagoneE_t {};
 } // unnamed namespace
 
-template <> constexpr inline auto VueHexagone::qt_create_metaobjectdata<qt_meta_tag_ZN11VueHexagoneE_t>()
+template <> constexpr inline auto Vuehexagone::qt_create_metaobjectdata<qt_meta_tag_ZN11VuehexagoneE_t>()
 {
     namespace QMC = QtMocConstants;
     QtMocHelpers::StringRefStorage qt_stringData {
-        "VueHexagone",
+        "Vuehexagone",
         "hexClicked",
         "",
-        "Coordonnee",
-        "c"
+        "x",
+        "y"
     };
 
     QtMocHelpers::UintData qt_methods {
         // Signal 'hexClicked'
-        QtMocHelpers::SignalData<void(Coordonnee)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { 0x80000000 | 3, 4 },
+        QtMocHelpers::SignalData<void(int, int)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
+            { QMetaType::Int, 3 }, { QMetaType::Int, 4 },
         }}),
     };
     QtMocHelpers::UintData qt_properties {
     };
     QtMocHelpers::UintData qt_enums {
     };
-    return QtMocHelpers::metaObjectData<VueHexagone, qt_meta_tag_ZN11VueHexagoneE_t>(QMC::MetaObjectFlag{}, qt_stringData,
+    return QtMocHelpers::metaObjectData<Vuehexagone, qt_meta_tag_ZN11VuehexagoneE_t>(QMC::MetaObjectFlag{}, qt_stringData,
             qt_methods, qt_properties, qt_enums);
 }
-Q_CONSTINIT const QMetaObject VueHexagone::staticMetaObject = { {
+Q_CONSTINIT const QMetaObject Vuehexagone::staticMetaObject = { {
     QMetaObject::SuperData::link<QWidget::staticMetaObject>(),
-    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN11VueHexagoneE_t>.stringdata,
-    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN11VueHexagoneE_t>.data,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN11VuehexagoneE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN11VuehexagoneE_t>.data,
     qt_static_metacall,
     nullptr,
-    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN11VueHexagoneE_t>.metaTypes,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN11VuehexagoneE_t>.metaTypes,
     nullptr
 } };
 
-void VueHexagone::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
+void Vuehexagone::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
-    auto *_t = static_cast<VueHexagone *>(_o);
+    auto *_t = static_cast<Vuehexagone *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->hexClicked((*reinterpret_cast<std::add_pointer_t<Coordonnee>>(_a[1]))); break;
+        case 0: _t->hexClicked((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<int>>(_a[2]))); break;
         default: ;
         }
     }
     if (_c == QMetaObject::IndexOfMethod) {
-        if (QtMocHelpers::indexOfMethod<void (VueHexagone::*)(Coordonnee )>(_a, &VueHexagone::hexClicked, 0))
+        if (QtMocHelpers::indexOfMethod<void (Vuehexagone::*)(int , int )>(_a, &Vuehexagone::hexClicked, 0))
             return;
     }
 }
 
-const QMetaObject *VueHexagone::metaObject() const
+const QMetaObject *Vuehexagone::metaObject() const
 {
     return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
 }
 
-void *VueHexagone::qt_metacast(const char *_clname)
+void *Vuehexagone::qt_metacast(const char *_clname)
 {
     if (!_clname) return nullptr;
-    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN11VueHexagoneE_t>.strings))
+    if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN11VuehexagoneE_t>.strings))
         return static_cast<void*>(this);
     return QWidget::qt_metacast(_clname);
 }
 
-int VueHexagone::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+int Vuehexagone::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 {
     _id = QWidget::qt_metacall(_c, _id, _a);
     if (_id < 0)
@@ -115,8 +115,8 @@ int VueHexagone::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
 }
 
 // SIGNAL 0
-void VueHexagone::hexClicked(Coordonnee _t1)
+void Vuehexagone::hexClicked(int _t1, int _t2)
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1);
+    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1, _t2);
 }
 QT_WARNING_POP

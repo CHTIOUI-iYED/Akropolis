@@ -35,6 +35,7 @@ private slots:
     void onSauvegarderClicked();
     void onAnnulerClicked();
     void onTuileChantierChoisie(int index);
+    void onPlacerClicked();
 
 private:
     // --- 1. LES SOUS-VUES (Les widgets enfants) ---
@@ -42,6 +43,7 @@ private:
     VueChantier* vueChantier; // La rivière de tuiles
     VueScore* vueScore;       // Le tableau des scores
     QPushButton* btnAnnuler;
+
 
     // --- 2. INFORMATIONS JOUEUR (Haut Droite) ---
     QLabel* labelNomJoueur;
@@ -58,4 +60,5 @@ private:
     QHBoxLayout* layoutPrincipal; // Divise la fenêtre en Gauche | Droite
     QVBoxLayout* layoutDroit;     // Organise la colonne de droite verticalement
     QPushButton* btnSauvegarder;
+    QPushButton* btnPlacer;
 };

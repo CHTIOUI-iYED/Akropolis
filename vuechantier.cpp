@@ -5,22 +5,26 @@
 #include <QMessageBox>
 
 VueChantier::VueChantier(QWidget *parent) : QWidget(parent) {
-    // Layout vertical global (Titre + ScrollArea)
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
+    // Marges très fines pour gagner de la place
+    mainLayout->setContentsMargins(0, 0, 0, 0);
 
     QLabel* titre = new QLabel("CHANTIER");
-    titre->setStyleSheet("font-weight: bold; font-size: 14px; margin-bottom: 5px;");
+    titre->setStyleSheet("font-weight: bold; font-size: 14px; color: #2c3e50;");
     titre->setAlignment(Qt::AlignCenter);
     mainLayout->addWidget(titre);
 
-    // Zone défilante si jamais il y a beaucoup de tuiles (confort visuel)
     QScrollArea* scroll = new QScrollArea();
     scroll->setWidgetResizable(true);
-    scroll->setFixedHeight(180); // Hauteur fixe pour le bas de l'écran
+    scroll->setFrameShape(QFrame::NoFrame); // Enlève la bordure moche
+
+    // IMPORTANT : On ne fixe PAS la hauteur du scroll ici (ou alors plus petite)
+    // On laisse le layout de VuePartie décider de la hauteur totale
 
     QWidget* containerTuiles = new QWidget();
     layoutChantier = new QHBoxLayout(containerTuiles);
-    layoutChantier->setAlignment(Qt::AlignLeft); // Alignement à gauche
+    layoutChantier->setAlignment(Qt::AlignLeft);
+    layoutChantier->setContentsMargins(5, 5, 5, 5); // Un peu d'air autour des tuiles
 
     scroll->setWidget(containerTuiles);
     mainLayout->addWidget(scroll);
@@ -30,7 +34,9 @@ void VueChantier::updateChantier() {
     // 1. Nettoyage de l'affichage précédent
     QLayoutItem* item;
     while ((item = layoutChantier->takeAt(0)) != nullptr) {
-        delete item->widget();
+        if (item->widget()) {
+            item->widget()->deleteLater();
+        }
         delete item;
     }
 
@@ -47,11 +53,12 @@ void VueChantier::updateChantier() {
         // Un conteneur vertical : Tuile en haut, Prix en bas
         QWidget* wrapper = new QWidget();
         QVBoxLayout* vlay = new QVBoxLayout(wrapper);
-        vlay->setContentsMargins(2, 2, 2, 2);
-        vlay->setSpacing(5); // Petit espace entre tuile et prix
+        vlay->setContentsMargins(0, 0, 0, 0);
+        vlay->setSpacing(2); // Petit espace entre tuile et prix
 
         // --- A. La Tuile (Composée de 3 constructions) ---
         VueTuile* vt = new VueTuile(t, this);
+        vt->setFixedSize(100, 100);
         // On connecte le clic sur la tuile à la sélection
         connect(vt, &VueTuile::tuileClicked, this, [this, i](){
             this->onTuileSelectionnee(i);
@@ -69,6 +76,7 @@ void VueChantier::updateChantier() {
             lblPrix->setStyleSheet("color: #c0392b; font-weight: bold; font-size: 12px;"); // Rouge brique discret
         }
         lblPrix->setAlignment(Qt::AlignCenter);
+        lblPrix->setFixedHeight(20);
 
         // Ajout au layout vertical
         vlay->addWidget(vt);

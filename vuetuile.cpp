@@ -4,33 +4,37 @@
 
 VueTuile::VueTuile(Tuile* t, QWidget *parent) : QWidget(parent), tuileModele(t) {
     // On agrandit un tout petit peu la zone pour être sûr que ça rentre
-    setFixedSize(120, 110);
+    setFixedSize(100, 100);
 
     for(int i=0; i<3; ++i) {
         Construction* c = (t != nullptr) ? t->get_constru(i) : nullptr;
         VueConstruction* vh = new VueConstruction(c, this);
 
         // Taille standard d'un hexagone
-        vh->setFixedSize(54, 60); // Légèrement plus grand pour bien se toucher
+        vh->setFixedSize(50, 44); // Légèrement plus grand pour bien se toucher
 
         // --- POSITIONNEMENT "COLLÉ" ---
         // Les coordonnées ci-dessous sont calculées pour emboîter les hexagones
 
+        vh->setAttribute(Qt::WA_TransparentForMouseEvents);
+
+        int margeX = 5;
+        int margeY = 5;
+
         if (i == 0) {
-            // HAUT
-            vh->move(33, 0);
+            // HAUT GAUCHE
+            vh->move(margeX, margeY);
         }
         else if (i == 1) {
             // BAS GAUCHE
-            // On le remonte un peu (Y=42 au lieu de 45) pour qu'il touche celui du haut
-            // On le décale à gauche (X=5)
-            vh->move(5, 42);
+            // Juste en dessous du premier (Y + Hauteur)
+            vh->move(margeX, margeY + 44);
         }
         else if (i == 2) {
-            // BAS DROITE
-            // On le remonte un peu (Y=42)
-            // On le colle à celui de gauche (X=61)
-            vh->move(61, 42);
+            // DROITE (Au milieu)
+            // X = Marge + (Largeur * 0.75) = 5 + 37 = 42
+            // Y = Marge + (Hauteur / 2) = 5 + 22 = 27
+            vh->move(margeX + 37, margeY + 22);
         }
     }
 

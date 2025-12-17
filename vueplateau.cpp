@@ -1,25 +1,142 @@
 #include "vueplateau.h"
-#include <QPainter>
-// Ici, on inclut le vrai fichier car on en a besoin pour le code
-#include "plateau/Cite.h"
+#include <QResizeEvent>
+#include <QDebug>
+#include <algorithm>
+#include "vueconstruction.h"
 
-VuePlateau::VuePlateau(QWidget *parent) : QWidget(parent), cite(nullptr) {
-    // Initialisation
+VuePlateau::VuePlateau(Cite* c, QWidget* parent)
+    : QWidget(parent), cite(c)
+{
+    // ON AUGMENTE CES VALEURS POUR ÉCARTER LES CASES
+    largeur_hex = 80; // Plus large
+    hauteur_hex = 70; // Plus haut (ratio pointu)
+
+    setMinimumSize(800, 600);
+
+    if (cite != nullptr) {
+        recreerInterface();
+    }
 }
 
 void VuePlateau::setCite(Cite* c) {
-    cite = c;      // On stocke le pointeur
-    rafraichir();  // On met à jour
+    cite = c;
+    recreerInterface();
 }
 
-void VuePlateau::rafraichir() {
-    update(); // Demande à Qt de redessiner (appellera paintEvent)
+void VuePlateau::recreerInterface() {
+    // 1. Nettoyage
+    for (auto const& [coord, vue] : vues_hexagones) {
+        delete vue;
+    }
+    vues_hexagones.clear();
+    selection.clear();
+    emit selectionChanged(0);
+
+    if (!cite) return;
+
+    // --- RECUPERATION DES INFOS TEMPORAIRES ---
+    // On regarde si une tuile est en cours de placement
+    std::vector<Coordonnee> pos_temp = cite->get_position_temporaire();
+    Tuile* tuile_temp = cite->get_tuile_temporaire();
+    bool mode_temporaire = !pos_temp.empty() && tuile_temp != nullptr;
+
+    // 2. Création
+    for (const auto& pair : cite->get_carte()) {
+        const Coordonnee& coord = pair.first;
+        Hexagone* hexa = pair.second.get();
+
+        Vuehexagone* vue = new Vuehexagone(coord, hexa, this);
+        vues_hexagones[coord] = vue;
+
+        bool a_affiche_temporaire = false;
+
+        // --- AJOUT : AFFICHAGE TEMPORAIRE ---
+        // Si on est en mode placement, on regarde si CETTE case correspond à la tuile en main
+        if (mode_temporaire) {
+            for (size_t i = 0; i < pos_temp.size(); ++i) {
+                if (pos_temp[i] == coord) {
+                    // Bingo ! C'est une case temporaire, on affiche la construction de la tuile
+                    VueConstruction* vc = new VueConstruction(tuile_temp->get_constru(i), vue);
+
+                    // On garde TA taille parfaite
+                    vc->setFixedSize(largeur_hex, hauteur_hex);
+                    vue->setConstruction(vc);
+
+                    a_affiche_temporaire = true;
+                    break; // On a trouvé, pas besoin de cherher plus loin
+                }
+            }
+        }
+
+        // --- AFFICHAGE DE LA TUILE DE DÉPART (TON CODE D'ORIGINE) ---
+        // On ne l'affiche que si on n'a pas déjà affiché une tuile temporaire par dessus
+        if (!a_affiche_temporaire) {
+            bool est_pose_definitif = !hexa->get_est_vide() && hexa->get_constru() != nullptr;
+            if (est_pose_definitif) {
+                VueConstruction* vc = new VueConstruction(hexa->get_constru(), vue);
+                vc->setFixedSize(largeur_hex, hauteur_hex);
+                vue->setConstruction(vc);
+            }
+        }
+        // ---------------------------------------
+
+        connect(vue, &Vuehexagone::hexClicked, this, &VuePlateau::onHexClicked);
+    }
+    rafraichir();
 }
 
-void VuePlateau::paintEvent(QPaintEvent *) {
-    QPainter painter(this);
-    // Dessine un fond gris pour voir la zone
-    painter.fillRect(rect(), Qt::lightGray);
 
-    // (Plus tard, le code de ton pote ira ici pour dessiner les hexagones de 'cite')
+
+
+void VuePlateau::rafraichir()
+{
+    int margeX = 40;
+    int margeY = 40;
+
+    for (const auto& pair : vues_hexagones) {
+        const Coordonnee& c = pair.first;
+        Vuehexagone* vue = pair.second;
+
+        int grille_x = c.getX();
+        int grille_y = c.getY();
+
+
+        int pixelX = margeX + grille_x * (largeur_hex * 0.75);
+
+
+        int pixelY = margeY + grille_y * hauteur_hex;
+
+
+        if (grille_x % 2 != 0) {
+            pixelY += hauteur_hex / 2;
+        }
+
+        // 3. Application
+        vue->move(pixelX, pixelY);
+        vue->resize(largeur_hex, hauteur_hex);
+        vue->raise();
+        vue->show();
+    }
+}
+
+void VuePlateau::onHexClicked(int x, int y) {
+    Coordonnee c(x, y);
+
+
+    auto it = std::find(selection.begin(), selection.end(), c);
+
+    if (it != selection.end()) {
+        selection.erase(it);
+        vues_hexagones[c]->setSelected(false);
+    }
+    else if (selection.size() < 3) {
+        selection.push_back(c);
+        vues_hexagones[c]->setSelected(true);
+    }
+    emit selectionChanged(selection.size());
+}
+
+void VuePlateau::resizeEvent(QResizeEvent* event) {
+    QWidget::resizeEvent(event);
+    rafraichir();
 }

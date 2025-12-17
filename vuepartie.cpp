@@ -16,13 +16,13 @@ VuePartie::VuePartie(QWidget *parent) : QWidget(parent) {
     QVBoxLayout* layoutGauche = new QVBoxLayout();
 
     // 1. Le Plateau (prend 80% de la hauteur à gauche)
-    vuePlateau = new VuePlateau(this);
-    layoutGauche->addWidget(vuePlateau, 4);
-
+    vuePlateau = new VuePlateau(nullptr, this);
+    layoutGauche->addWidget(vuePlateau, 1);
     // 2. Le Chantier (prend 20% de la hauteur à gauche)
     // C'est ici qu'on le place maintenant, juste en dessous du plateau
     vueChantier = new VueChantier(this);
-    layoutGauche->addWidget(vueChantier, 1);
+    vueChantier->setFixedHeight(160);
+    layoutGauche->addWidget(vueChantier, 0);
 
     connect(vueChantier, &VueChantier::tuileSelectionnee, this, &VuePartie::onTuileChantierChoisie);
 
@@ -86,6 +86,11 @@ VuePartie::VuePartie(QWidget *parent) : QWidget(parent) {
     // On ajoute la colonne de droite au layout principal (25% de la largeur totale)
     layoutPrincipal->addLayout(layoutDroit, 1);
 
+    btnPlacer = new QPushButton("PLACER / VÉRIFIER");
+    btnPlacer->setStyleSheet("background-color: #3498db; color: white; font-weight: bold; padding: 8px; border-radius: 5px;");
+    layoutDroit->addWidget(btnPlacer);
+    connect(btnPlacer, &QPushButton::clicked, this, &VuePartie::onPlacerClicked);
+
 
     // --- 2. CONNEXIONS (SIGNALS & SLOTS) ---
     connect(btnRotation, &QPushButton::clicked, this, &VuePartie::onRotationClicked);
@@ -101,30 +106,10 @@ VuePartie::VuePartie(QWidget *parent) : QWidget(parent) {
 
     // Premier rafraîchissement (commenté pour éviter le crash au démarrage tant que la partie n'est pas lancée)
     // updateInterface();
+    btnPlacer->setEnabled(false);
 }
 
-void VuePartie::onConfirmerClicked() {
-    try {
-        Partie& partie = Partie::get_instance();
-        Joueur* joueur = partie.get_joueurs()[indexJoueurCourant];
 
-        // 1. Appel au Backend (Ton fichier Joueur.cpp)
-        joueur->confirmer_emplacement(*partie.get_chantier());
-
-        // 2. Changement de joueur (Gestion locale car Partie.cpp n'a pas la méthode)
-        indexJoueurCourant++;
-        if (indexJoueurCourant >= partie.getNbJoueurs()) {
-            indexJoueurCourant = 0; // Retour au premier joueur
-        }
-
-        // 3. Mise à jour visuelle
-        updateInterface();
-        QMessageBox::information(this, "Succès", "Tuile posée !");
-
-    } catch (std::exception& e) {
-        QMessageBox::warning(this, "Erreur", e.what());
-    }
-}
 
 void VuePartie::onAnnulerClicked() {
     Partie& partie = Partie::get_instance();
@@ -140,44 +125,21 @@ void VuePartie::onRotationClicked() {
     Partie& partie = Partie::get_instance();
     Joueur* joueur = partie.get_joueurs()[indexJoueurCourant];
 
-    // Appel au Backend (Ton fichier Joueur.cpp utilise ça)
-    joueur->tourner_tuile_temporaire();
+    // 1. On récupère la tuile temporaire depuis la Cité du joueur
+    Tuile* tuileTemp = joueur->get_cite()->get_tuile_temporaire();
 
-    vuePlateau->update();
-}
+    if (tuileTemp != nullptr) {
+        // 2. On appelle la méthode de rotation directement sur l'objet Tuile
+        // (C'est celle que tu as montrée dans Tuile.cpp)
+        tuileTemp->rotation_tuile(1);
 
-void VuePartie::updateInterface() {
-    Partie& partie = Partie::get_instance();
-    if (partie.get_joueurs().empty()) return;
-
-    // CORRECTION : On utilise l'index géré par la Vue
-    Joueur* joueur = partie.get_joueurs()[indexJoueurCourant];
-
-    if (joueur) {
-        labelNomJoueur->setText("Architecte : " + QString::fromStdString(joueur->getNom()));
-        lcdPierres->display(joueur->get_nb_pierres());
-
-        // Mise à jour des vues
-        vueChantier->updateChantier();
-        // On donne la cité du joueur courant au plateau
-        vuePlateau->setCite(joueur->get_cite());
-        vuePlateau->update();
-
-        // Gestion des boutons selon l'état de la tuile temporaire
-        // DANS TON BACKEND : on vérifie via get_cite()->get_tuile_temporaire()
-        if (joueur->get_cite()->get_tuile_temporaire() != nullptr) {
-            btnConfirmer->setEnabled(true);
-            btnRotation->setEnabled(true);
-            btnAnnuler->setEnabled(true);
-            vueChantier->setEnabled(false);
-        } else {
-            btnConfirmer->setEnabled(false);
-            btnRotation->setEnabled(false);
-            btnAnnuler->setEnabled(false);
-            vueChantier->setEnabled(true);
-        }
+        // 3. IMPORTANT : On demande au plateau de se redessiner
+        // Cela va forcer la relecture de l'ordre des constructions (0, 1, 2) qui a changé
+        vuePlateau->recreerInterface();
     }
 }
+
+
 void VuePartie::onSauvegarderClicked() {
     // Code simple pour l'instant
     QMessageBox::information(this, "Sauvegarde", "Fonctionnalité de sauvegarde à venir !");
@@ -201,5 +163,120 @@ void VuePartie::onTuileChantierChoisie(int index) {
     } catch (std::exception& e) {
         // Si pas assez de pierres, le backend lance une erreur qu'on affiche ici
         QMessageBox::warning(this, "Action Impossible", e.what());
+    }
+}
+
+void VuePartie::onPlacerClicked() {
+    Partie& partie = Partie::get_instance();
+    Joueur* joueur = partie.get_joueurs()[indexJoueurCourant];
+
+    // 1. Récupérer les coordonnées sélectionnées sur le plateau (les contours rouges)
+    std::vector<Coordonnee> selection = vuePlateau->getSelection();
+
+    // 2. Vérifier qu'on a bien 3 hexagones
+    if (selection.size() != 3) {
+        QMessageBox::warning(this, "Attention", "Vous devez sélectionner exactement 3 cases sur le plateau.");
+        return;
+    }
+
+    // 3. Récupérer la tuile qu'on a en main
+    Tuile* tuileMain = joueur->get_cite()->get_tuile_temporaire();
+    if (!tuileMain) {
+        QMessageBox::warning(this, "Attention", "Aucune tuile sélectionnée dans le chantier.");
+        return;
+    }
+
+    // 4. Appel au Backend : placer_tuiles_temporairement
+    try {
+        // On appelle la méthode du backend qui vérifie les règles (adjacence, vide, etc.)
+        joueur->placer_tuiles_temporairement(
+            selection[0],
+            selection[1],
+            selection[2],
+            tuileMain
+            );
+
+        // Si on arrive ici, c'est que ça a marché (pas d'exception)
+
+        // On met à jour l'affichage pour voir la tuile posée sur le plateau
+        updateInterface();
+
+        // On active le bouton confirmer car le placement est valide
+        btnConfirmer->setEnabled(true);
+
+    } catch (JoueurException& e) {
+        // Si le placement est interdit (pas adjacent, superposition interdite...)
+        QMessageBox::warning(this, "Placement Impossible", QString::fromStdString(e.what()));
+    } catch (std::exception& e) {
+        QMessageBox::critical(this, "Erreur", e.what());
+    }
+}
+void VuePartie::updateInterface() {
+    Partie& partie = Partie::get_instance();
+    if (partie.get_joueurs().empty()) return;
+
+    Joueur* joueur = partie.get_joueurs()[indexJoueurCourant];
+
+    if (joueur) {
+        // 1. Infos Texte
+        labelNomJoueur->setText("Architecte : " + QString::fromStdString(joueur->getNom()));
+        lcdPierres->display(joueur->get_nb_pierres());
+
+        // 2. Score (Mise à jour du tableau)
+        vueScore->updateScore(joueur);
+
+        // 3. Plateau
+        vuePlateau->setCite(joueur->get_cite());
+
+        // 4. Chantier
+        vueChantier->updateChantier();
+
+        // 5. Boutons
+        if (joueur->get_cite()->get_tuile_temporaire() != nullptr) {
+            btnRotation->setEnabled(true);
+            btnAnnuler->setEnabled(true);
+            btnPlacer->setEnabled(true);
+
+            // On active Confirmer SEULEMENT si "Placer" a réussi (backend a des coordonnes temp)
+            bool placementFait = !joueur->get_cite()->get_position_temporaire().empty();
+            btnConfirmer->setEnabled(placementFait);
+
+            vueChantier->setEnabled(false);
+        } else {
+            btnPlacer->setEnabled(false);
+            btnConfirmer->setEnabled(false);
+            btnRotation->setEnabled(false);
+            btnAnnuler->setEnabled(false);
+            vueChantier->setEnabled(true);
+        }
+    }
+}
+
+void VuePartie::onConfirmerClicked() {
+    try {
+        Partie& partie = Partie::get_instance();
+        Joueur* joueur = partie.get_joueurs()[indexJoueurCourant];
+
+        // 1. Validation définitive dans le backend
+        joueur->confirmer_emplacement(*partie.get_chantier());
+
+        // 2. Message de succès
+        QMessageBox::information(this, "Succès", "Tuile validée ! Au joueur suivant.");
+
+        // 3. Gestion du Tour (Passage au suivant)
+        indexJoueurCourant++;
+        if (indexJoueurCourant >= partie.getNbJoueurs()) {
+            indexJoueurCourant = 0;
+
+            // --- GESTION FIN DE MANCHE (Optionnel mais recommandé) ---
+            // Si c'était le dernier joueur et qu'il ne reste qu'une tuile
+            // Le backend gère le refill souvent dans maj_chantier, donc on laisse faire.
+        }
+
+        // 4. Rafraichissement total (Change de cité, de score, etc.)
+        updateInterface();
+
+    } catch (std::exception& e) {
+        QMessageBox::critical(this, "Erreur Critique", e.what());
     }
 }

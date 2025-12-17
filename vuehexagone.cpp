@@ -1,29 +1,100 @@
 #include "vuehexagone.h"
 #include <QPainter>
-#include <QVBoxLayout>
+#include <QMouseEvent>
+#define _USE_MATH_DEFINES
+#include <cmath>
 
-// Constructeur pour TA VueTuile
-VueHexagone::VueHexagone(Construction* c, QWidget *parent) : QWidget(parent) {
-    setFixedSize(60, 65); // Taille forcée pour bien voir dans le chantier
+Vuehexagone::Vuehexagone(const Coordonnee& coord, Hexagone* hexa, QWidget* parent)
+    : QWidget(parent), x_coord(coord.getX()), y_coord(coord.getY()), hexagone(hexa){
 
-    // IMPORTANT : On affiche ta VueConstruction pour que tu puisses tester tes couleurs !
-    vueConstruction = new VueConstruction(c, this);
-    vueConstruction->setGeometry(0, 0, 60, 65); // On le force à remplir l'hexagone
+    // Taille par défaut
+    setMinimumSize(80, 80);
+    clicked = false;
 }
 
-// Constructeur pour le Plateau (inutilisé pour ton test, mais nécessaire pour compiler)
-VueHexagone::VueHexagone(Coordonnee c, Hexagone* h, QWidget *parent) : QWidget(parent) {
-    // Vide
-}
-
-void VueHexagone::paintEvent(QPaintEvent *) {
+void Vuehexagone::paintEvent(QPaintEvent*)
+{
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
 
-    // On dessine juste un contour noir pour voir la forme de l'hexagone
-    painter.setBrush(Qt::NoBrush);
-    painter.setPen(QPen(Qt::black, 2));
-    painter.drawRect(rect().adjusted(1,1,-1,-1)); // Juste un rectangle pour l'instant
+    // Taille de la "boite" donnée par le plateau (70x80)
+    double w = width();
+    double h = height();
+    QPointF center(w / 2.0, h / 2.0);
 
-    // Ta VueConstruction se dessinera par dessus
+
+    double rayon = (h / 2.0) - 8;
+
+    QPolygonF hex;
+    for (int i = 0; i < 6; i++) {
+        double angle_deg = 60 * i;
+        double angle_rad = M_PI / 180.0 * angle_deg;
+        hex << QPointF(center.x() + rayon * cos(angle_rad),
+                       center.y() + rayon * sin(angle_rad));
+    }
+
+    // Le reste ne change pas...
+    if (clicked)
+        painter.setPen(QPen(Qt::red, 3));
+    else
+        painter.setPen(QPen(Qt::black, 2));
+
+    painter.setBrush(QColor(220, 220, 220));
+    painter.drawPolygon(hex);
+
+    // ... (Code de l'étage inchangé) ...
+    int etage = hexagone->get_etage();
+    if (etage > 0) {
+        painter.setPen(Qt::black);
+        painter.setFont(QFont("Arial", 10, QFont::Bold));
+        QRectF rect(center.x() - 15, center.y() + 10, 30, 15);
+        painter.drawText(rect, Qt::AlignCenter, QString("E%1").arg(etage));
+    }
+    painter.setBrush(QColor(220, 220, 220));
+    painter.drawPolygon(hex);
+
+    // ---- DEBUG : AFFICHE LES COORDONNEES ----
+    painter.setPen(Qt::black);
+    // Police plus petite pour que ça rentre
+    painter.setFont(QFont("Arial", 8));
+
+    QRect rect(
+        center.x() - 20,
+        center.y() - 10,
+        40,
+        20
+        );
+
+    // ON AFFICHE X et Y AU LIEU DE L'ETAGE
+    QString debugCoord = QString("%1,%2").arg(x_coord).arg(y_coord);
+    painter.drawText(rect, Qt::AlignCenter, debugCoord);
+}
+
+
+void Vuehexagone::mousePressEvent(QMouseEvent* event) {
+    if (event->button() == Qt::LeftButton) {
+        emit hexClicked(x_coord, y_coord);
+    }
+}
+
+void Vuehexagone::setConstruction(VueConstruction* c)
+{
+    vueConstruction = c;
+
+    if (vueConstruction) {
+        vueConstruction->setParent(this);
+
+        // centrage manuel
+        int size = width() - 10;
+        vueConstruction->setGeometry(
+            (width() / 2 - size / 2)-5,
+            (height() / 2 - size / 2)+10,
+            size,
+            size
+            );
+
+        vueConstruction->show();
+    }
+
+    update();
 }

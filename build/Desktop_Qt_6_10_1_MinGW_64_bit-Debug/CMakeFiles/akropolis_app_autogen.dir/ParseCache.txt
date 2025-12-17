@@ -428,6 +428,7 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q20utility.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q23type_traits.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q23utility.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qabstractitemmodel.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qalgorithms.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qalloc.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qanystringview.h
@@ -472,11 +473,13 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qhashfunctions.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevice.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevicebase.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qitemselectionmodel.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiterable.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiterator.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qline.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlist.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlocale.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlogging.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qmalloc.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qmap.h
@@ -497,6 +500,7 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qprocessordetection.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qrect.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qrefcount.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qregularexpression.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qscopedpointer.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qscopeguard.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qset.h
@@ -580,6 +584,7 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtguiexports.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtguiglobal.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtransform.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qvalidator.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QCheckBox
@@ -593,10 +598,15 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QRadioButton
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QScrollArea
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QStackedWidget
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QTableWidget
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QVBoxLayout
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QWidget
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractbutton.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractitemview.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractscrollarea.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractslider.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractspinbox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcheckbox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h
@@ -610,9 +620,16 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qmainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qpushbutton.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qradiobutton.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qrubberband.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qscrollarea.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qsizepolicy.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qslider.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qstackedwidget.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qstyle.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qstyleoption.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtabbar.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtableview.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtablewidget.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtabwidget.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgets-config.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgetsexports.h
@@ -866,6 +883,8 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Temple.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Tuile.h
  mdp:C:/Users/chtio/Documents/akropolis/vuechantier.h
+ mdp:C:/Users/chtio/Documents/akropolis/vueconstruction.h
+ mdp:C:/Users/chtio/Documents/akropolis/vuehexagone.h
  mdp:C:/Users/chtio/Documents/akropolis/vuemenue.h
  mdp:C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Users/chtio/Documents/akropolis/vueplateau.h
@@ -2079,6 +2098,7 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q20utility.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q23type_traits.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q23utility.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qabstractitemmodel.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qalgorithms.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qalloc.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qanystringview.h
@@ -2123,11 +2143,13 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qhashfunctions.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevice.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevicebase.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qitemselectionmodel.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiterable.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiterator.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qline.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlist.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlocale.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlogging.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qmalloc.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qmap.h
@@ -2148,6 +2170,7 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qprocessordetection.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qrect.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qrefcount.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qregularexpression.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qscopedpointer.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qscopeguard.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qset.h
@@ -2226,6 +2249,7 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtguiexports.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtguiglobal.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtransform.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qvalidator.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGroupBox
@@ -2234,10 +2258,15 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLabel
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QPushButton
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QScrollArea
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QTableWidget
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QVBoxLayout
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QWidget
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractbutton.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractitemview.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractscrollarea.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractslider.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractspinbox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h
@@ -2247,8 +2276,16 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayoutitem.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlcdnumber.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qpushbutton.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qrubberband.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qscrollarea.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qsizepolicy.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qslider.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qstyle.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qstyleoption.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtabbar.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtableview.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtablewidget.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtabwidget.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgets-config.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgetsexports.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgetsglobal.h
@@ -2500,6 +2537,8 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Temple.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Tuile.h
  mdp:C:/Users/chtio/Documents/akropolis/vuechantier.h
+ mdp:C:/Users/chtio/Documents/akropolis/vueconstruction.h
+ mdp:C:/Users/chtio/Documents/akropolis/vuehexagone.h
  mdp:C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Users/chtio/Documents/akropolis/vuescore.h
@@ -2678,6 +2717,8 @@ C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocator.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_base.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_lockfree_defines.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/char_traits.h
@@ -2699,9 +2740,12 @@ C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hashtable_policy.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/invoke.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ios_base.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/istream.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/list.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.tcc
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memory_resource.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memoryfwd.h
@@ -2709,6 +2753,7 @@ C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/nested_exception.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/new_allocator.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/node_handle.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream_insert.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/parse_numbers.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/postypes.h
@@ -2773,6 +2818,7 @@ C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstring
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ctime
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwchar
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwctype
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/assertions.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/debug.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/exception
@@ -2785,7 +2831,10 @@ C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/type_traits.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/functional
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/initializer_list
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ios
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iosfwd
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iostream
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/istream
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iterator
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/limits
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/list
@@ -2794,6 +2843,7 @@ C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/new
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/optional
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ostream
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/execution_defs.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_algorithm_defs.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_memory_defs.h
@@ -2833,6 +2883,8 @@ C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++config.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/cpu_defines.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_base.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_inline.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/error_constants.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr.h
@@ -2878,7 +2930,23 @@ C:/Users/chtio/Documents/akropolis/vueplateau.h
  mdp:C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h
  mdp:C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h
  mdp:C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h
+ mdp:C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h
+ mdp:C:/Users/chtio/Documents/akropolis/abstract/Construction.h
+ mdp:C:/Users/chtio/Documents/akropolis/abstract/Quartier.h
  mdp:C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/akropolis_app_autogen/moc_predefs.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Carriere.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Caserne.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Cite.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Coordonnee.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Habitation.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Hexagone.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Jardin.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Marche.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Place.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Temple.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Tuile.h
+ mdp:C:/Users/chtio/Documents/akropolis/vueconstruction.h
+ mdp:C:/Users/chtio/Documents/akropolis/vuehexagone.h
  mdp:C:/Users/chtio/Documents/akropolis/vueplateau.h
 C:/Users/chtio/Documents/akropolis/vuescore.h
  mmc:Q_OBJECT
@@ -2890,6 +2958,7 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q20utility.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q23type_traits.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/q23utility.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qabstractitemmodel.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qalgorithms.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qalloc.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qanystringview.h
@@ -2934,11 +3003,13 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qhashfunctions.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevice.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiodevicebase.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qitemselectionmodel.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiterable.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qiterator.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlatin1stringview.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qline.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlist.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlocale.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qlogging.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qmalloc.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qmap.h
@@ -2959,6 +3030,7 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qprocessordetection.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qrect.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qrefcount.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qregularexpression.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qscopedpointer.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qscopeguard.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/qset.h
@@ -3037,18 +3109,33 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtguiexports.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtguiglobal.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qtransform.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qvalidator.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLabel
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QTableWidget
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QVBoxLayout
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QWidget
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractitemdelegate.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractitemview.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractscrollarea.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractslider.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractspinbox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlabel.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayoutitem.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qrubberband.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qsizepolicy.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qslider.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qstyle.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qstyleoption.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtabbar.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtableview.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtablewidget.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtabwidget.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgets-config.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgetsexports.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qtwidgetsglobal.h
@@ -3066,6 +3153,8 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/allocator.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_base.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/atomic_lockfree_defines.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_ios.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/basic_string.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/char_traits.h
@@ -3087,9 +3176,12 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/hashtable_policy.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/invoke.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ios_base.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/istream.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/list.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_classes.tcc
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/locale_facets.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/localefwd.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memory_resource.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/memoryfwd.h
@@ -3097,6 +3189,7 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/nested_exception.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/new_allocator.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/node_handle.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream.tcc
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/ostream_insert.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/parse_numbers.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/bits/postypes.h
@@ -3161,6 +3254,7 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cstring
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ctime
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwchar
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/cwctype
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/assertions.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/debug/debug.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/exception
@@ -3173,7 +3267,10 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ext/type_traits.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/functional
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/initializer_list
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ios
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iosfwd
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iostream
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/istream
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/iterator
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/limits
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/list
@@ -3182,6 +3279,7 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/new
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/numeric
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/optional
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/ostream
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/execution_defs.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_algorithm_defs.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/pstl/glue_memory_defs.h
@@ -3221,6 +3319,8 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++config.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/cpu_defines.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_base.h
+ mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_inline.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/error_constants.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr-default.h
  mdp:C:/Qt/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32/bits/gthr.h
@@ -3266,7 +3366,25 @@ C:/Users/chtio/Documents/akropolis/vuescore.h
  mdp:C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/time.h
  mdp:C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h
  mdp:C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h
+ mdp:C:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wctype.h
+ mdp:C:/Users/chtio/Documents/akropolis/abstract/Construction.h
+ mdp:C:/Users/chtio/Documents/akropolis/abstract/Quartier.h
  mdp:C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/akropolis_app_autogen/moc_predefs.h
+ mdp:C:/Users/chtio/Documents/akropolis/exceptions/JoueurException.h
+ mdp:C:/Users/chtio/Documents/akropolis/jeu/Joueur.h
+ mdp:C:/Users/chtio/Documents/akropolis/jeu/Score.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Carriere.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Caserne.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Chantier.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Cite.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Coordonnee.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Habitation.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Hexagone.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Jardin.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Marche.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Place.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Temple.h
+ mdp:C:/Users/chtio/Documents/akropolis/plateau/Tuile.h
  mdp:C:/Users/chtio/Documents/akropolis/vuescore.h
 C:/Users/chtio/Documents/akropolis/vuetuile.h
  mmc:Q_OBJECT

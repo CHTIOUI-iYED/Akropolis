@@ -18,7 +18,7 @@ Partie::Partie(int j, bool c, const bool var[5], const std::vector<std::string>&
     int taille_noms = noms.size();
     for (int i = 0; i < nb_joueurs; ++i) {
         std::string nom = (i < taille_noms) ? noms[i] : "Joueur " + std::to_string(i + 1);
-        Joueur* nouveau = new Joueur(5, 5, 0, nom); // ATTENTION, devrait etre passé par partie?
+        Joueur* nouveau = new Joueur(9, 9, 0, nom); // ATTENTION, devrait etre passé par partie?
         nouveau->set_nb_pierres(i + 1);
         joueurs.push_back(nouveau);
     }
