@@ -39,6 +39,7 @@ void VueChantier::updateChantier() {
         }
         delete item;
     }
+    listeVueTuiles.clear();
 
     // 2. On récupère le chantier
     Chantier* chantier = Partie::get_instance().get_chantier();
@@ -59,6 +60,7 @@ void VueChantier::updateChantier() {
         // --- A. La Tuile (Composée de 3 constructions) ---
         VueTuile* vt = new VueTuile(t, this);
         vt->setFixedSize(100, 100);
+        listeVueTuiles.push_back(vt);
         // On connecte le clic sur la tuile à la sélection
         connect(vt, &VueTuile::tuileClicked, this, [this, i](){
             this->onTuileSelectionnee(i);
@@ -92,5 +94,12 @@ void VueChantier::updateChantier() {
 // On reçoit l index (envoyé par le lambda dans updateChantier)
 // Et on le transmet tout de suite à VuePartie via le signal
 void VueChantier::onTuileSelectionnee(int index) {
+    for (size_t i = 0; i < listeVueTuiles.size(); ++i) {
+        if (i == index) {
+            listeVueTuiles[i]->setSelectionnee(true);
+        } else {
+            listeVueTuiles[i]->setSelectionnee(false);
+        }
+    }
     emit tuileSelectionnee(index);
 }

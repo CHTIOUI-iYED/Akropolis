@@ -38,8 +38,7 @@ void MainWindow::onLancerPartie() {
         int nbJoueurs = vueMenu->getNbJoueurs();
         QVector<QString> nomsQt = vueMenu->getNomsJoueurs();
         QVector<bool> variantesQt = vueMenu->getVariantes();
-        bool estSolo = vueMenu->isModeSolo(); // Pas utilisé dans le constructeur Partie actuel, mais utile pour plus tard
-        Q_UNUSED(estSolo);
+        bool estSolo = vueMenu->isModeSolo();
 
         // --- B. CONVERSION DES DONNEES (Qt -> C++ Standard) ---
 
@@ -57,15 +56,33 @@ void MainWindow::onLancerPartie() {
         }
 
         // --- C. INITIALISATION DU MOTEUR DE JEU (SINGLETON) ---
-        // On appelle la méthode statique get_instance pour créer la Partie unique
-        // Paramètres : (int j, bool c, const bool var[5], const std::vector<std::string>& noms)
-        // 'false' pour le paramètre 'courante' car c'est géré différemment ou mode graphique
 
-        Partie& partie = Partie::get_instance(nbJoueurs, true, tabVariantes, nomsStd);
+        if (estSolo) {
+            // ============ MODE SOLO ============
+            // 1. Récupérer le nom du joueur humain (le premier de la liste)
+            std::string nomHumain = "Humain";
+            if (!nomsStd.empty()) {
+                nomHumain = nomsStd[0];
+            }
+
+            // 2. Récupérer et convertir la difficulté
+            int diff = vueMenu->getNiveauDifficulte(); // 0=Facile, 1=Moyen, 2=Difficile
+            std::string niveauStr = "moyen";
+            if (diff == 0) niveauStr = "facile";
+            else if (diff == 2) niveauStr = "difficile";
+
+            // 3. Appel du Singleton (Version Solo)
+            Partie::get_instance(true, tabVariantes, nomHumain, niveauStr);
+        }
+        else {
+            // ============ MODE MULTI ============
+            // Appel du Singleton (Version Multi - Ton code d'origine)
+            Partie::get_instance(nbJoueurs, true, tabVariantes, nomsStd);
+        }
 
         // --- D. CHANGEMENT D'AFFICHAGE ---
 
-        // On demande à la VuePartie de se mettre à jour avec les nouvelles données (Noms, Pierres, etc.)
+        // On demande à la VuePartie de se mettre à jour avec les nouvelles données
         vuePartie->updateInterface();
 
         // On bascule l'affichage sur le jeu

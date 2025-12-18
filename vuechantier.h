@@ -10,7 +10,6 @@ class VueChantier : public QWidget {
 public:
     explicit VueChantier(QWidget *parent = nullptr);
     void updateChantier();
-
 signals:
     // NOUVEAU : On prévient VuePartie qu'on a cliqué sur l'index X
     void tuileSelectionnee(int index);
@@ -21,4 +20,5 @@ private slots:
 
 private:
     QHBoxLayout* layoutChantier;
+    std::vector<VueTuile*> listeVueTuiles;
 };

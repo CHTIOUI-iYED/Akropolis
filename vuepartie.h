@@ -7,6 +7,7 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 #include <QGroupBox>
+#include <QComboBox>
 
 
 // --- INCLUSIONS DES SOUS-VUES ---
@@ -36,6 +37,7 @@ private slots:
     void onAnnulerClicked();
     void onTuileChantierChoisie(int index);
     void onPlacerClicked();
+    void onJoueurVisuelChanged();
 
 private:
     // --- 1. LES SOUS-VUES (Les widgets enfants) ---
@@ -52,6 +54,9 @@ private:
     // --- 3. BOUTONS D'ACTION (Bas Droite) ---
     QPushButton* btnRotation;
     QPushButton* btnConfirmer;
+    QComboBox* comboJoueurVisuel;
+
+    int indexTuileSelectionnee;
 
     bool tuileEnCoursDePlacement;
     int indexJoueurCourant;

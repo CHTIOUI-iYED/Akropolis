@@ -83,5 +83,7 @@ public:
     Tuile* get_tuile(int i) const { return pioche[i]; }
     int get_taille() const { return taille_chantier; }
     bool est_vide() const;
-	~Chantier();
+    const std::vector<Tuile*>& get_tuiles_disponibles() const { return pioche; }
+    ~Chantier();
+
 };

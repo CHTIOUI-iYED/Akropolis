@@ -7,7 +7,7 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-8f1c61cd2862f1677e0f.json",
+					"jsonFile" : "directory-.-Debug-8865d93103127359c197.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -44,7 +44,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "akropolis_app::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-akropolis_app-Debug-63b1843c33f7e15ecf8d.json",
+					"jsonFile" : "target-akropolis_app-Debug-23ac9edaa5d4e322ae5c.json",
 					"name" : "akropolis_app",
 					"projectIndex" : 0
 				},

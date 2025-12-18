@@ -11,11 +11,11 @@ Hexagone& Cite::recherche_hexagone(const Coordonnee& c) const {
     return *(it->second);
 }
 
-Cite::Cite(int longueur, int largeur): tuile_temporaire(nullptr), initiale(-1, TypeConstruction::H,TypeConstruction::K, TypeConstruction::K, TypeConstruction::K)
+Cite::Cite(int longueur, int largeur): tuile_temporaire(nullptr), initiale(-1, TypeConstruction::PB,TypeConstruction::K, TypeConstruction::K, TypeConstruction::K)
 {
     // Cr�ation du plateau vide
-    for (int x = 0; x < longueur; x++) {
-        for (int y = 0; y < largeur; y++) {
+    for (int x = 0; x <= longueur; x++) {
+        for (int y = 0; y <= largeur; y++) {
             carte[{x, y}] = std::make_unique<Hexagone>();
         }
     }
@@ -31,7 +31,6 @@ Cite::Cite(int longueur, int largeur): tuile_temporaire(nullptr), initiale(-1, T
         {cx + 1, cy},   
         {cx, cy-1}    
     };
-
     carte[pos[0]]->set_constru(initiale.get_constru(0));
     carte[pos[0]]->set_est_vide(false);
 
@@ -107,8 +106,9 @@ void Cite::maj_cite(){
 	position_temporaire.clear();
 
 }
-void Cite::set_tuile_temporaire(Tuile* t){
-	tuile_temporaire = t;
+void Cite::set_tuile_temporaire(Tuile* t) {
+    tuile_temporaire = t;
+
 }
 void Cite::set_position_temporaire(std::vector<Coordonnee>& c){
 
@@ -130,9 +130,9 @@ std::vector<Construction*> Cite::get_voisins(const Coordonnee& c) const{
 void Cite::afficher_cite() const {
 
     int min_x = 0;
-    int max_x = 5;
+    int max_x = 8;
     int min_y = 0;
-    int max_y = 5;
+    int max_y = 8;
 
     const bool has_temp = (tuile_temporaire != nullptr);
 
@@ -200,8 +200,7 @@ void Cite::afficher_cite() const {
 
                 // 1) Tuile temporaire ?
                 if (has_temp) {
-                    auto it = std::find(position_temporaire.begin(),
-                        position_temporaire.end(), c);
+                    auto it = std::find(position_temporaire.begin(),position_temporaire.end(), c);
                     if (it != position_temporaire.end()) {
 
                         size_t idx = std::distance(position_temporaire.begin(), it);

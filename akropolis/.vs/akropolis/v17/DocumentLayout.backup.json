@@ -3,67 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\chtio\\Documents\\akropolis\\akropolis\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Construction.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Coordonnee.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\PC\\Akropolis\\jeu\\IA.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\PC\\Akropolis\\jeu\\IA.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\akropolis\\akropolis.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|solutionrelative:akropolis.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Place.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Chantier.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Chantier.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Quartier.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Quartier.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Score.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Cite.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Cite.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\USERS\\CHTIO\\DOCUMENTS\\AKROPOLIS\\EXCEPTIONS\\JOUEUREXCEPTION.H||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\chtio\\Documents\\akropolis\\exceptions\\JoueurException.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Place.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Coordonnee.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -73,7 +38,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -81,63 +46,54 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "Quartier.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Quartier.cpp",
-              "RelativeDocumentMoniker": "..\\abstract\\Quartier.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Quartier.cpp",
-              "RelativeToolTip": "..\\abstract\\Quartier.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-15T13:49:53.704Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Cite.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Cite.cpp",
-              "RelativeDocumentMoniker": "..\\plateau\\Cite.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Cite.cpp",
-              "RelativeToolTip": "..\\plateau\\Cite.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-15T12:15:18.807Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "Chantier.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Chantier.h",
-              "RelativeDocumentMoniker": "..\\plateau\\Chantier.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Chantier.h",
-              "RelativeToolTip": "..\\plateau\\Chantier.h",
-              "ViewState": "AgIAAEIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "Tuile.h",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.h",
+              "RelativeDocumentMoniker": "..\\plateau\\Tuile.h",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.h",
+              "RelativeToolTip": "..\\plateau\\Tuile.h",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-14T19:25:04.932Z"
+              "WhenOpened": "2025-12-18T12:54:14.179Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "Chantier.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Chantier.cpp",
-              "RelativeDocumentMoniker": "..\\plateau\\Chantier.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Chantier.cpp",
-              "RelativeToolTip": "..\\plateau\\Chantier.cpp",
-              "ViewState": "AgIAADcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-14T19:25:00.824Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "Joueur.h",
               "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.h",
               "RelativeDocumentMoniker": "..\\jeu\\Joueur.h",
               "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.h",
               "RelativeToolTip": "..\\jeu\\Joueur.h",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-13T11:51:37.798Z",
+              "WhenOpened": "2025-12-18T09:58:26.156Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Tuile.cpp",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.cpp",
+              "RelativeDocumentMoniker": "..\\plateau\\Tuile.cpp",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.cpp",
+              "RelativeToolTip": "..\\plateau\\Tuile.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-17T23:51:46.951Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Cite.cpp",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Cite.cpp",
+              "RelativeDocumentMoniker": "..\\plateau\\Cite.cpp",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Cite.cpp",
+              "RelativeToolTip": "..\\plateau\\Cite.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-17T23:19:54.751Z",
               "EditorCaption": ""
             },
             {
@@ -148,191 +104,58 @@
               "RelativeDocumentMoniker": "..\\jeu\\Partie.cpp",
               "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.cpp",
               "RelativeToolTip": "..\\jeu\\Partie.cpp",
-              "ViewState": "AgIAAF0AAAAAAAAAAAAAAGwAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-13T11:55:04.011Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Joueur.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.cpp",
-              "RelativeDocumentMoniker": "..\\jeu\\Joueur.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.cpp",
-              "RelativeToolTip": "..\\jeu\\Joueur.cpp",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-14T13:15:41.764Z"
+              "WhenOpened": "2025-12-17T22:58:34.726Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Tuile.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.cpp",
-              "RelativeDocumentMoniker": "..\\plateau\\Tuile.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.cpp",
-              "RelativeToolTip": "..\\plateau\\Tuile.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-14T19:13:29.08Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Construction.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Construction.h",
-              "RelativeDocumentMoniker": "..\\abstract\\Construction.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Construction.h",
-              "RelativeToolTip": "..\\abstract\\Construction.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-14T19:11:28.587Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Coordonnee.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Coordonnee.cpp",
-              "RelativeDocumentMoniker": "..\\plateau\\Coordonnee.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Coordonnee.cpp",
-              "RelativeToolTip": "..\\plateau\\Coordonnee.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-14T19:11:21.425Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "Quartier.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Quartier.h",
-              "RelativeDocumentMoniker": "..\\abstract\\Quartier.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\abstract\\Quartier.h",
-              "RelativeToolTip": "..\\abstract\\Quartier.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-15T13:49:55.724Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Place.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Place.cpp",
-              "RelativeDocumentMoniker": "..\\plateau\\Place.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Place.cpp",
-              "RelativeToolTip": "..\\plateau\\Place.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-15T18:53:17.959Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "JoueurException.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\exceptions\\JoueurException.h",
-              "RelativeDocumentMoniker": "..\\exceptions\\JoueurException.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\exceptions\\JoueurException.h",
-              "RelativeToolTip": "..\\exceptions\\JoueurException.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-14T19:24:30.46Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "JoueurException.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\exceptions\\JoueurException.cpp",
-              "RelativeDocumentMoniker": "..\\exceptions\\JoueurException.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\exceptions\\JoueurException.cpp",
-              "RelativeToolTip": "..\\exceptions\\JoueurException.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-14T19:24:22.668Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "Place.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Place.h",
-              "RelativeDocumentMoniker": "..\\plateau\\Place.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Place.h",
-              "RelativeToolTip": "..\\plateau\\Place.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-15T01:54:50.608Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "Tuile.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.h",
-              "RelativeDocumentMoniker": "..\\plateau\\Tuile.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Tuile.h",
-              "RelativeToolTip": "..\\plateau\\Tuile.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-14T19:13:35.703Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "Score.cpp",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Score.cpp",
-              "RelativeDocumentMoniker": "..\\jeu\\Score.cpp",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Score.cpp",
-              "RelativeToolTip": "..\\jeu\\Score.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-12-12T19:01:22.74Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Cite.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Cite.h",
-              "RelativeDocumentMoniker": "..\\plateau\\Cite.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Cite.h",
-              "RelativeToolTip": "..\\plateau\\Cite.h",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAQwCIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-13T11:52:27.725Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Jardin.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.h",
-              "RelativeDocumentMoniker": "..\\plateau\\Jardin.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.h",
-              "RelativeToolTip": "..\\plateau\\Jardin.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-14T13:15:44.852Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
               "Title": "Partie.h",
               "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.h",
               "RelativeDocumentMoniker": "..\\jeu\\Partie.h",
               "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.h",
               "RelativeToolTip": "..\\jeu\\Partie.h",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAIwBsAAAA5AAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACEAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-13T11:52:05.572Z"
+              "WhenOpened": "2025-12-17T22:58:32.441Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "Coordonnee.h",
-              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Coordonnee.h",
-              "RelativeDocumentMoniker": "..\\plateau\\Coordonnee.h",
-              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Coordonnee.h",
-              "RelativeToolTip": "..\\plateau\\Coordonnee.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAwAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "akropolis.cpp",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\akropolis\\akropolis.cpp",
+              "RelativeDocumentMoniker": "akropolis.cpp",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\akropolis\\akropolis.cpp",
+              "RelativeToolTip": "akropolis.cpp",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-17T22:57:17.909Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IA.h",
+              "DocumentMoniker": "C:\\Users\\PC\\Akropolis\\jeu\\IA.h",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\PC\\Akropolis\\jeu\\IA.h",
+              "ToolTip": "C:\\Users\\PC\\Akropolis\\jeu\\IA.h",
+              "RelativeToolTip": "..\\..\\..\\..\\PC\\Akropolis\\jeu\\IA.h",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-12T19:02:00.876Z"
+              "WhenOpened": "2025-12-15T21:27:19.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IA.cpp",
+              "DocumentMoniker": "C:\\Users\\PC\\Akropolis\\jeu\\IA.cpp",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\PC\\Akropolis\\jeu\\IA.cpp",
+              "ToolTip": "C:\\Users\\PC\\Akropolis\\jeu\\IA.cpp",
+              "RelativeToolTip": "..\\..\\..\\..\\PC\\Akropolis\\jeu\\IA.cpp",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-15T21:26:35.518Z"
             }
           ]
         }

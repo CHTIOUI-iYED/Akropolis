@@ -57,8 +57,7 @@ Chantier::Chantier(int nb_joueurs) {
 
 int Chantier::calculer_cout_piocher_tuile(int i) const {
     if (i < 0 || i >= taille_chantier) {
-        cerr << "Indice hors de l'intervalle [0," << taille_chantier - 1 << "]\n";
-        return -1;
+        throw std::out_of_range("Indice tuile invalide");
     }
     return i;
 }

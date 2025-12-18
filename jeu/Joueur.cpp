@@ -41,7 +41,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
     // Important : Ne pas oublier de catch() dans Jouer.
     if (!cite->contient(c1) || !cite->contient(c2) || !cite->contient(c3))
         throw JoueurException("Coordonnée hors plateau.");
-	if (not(trio_coordonnees_voisines(c1, c2, c3))){
+	if (!(trio_coordonnees_voisines(c1, c2, c3))){
 
         throw JoueurException("Ce ne sont pas 3 coordonnées voisines.");
     }
@@ -72,6 +72,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
                 continuite = true;
             }
         }
+
         if (not(continuite)){
             throw JoueurException("Impossible de poser ici, il faut que ce soit dans la continuité du reste de la Cité.");
         }
@@ -79,9 +80,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
             Hexagone& h1 = cite->recherche_hexagone(c1);
             Hexagone& h2 = cite->recherche_hexagone(c2);
             Hexagone& h3 = cite->recherche_hexagone(c3);
-            std::cout << "h1 vide ? " << h1.get_est_vide() << "\n";
-            std::cout << "h2 vide ? " << h2.get_est_vide() << "\n";
-            std::cout << "h3 vide ? " << h3.get_est_vide() << "\n";
+            
 
             //Vérifier si tout les Hexagones sur lesquels on construit sont vides :
             if ((h1.get_est_vide()) && (h2.get_est_vide()) && (h3.get_est_vide())){
@@ -105,9 +104,9 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
                         || (cons3->get_id_mere() != cons1->get_id_mere());
                 }
 
-                if (not(etage_uniforme)){
+                if (!(etage_uniforme)){
                     throw JoueurException("Impossible de construire sur plusieurs étages à la fois.");
-                }else if (not(a_cheval)){
+                }else if (!(a_cheval)){
                     throw JoueurException("Impossible de superposer deux Tuiles.");
                 }else{
                     std::vector<Coordonnee> temp = { c1, c2, c3 };
@@ -126,5 +125,109 @@ void Joueur::choisir_tuile(int rang, Chantier& chantier) {
 }
 
 void Joueur::changer_tuile() {
-	cite->set_tuile_temporaire(nullptr);
+    // Annule la tuile sélectionnée
+    cite->set_tuile_temporaire(nullptr);
+    }
+
+
+void Joueur::jouer_tour(Chantier& chantier, const bool variantes[5]) {
+    std::string input;
+    Cite* cite = get_cite();
+    bool tour_termine = false;
+
+    while (!tour_termine) {
+        int index_tuile = -1;
+        chantier.afficher_chantier();
+
+        std::cout << "> Choisir tuile (0-" << chantier.get_taille() - 1 << ") ou 'save'/'quit' : ";
+        std::cin >> input;
+
+        if (input == "quit") throw JoueurException("Partie quittée");
+        if (input == "save") throw JoueurException("Partie sauvegardée");
+
+        try {
+            index_tuile = std::stoi(input);
+            choisir_tuile(index_tuile, chantier);
+        }
+        catch (...) {
+            std::cout << "Entrée invalide." << std::endl;
+            continue;
+        }
+
+        cite->afficher_cite();
+        bool placement_confirme = false;
+        while (!placement_confirme) {
+            std::vector<Coordonnee> coordonnes;
+            bool saisie_valide_et_placee = false;
+
+            while (!saisie_valide_et_placee) {
+                coordonnes.clear();
+                for (int i = 0; i < 3; i++) {
+                    int x, y;
+                    std::cout << "> Coordonnees (X Y) : ";
+                    std::cin >> x >> y;
+                    coordonnes.push_back(Coordonnee(x, y));
+                }
+
+                try {
+                    placer_tuiles_temporairement(coordonnes[0], coordonnes[1], coordonnes[2],
+                        cite->get_tuile_temporaire());
+                    saisie_valide_et_placee = true;
+                }
+                catch (const JoueurException& e) {
+                    std::cout << "/!\\ Erreur de placement : " << e.what() << std::endl;
+                    std::cout << "Veuillez recommencer la saisie des coordonnées.\n";
+                }
+            }
+
+            get_score().maj_score(cite, variantes);
+            get_score().afficher_score();
+
+            bool choix_action_termine = false;
+            while (!choix_action_termine) {
+                cite->afficher_cite();
+                std::cout << "> Action ? (tourner / changer_coord / changer_tuile / confirmer) : ";
+                std::cin >> input;
+
+                if (input == "tourner") {
+                    cite->get_tuile_temporaire()->rotation_tuile(1);
+                    placer_tuiles_temporairement(coordonnes[0], coordonnes[1], coordonnes[2],
+                        cite->get_tuile_temporaire());
+                    std::cout << "Rotation effectuée." << std::endl;
+
+                }
+                else if (input == "changer_coord") {
+                    choix_action_termine = true;
+
+                }
+                else if (input == "changer_tuile") {
+                    changer_tuile();
+                    chantier.afficher_chantier();
+                    std::cout << "Indice tuile (0-" << chantier.get_taille() - 1 << ") : ";
+                    std::string idxs;
+                    std::cin >> idxs;
+                    try {
+                        int new_idx = std::stoi(idxs);
+                        choisir_tuile(new_idx, chantier);
+                    }
+                    catch (...) {
+                        std::cout << "Entrée invalide." << std::endl;
+                    }
+
+                }
+                else if (input == "confirmer") {
+                    confirmer_emplacement(chantier);
+                    debiter_pierres(index_tuile);
+                    get_score().maj_score(cite, variantes);
+                    std::cout << "Coup valide !" << std::endl;
+                    choix_action_termine = true;
+                    placement_confirme = true;
+                    tour_termine = true;
+                }
+                else {
+                    std::cout << "Commande inconnue, réessayez." << std::endl;
+                }
+            }
+        }
+    }
 }

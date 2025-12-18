@@ -334,6 +334,18 @@
 			null
 		],
 		[
+			"C:/Users/chtio/Documents/akropolis/jeu/IA.h",
+			"MU",
+			"BXPN2HZOU7/moc_IA.cpp",
+			null
+		],
+		[
+			"C:/Users/chtio/Documents/akropolis/jeu/IllustreConstructeur.h",
+			"MU",
+			"BXPN2HZOU7/moc_IllustreConstructeur.cpp",
+			null
+		],
+		[
 			"C:/Users/chtio/Documents/akropolis/jeu/Joueur.h",
 			"MU",
 			"BXPN2HZOU7/moc_Joueur.cpp",
@@ -561,6 +573,12 @@
 		],
 		[
 			"C:/Users/chtio/Documents/akropolis/exceptions/JoueurException.cpp",
+			"MU",
+			null
+		],
+		[ "C:/Users/chtio/Documents/akropolis/jeu/IA.cpp", "MU", null ],
+		[
+			"C:/Users/chtio/Documents/akropolis/jeu/IllustreConstructeur.cpp",
 			"MU",
 			null
 		],

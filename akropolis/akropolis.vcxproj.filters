@@ -17,16 +17,16 @@
     <ClCompile Include="..\plateau\Temple.cpp" />
     <ClCompile Include="..\plateau\Tuile.cpp" />
     <ClCompile Include="akropolis.cpp" />
+    <ClCompile Include="..\jeu\IA.cpp" />
+    <ClCompile Include="..\jeu\IllustreConstructeur.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\abstract\Construction.h" />
     <ClInclude Include="..\abstract\Quartier.h" />
-    <ClInclude Include="..\exceptions\Recouvrir.h" />
     <ClInclude Include="..\jeu\Joueur.h" />
     <ClInclude Include="..\jeu\Partie.h" />
     <ClInclude Include="..\plateau\Carriere.h" />
     <ClInclude Include="..\plateau\Caserne.h" />
-    <ClInclude Include="..\plateau\ChaineHabitation.h" />
     <ClInclude Include="..\plateau\Chantier.h" />
     <ClInclude Include="..\plateau\Cite.h" />
     <ClInclude Include="..\plateau\Habitation.h" />
@@ -37,6 +37,8 @@
     <ClInclude Include="..\plateau\Temple.h" />
     <ClInclude Include="..\plateau\Tuile.h" />
     <ClInclude Include="..\plateau\Coordonnee.h" />
+    <ClInclude Include="..\jeu\IA.h" />
+    <ClInclude Include="..\jeu\IllustreConstructeur.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="akropolis.layout" />

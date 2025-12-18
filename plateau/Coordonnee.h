@@ -5,8 +5,8 @@ class Coordonnee {
 private:
     int x;
     int y;
+
 public:
-    Coordonnee() : x(0), y(0) {}
     Coordonnee(int x_, int y_) : x(x_), y(y_) {}
 
     int getX() const { return x; }

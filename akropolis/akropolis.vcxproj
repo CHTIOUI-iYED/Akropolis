@@ -124,6 +124,8 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\abstract\Quartier.cpp" />
+    <ClCompile Include="..\jeu\IA.cpp" />
+    <ClCompile Include="..\jeu\IllustreConstructeur.cpp" />
     <ClCompile Include="..\jeu\Joueur.cpp" />
     <ClCompile Include="..\jeu\Partie.cpp" />
     <ClCompile Include="..\jeu\Score.cpp" />
@@ -146,12 +148,12 @@
   <ItemGroup>
     <ClInclude Include="..\abstract\Construction.h" />
     <ClInclude Include="..\abstract\Quartier.h" />
-    <ClInclude Include="..\exceptions\Recouvrir.h" />
+    <ClInclude Include="..\jeu\IA.h" />
+    <ClInclude Include="..\jeu\IllustreConstructeur.h" />
     <ClInclude Include="..\jeu\Joueur.h" />
     <ClInclude Include="..\jeu\Partie.h" />
     <ClInclude Include="..\plateau\Carriere.h" />
     <ClInclude Include="..\plateau\Caserne.h" />
-    <ClInclude Include="..\plateau\ChaineHabitation.h" />
     <ClInclude Include="..\plateau\Chantier.h" />
     <ClInclude Include="..\plateau\Cite.h" />
     <ClInclude Include="..\plateau\Coordonnee.h">

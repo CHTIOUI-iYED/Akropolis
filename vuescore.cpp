@@ -1,6 +1,7 @@
 #include "vuescore.h"
-#include "jeu/Partie.h"
 #include <QHeaderView>
+// AJOUT INDISPENSABLE pour accéder aux variantes et déclencher le calcul
+#include "jeu/Partie.h"
 
 VueScore::VueScore(QWidget *parent) : QWidget(parent) {
     QVBoxLayout* layout = new QVBoxLayout(this);
@@ -32,13 +33,16 @@ VueScore::VueScore(QWidget *parent) : QWidget(parent) {
 
 void VueScore::updateScore(Joueur* joueur) {
     if (!joueur) return;
-    const bool* variantes = Partie::get_instance().get_variantes();
-    joueur->get_score().maj_score(joueur->get_cite(), variantes);
 
-    // On force le recalcul du score dans le backend
-    // (Attention : cela dépend de tes variantes, on passe un tableau de true par défaut si besoin)
-    // joueur->get_score().maj_score(joueur->get_cite(), ...);
-    // Comme on n'a pas accès facilement aux variantes ici, on suppose que le backend est à jour ou on affiche l'état actuel.
+    // --- CORRECTION : CALCUL DU SCORE ---
+    // 1. On récupère les variantes activées dans la Partie
+    // (Assure-toi que Partie::get_instance() est bien accessible ici)
+    const bool* variantes = Partie::get_instance().get_variantes();
+
+    // 2. On lance le calcul du score (Backend)
+    // Cela va mettre à jour les attributs 'points_quartiers' et 'etoiles_places' du joueur
+    joueur->get_score().maj_score(joueur->get_cite(), variantes);
+    // ------------------------------------
 
     Score& s = joueur->get_score();
 

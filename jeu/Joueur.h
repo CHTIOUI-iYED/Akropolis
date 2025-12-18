@@ -17,12 +17,12 @@ public:
         cite(std::make_unique<Cite>(longueur, largeur)), score(Score()), nb_pierres(pierres), nom(nom) {}
     void debiter_pierres(int nb) { nb_pierres = nb_pierres - nb; }
     Score& get_score() { return score; }
-    void placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t);
-    void confirmer_emplacement(Chantier& chantier);
-    void choisir_tuile(int rang, Chantier& chantier);
+    virtual void placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t);
+    virtual void confirmer_emplacement(Chantier& chantier);
+    virtual void choisir_tuile(int rang, Chantier& chantier);
     void changer_tuile();
-    void tourner_tuile_temporaire() const {if (cite->get_tuile_temporaire()) cite->get_tuile_temporaire()->rotation_tuile(1);}
     const std::string& getNom() { return nom; }
+    virtual void jouer_tour(Chantier& chantier, const bool variantes[5]);
     Cite* get_cite() const { return cite.get(); }
 	~Joueur() = default;
 

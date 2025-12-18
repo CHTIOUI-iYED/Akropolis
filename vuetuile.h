@@ -8,13 +8,19 @@ class VueTuile : public QWidget {
 public:
     explicit VueTuile(Tuile* tuile, QWidget *parent = nullptr);
     Tuile* getTuileModel() const { return tuileModele; }
+    void setSelectionnee(bool etat) {
+        estSelectionnee = etat;
+        update(); // Force le widget à se redessiner
+    }
 
 signals:
     void tuileClicked(VueTuile* moi);
 
 protected:
     void mousePressEvent(QMouseEvent *event) override;
+    void paintEvent(QPaintEvent *event) override;
 
 private:
     Tuile* tuileModele;
+    bool estSelectionnee;
 };

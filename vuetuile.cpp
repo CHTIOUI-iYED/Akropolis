@@ -1,9 +1,13 @@
 #include "vuetuile.h"
 #include "vuehexagone.h"
 #include <QMouseEvent>
+#include <QPainter>
+#include <QPen>
+#include <QBrush>
 
 VueTuile::VueTuile(Tuile* t, QWidget *parent) : QWidget(parent), tuileModele(t) {
     // On agrandit un tout petit peu la zone pour être sûr que ça rentre
+    estSelectionnee = false;
     setFixedSize(100, 100);
 
     for(int i=0; i<3; ++i) {
@@ -50,4 +54,24 @@ void VueTuile::mousePressEvent(QMouseEvent *event) {
         emit tuileClicked(this);
     }
     QWidget::mousePressEvent(event);
+}
+void VueTuile::paintEvent(QPaintEvent *event) {
+    // 1. On laisse le widget se dessiner normalement (les hexagones etc.)
+    // Si tu utilises des layouts avec des VueConstruction enfants,
+    // QWidget::paintEvent(event) ne suffira peut-être pas à dessiner par dessus.
+
+    // Le plus simple : On dessine un cadre PAR DESSUS tout le reste
+    QWidget::paintEvent(event);
+
+    if (estSelectionnee) {
+        QPainter painter(this);
+        // Configuration du stylo ROUGE, épaisseur 4
+        QPen pen(Qt::red);
+        pen.setWidth(4);
+        painter.setPen(pen);
+        painter.setBrush(Qt::NoBrush); // Fond transparent
+
+        // On dessine le rectangle collé aux bords du widget
+        painter.drawRect(rect().adjusted(2, 2, -2, -2));
+    }
 }

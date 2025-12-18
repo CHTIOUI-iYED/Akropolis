@@ -36,6 +36,7 @@ public:
    void maj_score(const Cite* cite, const bool variantes[5]);
 
    int get_valeur_score() const { return valeur_score; }
+   void set_valeur_score(int val) { valeur_score = val; }
 
    void afficher_score() const;
 };

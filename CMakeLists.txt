@@ -48,6 +48,10 @@ set(PROJECT_SOURCES
         jeu/Joueur.h
         jeu/Score.cpp
         jeu/Score.h
+        jeu/IllustreConstructeur.cpp
+        jeu/IA.cpp
+        jeu/IllustreConstructeur.h
+        jeu/IA.h
 
         # --- PLATEAU ---
         plateau/Chantier.cpp

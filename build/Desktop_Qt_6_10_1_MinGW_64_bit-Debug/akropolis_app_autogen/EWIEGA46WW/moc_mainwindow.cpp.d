@@ -169,6 +169,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs.h \
   C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QCheckBox \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QComboBox \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGroupBox \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QHBoxLayout \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLCDNumber \
@@ -190,6 +191,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcheckbox.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcombobox.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgroupbox.h \
@@ -446,6 +448,8 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Users/chtio/Documents/akropolis/abstract/Construction.h \
   C:/Users/chtio/Documents/akropolis/abstract/Quartier.h \
   C:/Users/chtio/Documents/akropolis/exceptions/JoueurException.h \
+  C:/Users/chtio/Documents/akropolis/jeu/IA.h \
+  C:/Users/chtio/Documents/akropolis/jeu/IllustreConstructeur.h \
   C:/Users/chtio/Documents/akropolis/jeu/Joueur.h \
   C:/Users/chtio/Documents/akropolis/jeu/Partie.h \
   C:/Users/chtio/Documents/akropolis/jeu/Score.h \

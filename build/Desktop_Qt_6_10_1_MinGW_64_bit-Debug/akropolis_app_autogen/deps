@@ -168,6 +168,7 @@ akropolis_app_autogen/timestamp: \
 	C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs.h \
 	C:/Qt/6.10.1/mingw_64/include/QtGui/qwindowdefs_win.h \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/QCheckBox \
+	C:/Qt/6.10.1/mingw_64/include/QtWidgets/QComboBox \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/QGroupBox \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/QHBoxLayout \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLCDNumber \
@@ -189,6 +190,7 @@ akropolis_app_autogen/timestamp: \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractspinbox.h \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcheckbox.h \
+	C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcombobox.h \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h \
 	C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgroupbox.h \
@@ -632,6 +634,10 @@ akropolis_app_autogen/timestamp: \
 	C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/akropolis_app_autogen/moc_predefs.h \
 	C:/Users/chtio/Documents/akropolis/exceptions/JoueurException.cpp \
 	C:/Users/chtio/Documents/akropolis/exceptions/JoueurException.h \
+	C:/Users/chtio/Documents/akropolis/jeu/IA.cpp \
+	C:/Users/chtio/Documents/akropolis/jeu/IA.h \
+	C:/Users/chtio/Documents/akropolis/jeu/IllustreConstructeur.cpp \
+	C:/Users/chtio/Documents/akropolis/jeu/IllustreConstructeur.h \
 	C:/Users/chtio/Documents/akropolis/jeu/Joueur.cpp \
 	C:/Users/chtio/Documents/akropolis/jeu/Joueur.h \
 	C:/Users/chtio/Documents/akropolis/jeu/Partie.cpp \

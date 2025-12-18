@@ -89,11 +89,11 @@ QColor VueConstruction::determinerCouleur() const {
         const Place* p = dynamic_cast<const Place*>(construction);
         if (p) {
             std::string c = p->getCouleur();
-            if (c == "bleu") return QColor(0, 0, 139);
-            if (c == "jaune") return QColor(184, 134, 11);
-            if (c == "rouge") return QColor(139, 0, 0);
-            if (c == "violet") return QColor(75, 0, 130);
-            if (c == "vert") return QColor(0, 100, 0);
+            if (c == "bleu") return QColor(0, 0, 255);
+            if (c == "jaune") return QColor(255, 215, 0);
+            if (c == "rouge") return QColor(255, 69, 0);
+            if (c == "violet") return QColor(138, 43, 226);
+            if (c == "vert") return QColor(34, 139, 34);
         }
         return Qt::black; // Fallback
     }

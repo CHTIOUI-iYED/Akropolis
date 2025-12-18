@@ -4,9 +4,13 @@
 #include <string>
 #include <algorithm>
 
-bool appartient(const std::vector<Coordonnee>& vec, Coordonnee element) {
-    // std::find retourne un itérateur sur l'élément trouvé ou sur la fin du vecteur
-    return std::find(vec.begin(), vec.end(), element) != vec.end();
+// Renvoie -1 si la coordonée n'est pas dans le vecteur, sinon renvoi son index
+int appartient(const std::vector<Coordonnee>& vec, Coordonnee element) {
+    auto it = std::find(vec.begin(), vec.end(), element);
+    if (it != vec.end()) {
+        return std::distance(vec.begin(), it);
+    }
+    return -1;
 }
 
 void Score::maj_score(const Cite* cite, const bool variantes[5]) {
@@ -15,25 +19,25 @@ void Score::maj_score(const Cite* cite, const bool variantes[5]) {
 
     for (auto& tuple : cite->get_carte()) {
 
-        bool tuile_temporaire_deja_rencontree = false;
-
         const Coordonnee& coord = tuple.first;
         Hexagone& hex = cite->recherche_hexagone(coord);
         Construction* constr = hex.get_constru();
         int etage = hex.get_etage();
 
-        /*
         // On regarde dans la tuile temporaire au cas ou y serait.
-        if (appartient(cite->get_position_temporaire(), coord)) {
-            if (!tuile_temporaire_deja_rencontree) {
-                for (int i=0; i<cite->get_tuile_temporaire()->get_agencement().size(); i++){
-                    comptabiliser_contruction(cite, variantes, coord, constr, etage);
-                }
-                
-                tuile_temporaire_deja_rencontree = true;
+        int index_dans_tuile_temporaire = appartient(cite->get_position_temporaire(), coord);
+        if (index_dans_tuile_temporaire != -1) {
+            if (constr != nullptr) {
+                etage++;
             }
+            // Défense : vérifier que la tuile temporaire existe avant de la déréférencer
+            Tuile* ttemp = cite->get_tuile_temporaire();
+            if (ttemp) {
+                constr = ttemp->get_constru(index_dans_tuile_temporaire);
+            }
+
         }
-        */
+
 
         if (constr) {
             if (constr->get_type_construction() == "Place") {
@@ -52,56 +56,60 @@ void Score::maj_score(const Cite* cite, const bool variantes[5]) {
             }
 
             else if (constr->get_type_construction() == "carriere") {}
-            else{
+            else {
                 if (constr->get_type_construction() == "Caserne") {
                     //Vérifier si est_valide et vérifier la variante :
-                    if (constr->est_valide(cite->get_voisins(coord))){
+                    if (constr->est_valide(cite->get_voisins(coord))) {
                         incrementer_points_quartiers(2, etage);
-                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[2])){
+                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[2])) {
                             incrementer_points_quartiers(2, etage);
                             //On ajoute encore des points si la variante est respectée
                         }
                     }
-                }else if (constr->get_type_construction() == "Temple") {
-                    if (constr->est_valide(cite->get_voisins(coord))){
+                }
+                else if (constr->get_type_construction() == "Temple") {
+                    if (constr->est_valide(cite->get_voisins(coord))) {
                         this->incrementer_points_quartiers(3, etage);
-                        if (constr->est_valide_variante(cite->get_voisins(coord),etage) && (variantes[3])){
+                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[3])) {
                             this->incrementer_points_quartiers(3, etage);
                             //On ajoute encore des points si la variante est respectée
                         }
                     }
-                }else if (constr->get_type_construction() == "Marche") {
-                    if (constr->est_valide(cite->get_voisins(coord))){
+                }
+                else if (constr->get_type_construction() == "Marche") {
+                    if (constr->est_valide(cite->get_voisins(coord))) {
                         this->incrementer_points_quartiers(1, etage);
-                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[1])){
+                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[1])) {
                             this->incrementer_points_quartiers(1, etage);
                             //On ajoute encore des points si la variante est respectée
                         }
                     }
-                }else if (constr->get_type_construction() == "Jardin") {
-                    if (constr->est_valide(cite->get_voisins(coord))){
+                }
+                else if (constr->get_type_construction() == "Jardin") {
+                    if (constr->est_valide(cite->get_voisins(coord))) {
                         this->incrementer_points_quartiers(4, etage);
-                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[4])){
+                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[4])) {
                             this->incrementer_points_quartiers(4, etage);
                             //On ajoute encore des points si la variante est respectée
                         }
                     }
-                }else if (constr->get_type_construction() == "Habitation") {
+                }
+                else if (constr->get_type_construction() == "Habitation") {
                     Habitation* h = dynamic_cast<Habitation*>(constr);
-                    if (h->get_points() >= points_quartiers[0]){
+                    if (h->get_points() >= points_quartiers[0]) {
                         points_quartiers[0] = h->get_points();
-                        if (h->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[0])){
-                            points_quartiers[0] = 2*h->get_points();
+                        if (h->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[0])) {
+                            points_quartiers[0] = 2 * h->get_points();
                             //On double les points si la variante est respectée
                         }
                     }
                 }
-        }
+            }
         }
     }
 
-    for (int i=0; i<5; i++){
-        valeur_score += points_quartiers[i]*etoiles_places[i]; //Calcul du score final
+    for (int i = 0; i < 5; i++) {
+        valeur_score += points_quartiers[i] * etoiles_places[i]; //Calcul du score final
     }
 }
 
