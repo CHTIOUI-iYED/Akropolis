@@ -1,20 +1,24 @@
 #pragma once
 #include <QWidget>
-#include <QHBoxLayout>
+#include <QPainter>
+#include <QPaintEvent>
+#include <QMouseEvent>
 #include "plateau/Tuile.h"
 
 class VueTuile : public QWidget {
     Q_OBJECT
+
 public:
     explicit VueTuile(Tuile* tuile, QWidget *parent = nullptr);
-    Tuile* getTuileModel() const { return tuileModele; }
+
+    // Active ou désactive le cadre rouge de sélection
     void setSelectionnee(bool etat) {
         estSelectionnee = etat;
-        update(); // Force le widget à se redessiner
+        update(); // Force le redessin immédiat
     }
 
 signals:
-    void tuileClicked(VueTuile* moi);
+    void tuileClicked(); // Signal émis lors du clic
 
 protected:
     void mousePressEvent(QMouseEvent *event) override;

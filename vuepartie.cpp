@@ -237,7 +237,9 @@ void VuePartie::updateInterface() {
 
     // D. Chantier (Toujours le même pour tout le monde)
     vueChantier->updateChantier();
-
+    if (indexTuileSelectionnee != -1) {
+        vueChantier->forcerSelection(indexTuileSelectionnee);
+    }
 
     // --- GESTION DES BOUTONS ---
     // On ne peut cliquer sur les boutons que si :

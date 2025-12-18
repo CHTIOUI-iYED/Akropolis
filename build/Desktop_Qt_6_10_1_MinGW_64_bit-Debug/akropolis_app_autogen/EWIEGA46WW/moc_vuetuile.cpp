@@ -40,16 +40,12 @@ template <> constexpr inline auto VueTuile::qt_create_metaobjectdata<qt_meta_tag
     QtMocHelpers::StringRefStorage qt_stringData {
         "VueTuile",
         "tuileClicked",
-        "",
-        "VueTuile*",
-        "moi"
+        ""
     };
 
     QtMocHelpers::UintData qt_methods {
         // Signal 'tuileClicked'
-        QtMocHelpers::SignalData<void(VueTuile *)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
-            { 0x80000000 | 3, 4 },
-        }}),
+        QtMocHelpers::SignalData<void()>(1, 2, QMC::AccessPublic, QMetaType::Void),
     };
     QtMocHelpers::UintData qt_properties {
     };
@@ -73,24 +69,12 @@ void VueTuile::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, vo
     auto *_t = static_cast<VueTuile *>(_o);
     if (_c == QMetaObject::InvokeMetaMethod) {
         switch (_id) {
-        case 0: _t->tuileClicked((*reinterpret_cast<std::add_pointer_t<VueTuile*>>(_a[1]))); break;
+        case 0: _t->tuileClicked(); break;
         default: ;
         }
     }
-    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        switch (_id) {
-        default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
-        case 0:
-            switch (*reinterpret_cast<int*>(_a[1])) {
-            default: *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType(); break;
-            case 0:
-                *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType::fromType< VueTuile* >(); break;
-            }
-            break;
-        }
-    }
     if (_c == QMetaObject::IndexOfMethod) {
-        if (QtMocHelpers::indexOfMethod<void (VueTuile::*)(VueTuile * )>(_a, &VueTuile::tuileClicked, 0))
+        if (QtMocHelpers::indexOfMethod<void (VueTuile::*)()>(_a, &VueTuile::tuileClicked, 0))
             return;
     }
 }
@@ -120,15 +104,15 @@ int VueTuile::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     }
     if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
         if (_id < 1)
-            qt_static_metacall(this, _c, _id, _a);
+            *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
         _id -= 1;
     }
     return _id;
 }
 
 // SIGNAL 0
-void VueTuile::tuileClicked(VueTuile * _t1)
+void VueTuile::tuileClicked()
 {
-    QMetaObject::activate<void>(this, &staticMetaObject, 0, nullptr, _t1);
+    QMetaObject::activate(this, &staticMetaObject, 0, nullptr);
 }
 QT_WARNING_POP
