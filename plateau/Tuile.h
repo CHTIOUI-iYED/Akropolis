@@ -9,6 +9,11 @@
 #include "./Place.h"
 
 #include <vector>
+struct HexPos {
+    int q;
+    int r;
+    int niveau;
+};
 enum class TypeConstruction {
     K,
     J,

@@ -288,7 +288,21 @@ void VuePartie::onConfirmerClicked() {
             joueur->debiter_pierres(indexTuileSelectionnee);
             indexTuileSelectionnee = -1;
         }
+        if (partie.get_chantier()->est_vide()) {
+            std::vector<Joueur*> classement = partie.determiner_classement();
 
+            QString msg = "Partie Terminée !\n\nClassement Final :\n";
+            for (size_t i = 0; i < classement.size(); ++i) {
+                msg += QString("%1. %2 : %3 points\n")
+                .arg(i + 1)
+                    .arg(QString::fromStdString(classement[i]->getNom()))
+                    .arg(classement[i]->get_score().get_valeur_score());
+            }
+
+            QMessageBox::information(this, "Fin de Partie", msg);
+            this->close(); // Ferme la fenêtre du jeu
+            return; // On arrête tout ici
+        }
         QMessageBox::information(this, "Succès", "Tuile validée ! Au joueur suivant.");
 
         // 2. Passage au joueur suivant
@@ -305,7 +319,22 @@ void VuePartie::onConfirmerClicked() {
 
             // L'IA joue
             prochainJoueur->jouer_tour(*partie.get_chantier(), partie.get_variantes());
+            prochainJoueur->changer_tuile();
+            if (partie.get_chantier()->est_vide()) {
+                std::vector<Joueur*> classement = partie.determiner_classement();
 
+                QString msg = "Partie Terminée (Fin du chantier) !\n\nClassement Final :\n";
+                for (size_t i = 0; i < classement.size(); ++i) {
+                    msg += QString("%1. %2 : %3 points\n")
+                    .arg(i + 1)
+                        .arg(QString::fromStdString(classement[i]->getNom()))
+                        .arg(classement[i]->get_score().get_valeur_score());
+                }
+
+                QMessageBox::information(this, "Fin de Partie", msg);
+                this->close();
+                return;
+            }
             // Joueur suivant
             indexJoueurCourant++;
             if (indexJoueurCourant >= (int)partie.get_joueurs().size()) {

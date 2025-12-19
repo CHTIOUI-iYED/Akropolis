@@ -39,6 +39,7 @@
     <ClInclude Include="..\plateau\Coordonnee.h" />
     <ClInclude Include="..\jeu\IA.h" />
     <ClInclude Include="..\jeu\IllustreConstructeur.h" />
+    <ClInclude Include="..\jeu\Momento.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="akropolis.layout" />

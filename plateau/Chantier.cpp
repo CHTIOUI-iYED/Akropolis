@@ -49,7 +49,6 @@ Chantier::Chantier(int nb_joueurs) {
             j += 3;
         }
     }
-
     // Le chantier commence avec le maximum possible
     taille_chantier = min(taille_max_chantier, (int)pioche.size()); //A REVOIR
 
