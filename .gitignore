@@ -12,6 +12,11 @@ x64/
 *.o
 *.dll
 *.lib
+build/
+.qtcreator/
+*.user
+CMakeCache.txt
+CMakeFiles/
 
 # Generated folders
 Debug/
