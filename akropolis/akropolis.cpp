@@ -22,11 +22,8 @@ int main()
 	//partie.jouer();
 	//return 0;
 
-#include <iostream>
-
-
-
-        bool variantes[5] = { false, false, false, false, false };
+        std::vector<bool> variantes;
+        variantes.resize(NB_VARIANTES, false);
 
         char reponse;
         bool solo = true;
@@ -59,8 +56,14 @@ int main()
             // Variantes
             std::cout << "\nActivation des variantes (o = oui, n = non)\n";
 
-            for (int i = 0; i < 5; i++) {
-                std::cout << "Variante " << (i + 1) << " ? (o/n) : ";
+            char reponse;
+
+            for (std::size_t i = 0; i < NB_VARIANTES; ++i) {
+                Variante v = static_cast<Variante>(i);
+
+                std::cout << "Variante " << (i + 1)
+                        << " (" << to_string(v) << ") ? (o/n) : ";
+
                 std::cin >> reponse;
                 variantes[i] = (reponse == 'o' || reponse == 'O');
             }
@@ -100,8 +103,14 @@ int main()
             // Variantes
             std::cout << "\nActivation des variantes (o = oui, n = non)\n";
 
-            for (int i = 0; i < 5; i++) {
-                std::cout << "Variante " << (i + 1) << " ? (o/n) : ";
+            char reponse;
+
+            for (std::size_t i = 0; i < NB_VARIANTES; ++i) {
+                Variante v = static_cast<Variante>(i);
+
+                std::cout << "Variante " << (i + 1)
+                        << " (" << to_string(v) << ") ? (o/n) : ";
+
                 std::cin >> reponse;
                 variantes[i] = (reponse == 'o' || reponse == 'O');
             }

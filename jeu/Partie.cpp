@@ -4,12 +4,12 @@
 
 Partie* Partie::instance = nullptr;
 
-Partie& Partie::get_instance(int j, bool c, const bool var[5], const std::vector<std::string>& noms) {
+Partie& Partie::get_instance(int j, bool c, const std::vector<bool>& var, const std::vector<std::string>& noms) {
     if (instance == nullptr) instance = new Partie(j, c, var, noms);
     return *instance;
 }
 
-Partie& Partie::get_instance(bool c, const bool var[5], const std::string& nom, const std::string& lvl) {
+Partie& Partie::get_instance(bool c, const std::vector<bool>& var, const std::string& nom, const std::string& lvl) {
     if (instance == nullptr) instance = new Partie(c, var, nom, lvl);
     return *instance;
 }
@@ -19,26 +19,24 @@ Partie& Partie::get_instance() { return *instance; }
 
 
 //enlever le nombre de joueurs ca ne sert a rien, c'est un size du vecteur joueurs
-Partie::Partie(int j, bool c, const bool var[5], const std::vector<std::string>& noms): nb_joueurs(j), courante(c){
-    for (int i = 0; i < 5; ++i) variantes[i] = var[i];
+Partie::Partie(int j, bool c, const std::vector<bool>& var, const std::vector<std::string>& noms): nb_joueurs(j), courante(c){
+    variantes = var;
     chantier = new Chantier(nb_joueurs);
     int taille_noms = noms.size();
     for (int i = 0; i < nb_joueurs; ++i) {
         std::string nom = (i < taille_noms) ? noms[i] : "Joueur " + std::to_string(i + 1);
-        Joueur* nouveau = new Joueur(8, 8, 0, nom); // ATTENTION, devrait etre passé par partie?
-        nouveau->set_nb_pierres(i + 1);
+        Joueur* nouveau = new Joueur(8, 8, nom, i+1);
         joueurs.push_back(nouveau);
     }
    
 }
 
-Partie::Partie(bool c, const bool var[5], const std::string& nom, const std::string & lvl): nb_joueurs(2), courante(c) {
+Partie::Partie(bool c, const std::vector<bool>& var, const std::string& nom, const std::string & lvl): nb_joueurs(2), courante(c) {
     
-    for (int i = 0; i < 5; ++i) variantes[i] = var[i];
+    variantes = var;
     chantier = new Chantier(nb_joueurs);    
-    Joueur* nouveau = new Joueur(8, 8, 0, nom); // ATTENTION, devrait etre passé par partie?
-    nouveau->set_nb_pierres(1);
-	IllustreConstructeur* ia = new IllustreConstructeur(8, 8, 0, "IA", lvl);
+    Joueur* nouveau = new Joueur(8, 8, nom, 1);
+    IllustreConstructeur* ia = new IllustreConstructeur(8, 8, "IA", lvl, 2);
     joueurs.push_back(nouveau);
     joueurs.push_back(ia);
 }
@@ -51,7 +49,7 @@ Partie::~Partie() {
 bool Partie::setCourante() { courante = true; return courante; }
 int Partie::getNbJoueurs() const { return nb_joueurs; }
 std::vector<Joueur*> Partie::determiner_classement() {
-    for (auto j : joueurs) j->get_score().maj_score(j->get_cite(), this->get_variantes());
+    for (auto j : joueurs) j->get_score().maj_score(j->get_cite(), *(this->get_variantes()));
     std::vector<Joueur*> cl = joueurs;
     std::sort(cl.begin(), cl.end(), [](Joueur* a, Joueur* b) { return a->get_score().get_valeur_score() > b->get_score().get_valeur_score(); });
     return cl;

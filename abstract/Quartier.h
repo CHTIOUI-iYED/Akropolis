@@ -10,7 +10,6 @@ protected:
 	virtual void afficher_construction() const = 0;
 public:
 	using Construction::Construction;
-	//Quartier(const Quartier& q);
-	//Quartier& operator=(const Quartier& q);
+
 	virtual ~Quartier() = default;	
 };

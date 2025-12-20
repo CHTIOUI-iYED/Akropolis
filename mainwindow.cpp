@@ -49,10 +49,9 @@ void MainWindow::onLancerPartie() {
         }
 
         // 2. Conversion des Variantes (QVector<bool> -> bool[5])
-        bool tabVariantes[5];
+        std::vector<bool> vecVariantes;
         for(int i = 0; i < 5; ++i) {
-            // .value(i, false) renvoie false si l'index n'existe pas (sécurité)
-            tabVariantes[i] = variantesQt.value(i, false);
+            vecVariantes.push_back(variantesQt.value(i, false));
         }
 
         // --- C. INITIALISATION DU MOTEUR DE JEU (SINGLETON) ---
@@ -72,12 +71,12 @@ void MainWindow::onLancerPartie() {
             else if (diff == 2) niveauStr = "difficile";
 
             // 3. Appel du Singleton (Version Solo)
-            Partie::get_instance(true, tabVariantes, nomHumain, niveauStr);
+            Partie::get_instance(true, vecVariantes, nomHumain, niveauStr);
         }
         else {
             // ============ MODE MULTI ============
             // Appel du Singleton (Version Multi - Ton code d'origine)
-            Partie::get_instance(nbJoueurs, true, tabVariantes, nomsStd);
+            Partie::get_instance(nbJoueurs, true, vecVariantes, nomsStd);
         }
 
         // --- D. CHANGEMENT D'AFFICHAGE ---

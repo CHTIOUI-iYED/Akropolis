@@ -3,22 +3,23 @@
 #include <algorithm>
 #include <random>
 #include <array> 
+#include "../reglesconstru.h"
 
-using namespace std;
 
-Chantier::Chantier(int nb_joueurs) {
+Chantier::Chantier(int nb_joueurs): element(TUILES_PIOCHE) {
+    int taille_de_pioche;
     switch (nb_joueurs) {
     case 2: taille_max_chantier = 4; taille_de_pioche = 37; break;
     case 3: taille_max_chantier = 5; taille_de_pioche = 49; break;
     case 4: taille_max_chantier = 6; taille_de_pioche = 61; break;
-    default: throw runtime_error("Nombre de joueurs invalide");
+    default: throw std::runtime_error("Nombre de joueurs invalide");
     }
 
    
     std::random_device rd;
     std::mt19937 g(rd());
 
-    // 1. On découpe en blocs de 3
+    // 1. On dï¿½coupe en blocs de 3
     std::vector<std::array<TypeConstruction, 3>> blocs;
 
        
@@ -30,7 +31,7 @@ Chantier::Chantier(int nb_joueurs) {
          blocs.push_back(arr);
         }
 
-     // 2. On mélange les blocs (pas les éléments internes)
+     // 2. On mï¿½lange les blocs (pas les ï¿½lï¿½ments internes)
      std::shuffle(blocs.begin(), blocs.end(), g);
 
      // 3. On reconstruit le vecteur
@@ -41,16 +42,17 @@ Chantier::Chantier(int nb_joueurs) {
          element[index++] = bloc[2];}
 
 
-    // Création de toutes les tuiles
+    // Crï¿½ation de toutes les tuiles
     size_t j = 0;
-    for (size_t i = 0; i < static_cast<size_t>(taille_de_pioche); i++) {
+    for (size_t i = 0; i < 6; i++) {
         if (j + 2 < element.size()) {
-            pioche.push_back(new Tuile(static_cast<int>(i), element[j], element[j + 1], element[j + 2]));
+            pioche.push_back(new Tuile(i, element[j], element[j + 1], element[j + 2]));
             j += 3;
         }
     }
+
     // Le chantier commence avec le maximum possible
-    taille_chantier = min(taille_max_chantier, (int)pioche.size()); //A REVOIR
+    taille_chantier = taille_max_chantier;
 
 }
 
@@ -62,10 +64,10 @@ int Chantier::calculer_cout_piocher_tuile(int i) const {
 }
 
 void Chantier::afficher_chantier() const {
-    cout << "Rivière :" << endl;
-    int limite = min(taille_chantier, (int)pioche.size());
+    std::cout << "RiviÃ¨re :" << std::endl;
+    int limite = taille_chantier;
     for (int i = 0; i < limite; i++) {
-        cout << "Tuile: " << i << " cout = " << i << endl;
+        std::cout << "Tuile: " << i << " cout = " << i << std::endl;
         pioche[i]->afficher_tuile();
     }
 }
@@ -81,8 +83,8 @@ void Chantier::maj_chantier(Tuile* tuile_a_supprimer) {
             taille_chantier--;
         }
         else {
-            // Si le chantier tombe à 1 tuile, on le refill immédiatement
-            taille_chantier = min(taille_max_chantier, (int)pioche.size()); //vraiment nécessaire?
+            // Si le chantier tombe Ã  1 tuile, on le refill immÃ©diatement
+            taille_chantier = taille_max_chantier;
         }
     }
 }

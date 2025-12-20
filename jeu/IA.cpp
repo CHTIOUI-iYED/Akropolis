@@ -1,16 +1,14 @@
 ﻿#include "IA.h"
 
-//MODE SOLO A BESOIN DE CONNAITRE LES VARIANTES
-//besoin que score retourne un int
 
-void IAFacile::jouer_tour(Joueur&j, Chantier& c, const bool variantes[5])
+void IAFacile::jouer_tour(Joueur&j, Chantier& c, const std::vector<bool>& variantes)
 {
     j.choisir_tuile(0, c);
     for (const auto& tuple1 : j.get_cite()->get_carte()) {
-        Coordonnee c1 = tuple1.first;
+        const Coordonnee& c1 = tuple1.first;
         const std::vector<Coordonnee>& voisines = c1.get_voisines();
-        for (Coordonnee c2 : voisines) {
-            for (Coordonnee c3 : voisines) {
+        for (const Coordonnee& c2 : voisines) {
+            for (const Coordonnee& c3 : voisines) {
                 try {
                     j.placer_tuiles_temporairement(c1, c2, c3, j.get_cite()->get_tuile_temporaire());
                     j.confirmer_emplacement(c);
@@ -27,7 +25,7 @@ void IAFacile::jouer_tour(Joueur&j, Chantier& c, const bool variantes[5])
 
 
     //prend la tuile la moins chère et la plae au meilleur endroit possible 
-void IAMoyen::jouer_tour(Joueur& j, Chantier& c, const bool variantes[5])
+void IAMoyen::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& variantes)
 {
     j.choisir_tuile(0, c);
 
@@ -36,13 +34,13 @@ void IAMoyen::jouer_tour(Joueur& j, Chantier& c, const bool variantes[5])
     bool coup_trouve = false;
 
     for (const auto& it : j.get_cite()->get_carte()) {
-        Coordonnee c1 = it.first;
+        const Coordonnee& c1 = it.first;
         const auto& voisines = c1.get_voisines();
 
-        for (Coordonnee c2 : voisines) {
+        for (const Coordonnee& c2 : voisines) {
             if (c2 == c1) continue;
 
-            for (Coordonnee c3 : voisines) {
+            for (const Coordonnee& c3 : voisines) {
                 if (c3 == c1 || c3 == c2) continue;
 
                 try {
@@ -82,7 +80,7 @@ void IAMoyen::jouer_tour(Joueur& j, Chantier& c, const bool variantes[5])
 
 
 
-void IADifficile::jouer_tour(Joueur& j, Chantier& c, const bool variantes[5]) {
+void IADifficile::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& variantes) {
     bool coup_trouve = false;
     double meilleur_score_combine = -1e9;
 
@@ -104,13 +102,13 @@ void IADifficile::jouer_tour(Joueur& j, Chantier& c, const bool variantes[5]) {
         Tuile* tuile_temp = j.get_cite()->get_tuile_temporaire();
 
         for (const auto& it : j.get_cite()->get_carte()) {
-            Coordonnee c1 = it.first;
+            const Coordonnee& c1 = it.first;
             const std::vector<Coordonnee>& voisines = c1.get_voisines();
 
-            for (Coordonnee c2 : voisines) {
+            for (const Coordonnee& c2 : voisines) {
                 if (c2 == c1) continue;
 
-                for (Coordonnee c3 : voisines) {
+                for (const Coordonnee& c3 : voisines) {
                     if (c3 == c1 || c3 == c2) continue;
 
                     try {
@@ -120,8 +118,8 @@ void IADifficile::jouer_tour(Joueur& j, Chantier& c, const bool variantes[5]) {
                         j.placer_tuiles_temporairement(c1, c2, c3, tuile_temp);
                         score_temp.maj_score(j.get_cite(), variantes);
 
-                        const int* etoiles = score_temp.get_etoiles_places();
-                        const int* points_quartiers = score_temp.get_points_quartiers();
+                        const std::array<int, NB_VARIANTES> etoiles = score_temp.get_etoiles_places();
+                        const std::array<int, NB_VARIANTES> points_quartiers = score_temp.get_points_quartiers();
 
                         int gain_pierres = 0;
                         int gain_etoiles = 0;

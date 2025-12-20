@@ -673,6 +673,7 @@ akropolis_app_autogen/timestamp: \
 	C:/Users/chtio/Documents/akropolis/jeu/Partie.h \
 	C:/Users/chtio/Documents/akropolis/jeu/Score.cpp \
 	C:/Users/chtio/Documents/akropolis/jeu/Score.h \
+	C:/Users/chtio/Documents/akropolis/jeu/Variante.h \
 	C:/Users/chtio/Documents/akropolis/main.cpp \
 	C:/Users/chtio/Documents/akropolis/mainwindow.cpp \
 	C:/Users/chtio/Documents/akropolis/mainwindow.h \
@@ -699,6 +700,7 @@ akropolis_app_autogen/timestamp: \
 	C:/Users/chtio/Documents/akropolis/plateau/Temple.h \
 	C:/Users/chtio/Documents/akropolis/plateau/Tuile.cpp \
 	C:/Users/chtio/Documents/akropolis/plateau/Tuile.h \
+	C:/Users/chtio/Documents/akropolis/reglesconstru.h \
 	C:/Users/chtio/Documents/akropolis/vuechantier.cpp \
 	C:/Users/chtio/Documents/akropolis/vuechantier.h \
 	C:/Users/chtio/Documents/akropolis/vueconstruction.cpp \

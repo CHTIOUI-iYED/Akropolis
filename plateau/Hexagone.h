@@ -13,7 +13,7 @@ private:
 public:
     Hexagone() : construction(nullptr), etage(0), est_vide(true) {}
 
-    void afficher_hexagone() const;  // Affiche le contenu (color�) d�un hexagone
+    void afficher_hexagone() const;  
     void set_constru(Construction* c) { construction = c; }
     Construction* get_constru() const { return construction; }
     int get_etage() const { return etage; }
@@ -28,6 +28,6 @@ inline std::string couleur_par_tuile(int id_tuile) {
         "\033[1;31m", "\033[1;32m", "\033[1;33m", "\033[1;34m",
         "\033[1;35m", "\033[1;36m", "\033[1;37m"
     };
-    if (id_tuile < 0) return "\033[0m"; // hex vide ou non d�fini
+    if (id_tuile < 0) return "\033[0m"; // hex vide ou non defini
     return couleurs[id_tuile % couleurs.size()];
 }

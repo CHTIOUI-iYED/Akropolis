@@ -37,11 +37,12 @@ void VueScore::updateScore(Joueur* joueur) {
     // --- CORRECTION : CALCUL DU SCORE ---
     // 1. On récupère les variantes activées dans la Partie
     // (Assure-toi que Partie::get_instance() est bien accessible ici)
-    const bool* variantes = Partie::get_instance().get_variantes();
+    const std::vector<bool>* variantes = Partie::get_instance().get_variantes();
+
 
     // 2. On lance le calcul du score (Backend)
     // Cela va mettre à jour les attributs 'points_quartiers' et 'etoiles_places' du joueur
-    joueur->get_score().maj_score(joueur->get_cite(), variantes);
+    if (variantes) joueur->get_score().maj_score(joueur->get_cite(), *variantes);
     // ------------------------------------
 
     Score& s = joueur->get_score();

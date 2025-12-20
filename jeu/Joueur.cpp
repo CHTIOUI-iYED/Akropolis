@@ -2,6 +2,7 @@
 #include <vector>
 #include <set>
 #include <iostream>
+
 void Joueur::confirmer_emplacement(Chantier& chantier){
     for (size_t i = 0; i < cite->get_position_temporaire().size(); i++) {
         Coordonnee c = cite->get_position_temporaire()[i];
@@ -13,7 +14,10 @@ void Joueur::confirmer_emplacement(Chantier& chantier){
         if (ancienne_constru) {
             if (ancienne_constru->get_type_construction()=="carriere"){
                 nb_pierres += 1;
-			}
+			}else if (ancienne_constru->get_type_construction()=="Habitation"){
+                Habitation* ancienne_hab = dynamic_cast<Habitation*>(ancienne_constru);
+                ancienne_hab->supprimer(hex.get_etage());
+            }
             hex.set_etage(hex.get_etage() + 1);
         }
 
@@ -27,7 +31,7 @@ void Joueur::confirmer_emplacement(Chantier& chantier){
                 hex.set_constru(constru);
             }
         }else{
-            hex.set_constru(nullptr); //Il faudrait raise une erreur ici noramlement
+            hex.set_constru(nullptr); 
         }
 
 
@@ -36,9 +40,8 @@ void Joueur::confirmer_emplacement(Chantier& chantier){
 	cite->maj_cite();
 
 }
-void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordonnee& c3, Tuile* t) {
+void Joueur::placer_tuiles_temporairement(const Coordonnee& c1, const Coordonnee& c2, const Coordonnee& c3, Tuile* t) {
 
-    // Important : Ne pas oublier de catch() dans Jouer.
     if (!cite->contient(c1) || !cite->contient(c2) || !cite->contient(c3))
         throw JoueurException("Coordonnée hors plateau.");
 	if (!(trio_coordonnees_voisines(c1, c2, c3))){
@@ -49,7 +52,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
         //Vérifier si on ne pose pas dans le vide, si c'est dans la continuité du reste de la Cité :
         bool continuite = false;
 
-        // --- Vérification autour de c1 ---
+        //  Vérification autour de c1 
         for (const Coordonnee& c : c1.get_voisines()) {
             if (!cite->contient(c)) continue; 
             if (!cite->recherche_hexagone(c).get_est_vide()) {
@@ -57,7 +60,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
             }
         }
 
-        // --- Vérification autour de c2 ---
+        //  Vérification autour de c2 
         for (const Coordonnee& c : c2.get_voisines()) {
             if (!cite->contient(c)) continue;   
             if (!cite->recherche_hexagone(c).get_est_vide()) {
@@ -65,7 +68,7 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
             }
         }
 
-        // --- Vérification autour de c3 ---
+        // Vérification autour de c3
         for (const Coordonnee& c : c3.get_voisines()) {
             if (!cite->contient(c)) continue; 
             if (!cite->recherche_hexagone(c).get_est_vide()) {
@@ -73,15 +76,13 @@ void Joueur::placer_tuiles_temporairement(Coordonnee& c1, Coordonnee& c2, Coordo
             }
         }
 
-        if (not(continuite)){
+        if (!continuite){
             throw JoueurException("Impossible de poser ici, il faut que ce soit dans la continuité du reste de la Cité.");
         }
         else {
             Hexagone& h1 = cite->recherche_hexagone(c1);
             Hexagone& h2 = cite->recherche_hexagone(c2);
             Hexagone& h3 = cite->recherche_hexagone(c3);
-            
-
             //Vérifier si tout les Hexagones sur lesquels on construit sont vides :
             if ((h1.get_est_vide()) && (h2.get_est_vide()) && (h3.get_est_vide())){
                 std::vector<Coordonnee> temp = { c1, c2, c3 };
@@ -130,7 +131,7 @@ void Joueur::changer_tuile() {
     }
 
 
-void Joueur::jouer_tour(Chantier& chantier, const bool variantes[5]) {
+void Joueur::jouer_tour(Chantier& chantier, const std::vector<bool>& variantes) {
     std::string input;
     Cite* cite = get_cite();
     bool tour_termine = false;
@@ -180,27 +181,24 @@ void Joueur::jouer_tour(Chantier& chantier, const bool variantes[5]) {
                 }
             }
 
-            get_score().maj_score(cite, variantes);
-            get_score().afficher_score();
-
             bool choix_action_termine = false;
             while (!choix_action_termine) {
                 cite->afficher_cite();
                 std::cout << "> Action ? (tourner / changer_coord / changer_tuile / confirmer) : ";
                 std::cin >> input;
 
-                if (input == "tourner") {
+                if (input == "tourner" || input == "t") {
                     cite->get_tuile_temporaire()->rotation_tuile(1);
                     placer_tuiles_temporairement(coordonnes[0], coordonnes[1], coordonnes[2],
                         cite->get_tuile_temporaire());
                     std::cout << "Rotation effectuée." << std::endl;
 
                 }
-                else if (input == "changer_coord") {
+                else if (input == "changer_coord" || input == "c_c") {
                     choix_action_termine = true;
 
                 }
-                else if (input == "changer_tuile") {
+                else if (input == "changer_tuile" || input == "c_t") {
                     changer_tuile();
                     chantier.afficher_chantier();
                     std::cout << "Indice tuile (0-" << chantier.get_taille() - 1 << ") : ";
@@ -215,7 +213,7 @@ void Joueur::jouer_tour(Chantier& chantier, const bool variantes[5]) {
                     }
 
                 }
-                else if (input == "confirmer") {
+                else if (input == "confirmer" || input == "c") {
                     confirmer_emplacement(chantier);
                     debiter_pierres(index_tuile);
                     get_score().maj_score(cite, variantes);

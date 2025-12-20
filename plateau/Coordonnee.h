@@ -12,7 +12,7 @@ public:
     int getX() const { return x; }
     int getY() const { return y; }
 
-    // On crée une relation d'ordre pour qu'une Coordonée puisse être utilisée comme clé dans une map :
+    // On crée une relation d'ordre pour qu'une Coordonnée puisse être utilisée comme clé dans une map :
     bool operator<(const Coordonnee& other) const {
         if (x < other.getX()) return true;
         if (x > other.getX()) return false;

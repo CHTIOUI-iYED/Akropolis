@@ -318,7 +318,7 @@ void VuePartie::onConfirmerClicked() {
         while (dynamic_cast<IllustreConstructeur*>(prochainJoueur) != nullptr) {
 
             // L'IA joue
-            prochainJoueur->jouer_tour(*partie.get_chantier(), partie.get_variantes());
+            prochainJoueur->jouer_tour(*partie.get_chantier(), *partie.get_variantes());
             prochainJoueur->changer_tuile();
             if (partie.get_chantier()->est_vide()) {
                 std::vector<Joueur*> classement = partie.determiner_classement();

@@ -7,26 +7,10 @@
 #include "./Caserne.h"
 #include "./Habitation.h"
 #include "./Place.h"
+#include "../reglesconstru.h"
+
 
 #include <vector>
-struct HexPos {
-    int q;
-    int r;
-    int niveau;
-};
-enum class TypeConstruction {
-    K,
-    J,
-    M,
-    C,
-    T,
-    H,
-    PB,
-    PV,
-    PR,
-    PJ,
-    PP
-};
 
 
 class Tuile {

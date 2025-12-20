@@ -13,7 +13,7 @@ Hexagone& Cite::recherche_hexagone(const Coordonnee& c) const {
 
 Cite::Cite(int longueur, int largeur): tuile_temporaire(nullptr), initiale(-1, TypeConstruction::PB,TypeConstruction::K, TypeConstruction::K, TypeConstruction::K)
 {
-    // Cr�ation du plateau vide
+    // Creation du plateau vide
     for (int x = 0; x <= longueur; x++) {
         for (int y = 0; y <= largeur; y++) {
             carte[{x, y}] = std::make_unique<Hexagone>();
@@ -31,6 +31,7 @@ Cite::Cite(int longueur, int largeur): tuile_temporaire(nullptr), initiale(-1, T
         {cx + 1, cy},   
         {cx, cy-1}    
     };
+
     carte[pos[0]]->set_constru(initiale.get_constru(0));
     carte[pos[0]]->set_est_vide(false);
 
@@ -51,57 +52,7 @@ void Cite::maj_cite(){
         carte.at(c)->set_constru(constru); //on maj l'hexagone
         i++;
     }
- //       //hexagone mis a jour, on met a jour les chaines
- //       //il faut recalculer toutes les chaines
 
-
- //       for (auto& tuple : carte) {
- //           Coordonnee coord = tuple.first;
- //           Hexagone& hex = *tuple.second;
- //           if (!hex.get_est_vide()) {
- //               if (hex.get_constru()->get_type_construction() == "Habitation") {
-
- //                   Habitation* h = dynamic_cast<Habitation*>(hex.get_constru());
- //                   std::vector<Habitation*> voisins = get_hab_voisins(coord);
-
- //                   // aucun voisin,nouvelle chaîne 
- //                   if (voisins.empty())
- //                   {
- //                       int id = prochain_id_chaine++;
- //                       Chaine_habitation nouvelle(id);
- //                       nouvelle += h;
- //                       nouvelle.set_longueur(nouvelle.get_longueur() + hex.get_etage());
-                          // revoir la gestion d'id (pour l'instant statique, c'est mieux de mettre dans cité)
-        //                habitations[id] = nouvelle;
-        //            }
-
-        //            // au moins un voisin,fusion
-        //            else
-        //            {
-        //                std::set<int> ids_voisines;
-        //                for (Habitation* hv : voisins)
-        //                    ids_voisines.insert(hv->getChaineMere());
-
-        //                int id_principal = *ids_voisines.begin();
-        //                Chaine_habitation& principale = habitations[id_principal];
-        //                for (int id : ids_voisines)
-        //                {
-        //                    if (id != id_principal) {
-        //                        principale += habitations[id];
-        //                        habitations.erase(id);
-        //                    }
-        //                }
-
-        //                // ajout de la nouvelle habitation
-        //                principale += h;
-        //                principale.set_longueur(principale.get_longueur() + hex.get_etage()); //on ajoute le nb d'etage a laquelle l'habitation est située
-        //            }
-        //        }
-        //    }
-        //}
-
-
-   // }
 	set_tuile_temporaire(nullptr);
 	position_temporaire.clear();
 
@@ -151,9 +102,7 @@ void Cite::afficher_cite() const {
         std::cout << "-----";
     std::cout << "\n";
 
-    // =============================
     //  Boucle principale
-    // =============================
     for (int l = 0; l < hauteur; l++) {
 
         // Affichage axe Y
@@ -175,32 +124,29 @@ void Cite::afficher_cite() const {
 
             int y_grid = min_y + (local_line - 1) / 2;
 
-            // =============================
             // PARTIE HAUTE
-            // =============================
+            
             if (local_line == 0) {
                 std::cout << " ___ ";
                 continue;
             }
 
-            // =============================
             // HORS ZONE
-            // =============================
+            
             if (local_line < 0 || y_grid < min_y || y_grid > max_y) {
                 std::cout << "     ";
                 continue;
             }
 
-            // =============================
             // CORPS DE L'HEXAGONE
-            // =============================
             if (local_line % 2 != 0) {
 
                 Coordonnee c(x, y_grid);
 
-                // 1) Tuile temporaire ?
+                // 1) Tuile temporaire 
                 if (has_temp) {
-                    auto it = std::find(position_temporaire.begin(),position_temporaire.end(), c);
+                    auto it = std::find(position_temporaire.begin(),
+                        position_temporaire.end(), c);
                     if (it != position_temporaire.end()) {
 
                         size_t idx = std::distance(position_temporaire.begin(), it);
@@ -225,9 +171,8 @@ void Cite::afficher_cite() const {
                 continue;
             }
 
-            // =============================
+            
             // BAS DE L’HEXAGONE
-            // =============================
             std::cout << "\\___/";
         }
 

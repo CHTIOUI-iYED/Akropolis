@@ -13,7 +13,7 @@ int appartient(const std::vector<Coordonnee>& vec, Coordonnee element) {
     return -1;
 }
 
-void Score::maj_score(const Cite* cite, const bool variantes[5]) {
+void Score::maj_score(const Cite* cite, const std::vector<bool>& variantes) {
 
     this->reset_score();
 
@@ -40,75 +40,50 @@ void Score::maj_score(const Cite* cite, const bool variantes[5]) {
 
 
         if (constr) {
-            if (constr->get_type_construction() == "Place") {
-                Place* place = dynamic_cast<Place*>(constr);
-                std::string couleur = place->getCouleur();
+            Variante v;
 
-                if (couleur == "jaune") // Modification 02/12
-                    incrementer_etoiles_places(1, place->getNbEtoiles());
-                else if (couleur == "violet")
-                    incrementer_etoiles_places(3, place->getNbEtoiles());
-                else if (couleur == "rouge")
-                    incrementer_etoiles_places(2, place->getNbEtoiles());
-                else if (couleur == "vert")
-                    incrementer_etoiles_places(4, place->getNbEtoiles());
-                else incrementer_etoiles_places(0, place->getNbEtoiles());
-            }
+            if (string_to_variante(constr->get_type_construction(), v) == 1) {
 
-            else if (constr->get_type_construction() == "carriere") {}
-            else {
-                if (constr->get_type_construction() == "Caserne") {
-                    //Vérifier si est_valide et vérifier la variante :
-                    if (constr->est_valide(cite->get_voisins(coord))) {
-                        incrementer_points_quartiers(2, etage);
-                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[2])) {
-                            incrementer_points_quartiers(2, etage);
-                            //On ajoute encore des points si la variante est respectée
-                        }
-                    }
-                }
-                else if (constr->get_type_construction() == "Temple") {
-                    if (constr->est_valide(cite->get_voisins(coord))) {
-                        this->incrementer_points_quartiers(3, etage);
-                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[3])) {
-                            this->incrementer_points_quartiers(3, etage);
-                            //On ajoute encore des points si la variante est respectée
-                        }
-                    }
-                }
-                else if (constr->get_type_construction() == "Marche") {
-                    if (constr->est_valide(cite->get_voisins(coord))) {
-                        this->incrementer_points_quartiers(1, etage);
-                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[1])) {
-                            this->incrementer_points_quartiers(1, etage);
-                            //On ajoute encore des points si la variante est respectée
-                        }
-                    }
-                }
-                else if (constr->get_type_construction() == "Jardin") {
-                    if (constr->est_valide(cite->get_voisins(coord))) {
-                        this->incrementer_points_quartiers(4, etage);
-                        if (constr->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[4])) {
-                            this->incrementer_points_quartiers(4, etage);
-                            //On ajoute encore des points si la variante est respectée
-                        }
-                    }
-                }
-                else if (constr->get_type_construction() == "Habitation") {
+                // Cas spécial pour Habitation
+                if (v == Variante::Habitation) {
                     Habitation* h = dynamic_cast<Habitation*>(constr);
-                    if (h->get_points() >= points_quartiers[0]) {
-                        points_quartiers[0] = h->get_points();
-                        if (h->est_valide_variante(cite->get_voisins(coord), etage) && (variantes[0])) {
-                            points_quartiers[0] = 2 * h->get_points();
-                            //On double les points si la variante est respectée
+
+                    if (h->get_points() >= points_quartiers[idx(v)]) {
+                        points_quartiers[idx(v)] = h->get_points();
+
+                        if (h->est_valide_variante(cite->get_voisins(coord), etage)
+                            && variantes[idx(v)]) {
+                            points_quartiers[idx(v)] = 2 * h->get_points();
                         }
                     }
+                }
+                    // Autres cas :
+                else {
+                    if (constr->est_valide(cite->get_voisins(coord))) {
+                        incrementer_points_quartiers(v, etage);
+
+                        if (constr->est_valide_variante(cite->get_voisins(coord), etage)
+                            && variantes[idx(v)]) {
+                            incrementer_points_quartiers(v, etage);
+                        }
+                    }
+                }
+            }else if (string_to_variante(constr->get_type_construction(), v) == 0){
+                 //Carriere, ne rien faire
+            }
+            else{ 
+                Place* place = dynamic_cast<Place*>(constr);
+                if (string_to_variante(place->getCouleur(), v) == 2){
+                    incrementer_etoiles_places(v, place->getNbEtoiles());
+                }
+                else {
+                    // Construction inconnue, ne rien faire
                 }
             }
         }
     }
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < NB_VARIANTES; i++) {
         valeur_score += points_quartiers[i] * etoiles_places[i]; //Calcul du score final
     }
 }

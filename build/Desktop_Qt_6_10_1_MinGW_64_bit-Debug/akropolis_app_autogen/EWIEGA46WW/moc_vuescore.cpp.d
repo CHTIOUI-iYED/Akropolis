@@ -422,6 +422,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Users/chtio/Documents/akropolis/exceptions/JoueurException.h \
   C:/Users/chtio/Documents/akropolis/jeu/Joueur.h \
   C:/Users/chtio/Documents/akropolis/jeu/Score.h \
+  C:/Users/chtio/Documents/akropolis/jeu/Variante.h \
   C:/Users/chtio/Documents/akropolis/plateau/Carriere.h \
   C:/Users/chtio/Documents/akropolis/plateau/Caserne.h \
   C:/Users/chtio/Documents/akropolis/plateau/Chantier.h \
@@ -433,4 +434,5 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Users/chtio/Documents/akropolis/plateau/Marche.h \
   C:/Users/chtio/Documents/akropolis/plateau/Place.h \
   C:/Users/chtio/Documents/akropolis/plateau/Temple.h \
-  C:/Users/chtio/Documents/akropolis/plateau/Tuile.h
+  C:/Users/chtio/Documents/akropolis/plateau/Tuile.h \
+  C:/Users/chtio/Documents/akropolis/reglesconstru.h

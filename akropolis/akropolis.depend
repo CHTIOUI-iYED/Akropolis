@@ -168,9 +168,6 @@
 	<iostream>
 	<limits>
 
-1764677682 source:c:\users\r\desktop\lo21-projet\akropolis\exceptions\joueurexception.cpp
-	"JoueurException.h"
-
 1764898136 source:c:\users\r\desktop\lo21-projet\akropolis\jeu\score.cpp
 	"Score.h"
 

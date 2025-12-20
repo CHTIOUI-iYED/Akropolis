@@ -5,7 +5,8 @@
 class IllustreConstructeur : public Joueur {
     IaDiff* niveau;
 public:
-    IllustreConstructeur(int longueur, int largeur, int pierres, const std::string& nom, const std::string& niveau);
-    void jouer_tour(Chantier& c, const bool variantes[5]) { niveau->jouer_tour(*this, c, variantes); }
+    IllustreConstructeur(int longueur, int largeur, const std::string& nom, const std::string& niveau, int pierres=0);
+    void jouer_tour(Chantier& c, const std::vector<bool>& variantes) { niveau->jouer_tour(*this, c, variantes); }
+
     ~IllustreConstructeur() { delete niveau; }
 };
