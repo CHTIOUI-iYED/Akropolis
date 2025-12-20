@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 #include "../jeu/Partie.h"
+#include "../jeu/Caretaker.h"
 
 int main()
 {
@@ -21,6 +22,43 @@ int main()
 	//Partie& partie = Partie::get_instance(true, variantes, nom, facile);
 	//partie.jouer();
 	//return 0;
+    std::cout << "=== AKROPOLIS ===\n\n";
+
+    // --- AJOUT : MENU DE DÉPART ---
+    std::cout << "1. Nouvelle Partie\n";
+    std::cout << "2. Charger la derniere sauvegarde\n";
+    std::cout << "> Choix : ";
+
+    int choixMenu;
+    std::cin >> choixMenu;
+    std::cin.ignore(); // Nettoyage buffer indispensable
+
+    // --- CAS CHARGEMENT ---
+    if (choixMenu == 2) {
+        try {
+            Caretaker caretaker;
+            // 1. Lecture du fichier
+            Memento m = caretaker.chargerMemento("sauvegarde.txt");
+
+            // 2. Initialisation "bidon" pour créer l'objet Singleton Partie
+            std::vector<bool> dummyVars(NB_VARIANTES, false);
+            // On lance une partie factice qui sera immédiatement écrasée
+            Partie& partie = Partie::get_instance(true, dummyVars, "JoueurTemp", "facile");
+
+            // 3. On écrase l'état avec la sauvegarde
+            partie.retablirMemento(m);
+
+            // 4. On lance le jeu
+            partie.jouer();
+
+            return 0; // Fin du programme après la partie chargée
+        }
+        catch (std::exception& e) {
+            std::cerr << "/!\\ Erreur de chargement : " << e.what() << std::endl;
+            std::cout << "Lancement d'une nouvelle partie par defaut...\n\n";
+            // Si ça plante, on continue vers le code "Nouvelle Partie" ci-dessous
+        }
+    }
 
         std::vector<bool> variantes;
         variantes.resize(NB_VARIANTES, false);

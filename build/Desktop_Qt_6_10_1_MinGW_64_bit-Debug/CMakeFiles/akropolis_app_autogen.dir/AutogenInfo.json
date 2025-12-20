@@ -334,6 +334,12 @@
 			null
 		],
 		[
+			"C:/Users/chtio/Documents/akropolis/jeu/Caretaker.h",
+			"MU",
+			"BXPN2HZOU7/moc_Caretaker.cpp",
+			null
+		],
+		[
 			"C:/Users/chtio/Documents/akropolis/jeu/IA.h",
 			"MU",
 			"BXPN2HZOU7/moc_IA.cpp",
@@ -361,6 +367,12 @@
 			"C:/Users/chtio/Documents/akropolis/jeu/Score.h",
 			"MU",
 			"BXPN2HZOU7/moc_Score.cpp",
+			null
+		],
+		[
+			"C:/Users/chtio/Documents/akropolis/jeu/momen.h",
+			"MU",
+			"BXPN2HZOU7/moc_momen.cpp",
 			null
 		],
 		[

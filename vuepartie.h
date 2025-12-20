@@ -8,6 +8,7 @@
 #include <QVBoxLayout>
 #include <QGroupBox>
 #include <QComboBox>
+#include <QMessageBox>
 
 
 // --- INCLUSIONS DES SOUS-VUES ---

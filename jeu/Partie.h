@@ -7,6 +7,7 @@
 #include "../plateau/Chantier.h"
 #include "../jeu/IllustreConstructeur.h"
 #include "../jeu/Variante.h"
+#include "momen.h"
 class Partie {
 private:
     static Partie* instance;
@@ -17,6 +18,7 @@ private:
     Chantier* chantier;
     Partie(int j, bool c, const std::vector<bool>& var, const std::vector<std::string>& noms);
     Partie(bool c, const std::vector<bool>& var, const std::string& nom, const std::string& lvl);
+    int indexJoueurCourant;
 
 public:
     Partie(const Partie&) = delete;
@@ -32,5 +34,7 @@ public:
     const std::vector<bool>* get_variantes() const{ return &variantes;}
     std::vector<Joueur*>& get_joueurs() { return joueurs; }
     Chantier* get_chantier() const { return chantier; }
+    Memento creerMemento();
+    void retablirMemento(const Memento& m);
 
 };

@@ -3,7 +3,7 @@
 #include <vector>
 #include <string>
 #include "jeu/Partie.h"
-
+#include "jeu/Caretaker.h"
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
@@ -26,6 +26,7 @@ MainWindow::MainWindow(QWidget *parent)
     // 5. Connexion du Signal (Menu) au Slot (MainWindow)
     // Quand le bouton "Lancer" du menu est cliqué, on exécute onLancerPartie()
     connect(vueMenu, &VueMenu::signalLancerPartie, this, &MainWindow::onLancerPartie);
+    connect(vueMenu, &VueMenu::signalReprendrePartie, this, &MainWindow::chargerPartie);
 }
 
 MainWindow::~MainWindow() {
@@ -94,5 +95,31 @@ void MainWindow::onLancerPartie() {
     }
     catch (...) {
         QMessageBox::critical(this, "Erreur", "Une erreur inconnue est survenue lors du lancement.");
+    }
+}
+// DANS mainwindow.cpp (à la fin)
+
+void MainWindow::chargerPartie() {
+    try {
+        Caretaker caretaker;
+        // 1. Charger le fichier
+        Memento m = caretaker.chargerMemento("savegame_qt.txt");
+
+        // 2. Préparer l'instance unique de Partie (On met des valeurs bidons, elles seront écrasées)
+        std::vector<bool> dummyVars(5, false);
+        Partie& partie = Partie::get_instance(true, dummyVars, "Temp", "facile");
+
+        // 3. Restaurer les vraies données
+        partie.retablirMemento(m);
+
+        // 4. Mettre à jour l'interface graphique (VuePartie) avec les nouvelles données
+        vuePartie->updateInterface();
+
+        // 5. Changer l'écran pour afficher le jeu
+        stackedWidget->setCurrentWidget(vuePartie);
+        // (Note : Si vous n'utilisez pas stackedWidget, mettez setCentralWidget(vuePartie);)
+
+    } catch (std::exception& e) {
+        QMessageBox::warning(this, "Erreur", "Impossible de charger la sauvegarde (fichier introuvable ou corrompu).");
     }
 }

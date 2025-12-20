@@ -148,9 +148,11 @@
   <ItemGroup>
     <ClInclude Include="..\abstract\Construction.h" />
     <ClInclude Include="..\abstract\Quartier.h" />
+    <ClInclude Include="..\jeu\Caretaker.h" />
     <ClInclude Include="..\jeu\IA.h" />
     <ClInclude Include="..\jeu\IllustreConstructeur.h" />
     <ClInclude Include="..\jeu\Joueur.h" />
+    <ClInclude Include="..\jeu\momen.h" />
     <ClInclude Include="..\jeu\Partie.h" />
     <ClInclude Include="..\plateau\Carriere.h" />
     <ClInclude Include="..\plateau\Caserne.h" />

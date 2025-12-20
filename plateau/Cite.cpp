@@ -179,4 +179,108 @@ void Cite::afficher_cite() const {
         std::cout << "\n";
     }
 }
+// --- FONCTION UTILITAIRE POUR RECREER LES CONSTRUCTIONS ---
+// (A placer en haut du fichier Cite.cpp ou en méthode privée)
+static Construction* fabriquerConstruction(std::string type, std::string couleur, int id) {
+    if (type == "carriere") return new Carriere(id);
+    if (type == "Jardin") return new Jardin(id);
+    if (type == "Temple") return new Temple(id);
+    if (type == "Marche") return new Marche(id);
+    if (type == "Caserne") return new Caserne(id);
+    if (type == "Habitation") return new Habitation(id);
+    if (type == "Place") {
+        if (couleur == "bleu") return new Place(id, "bleu", 1);
+        if (couleur == "vert") return new Place(id, "vert", 3);
+        if (couleur == "rouge") return new Place(id, "rouge", 2);
+        if (couleur == "jaune") return new Place(id, "jaune", 2);
+        if (couleur == "violet") return new Place(id, "violet", 2);
+    }
+    return nullptr;
+}
 
+void Cite::sauvegarder(std::ostream& os) const {
+    // 1. Sauvegarde des tuiles/positions temporaires
+    os << position_temporaire.size() << "\n";
+    // (On ne sauvegarde pas le détail temporaire, on l'annulera au chargement pour être propre)
+
+    // 2. Sauvegarde de la carte
+    os << carte.size() << "\n";
+
+    for (const auto& pair : carte) {
+        // Coordonnées
+        os << pair.first.getX() << " " << pair.first.getY() << " ";
+
+        Hexagone* hex = pair.second.get();
+        os << hex->get_etage() << " ";
+
+        if (hex->get_constru() != nullptr) {
+            os << "1 "; // 1 = Contient une construction
+            Construction* c = hex->get_constru();
+            os << c->get_type_construction() << " ";
+            os << c->get_id_mere() << " ";
+
+            // Cas spécial pour les Places qui ont une couleur
+            if (c->get_type_construction() == "Place") {
+                Place* p = dynamic_cast<Place*>(c);
+                os << (p ? p->getCouleur() : "inconnue") << " ";
+            }
+
+            // Cas spécial pour Habitation (points)
+            if (c->get_type_construction() == "Habitation") {
+                Habitation* h = dynamic_cast<Habitation*>(c);
+                os << (h ? h->get_points() : 0) << " ";
+                os << (h ? h->get_id_chaine() : -1) << " ";
+            }
+        }
+        else {
+            os << "0 "; // 0 = Vide
+        }
+        os << "\n";
+    }
+}
+
+void Cite::charger(std::istream& is) {
+    carte.clear();
+    position_temporaire.clear();
+    tuile_temporaire = nullptr;
+
+    int nbPosTemp;
+    is >> nbPosTemp; // On ignore les pos temp pour la sauvegarde
+
+    int nbHexagones;
+    is >> nbHexagones;
+
+    for (int i = 0; i < nbHexagones; ++i) {
+        int x, y, etage, a_constru, id_mere, id_chaine;
+        int hab_points = 0, hab_id_chaine = -1;
+        std::string type, couleur;
+
+        is >> x >> y >> etage >> a_constru;
+
+        auto hex = std::make_unique<Hexagone>();
+        hex->set_etage(etage);
+
+        if (a_constru == 1) {
+            is >> type >> id_mere;
+
+            if (type == "Place") is >> couleur;
+            if (type == "Habitation") is >> hab_points >> hab_id_chaine;
+
+            Construction* c = fabriquerConstruction(type, couleur, id_mere);
+            if (c) {
+                if (type == "Habitation") {
+                    Habitation* h = dynamic_cast<Habitation*>(c);
+                    h->set_points(hab_points);       // Restaure le score
+                    h->set_id_chaine(hab_id_chaine); // Restaure le lien logique
+                }
+                hex->set_constru(c);
+            }
+            hex->set_est_vide(false);
+        }
+        else {
+            hex->set_est_vide(true);
+        }
+
+        carte[{x, y}] = std::move(hex);
+    }
+}

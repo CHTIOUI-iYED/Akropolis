@@ -25,6 +25,7 @@ public:
 
 signals:
     void signalLancerPartie(); // Signal envoyé quand on clique sur "Lancer"
+    void signalReprendrePartie();
 
 private slots:
     // Appelé quand on change une option pour mettre à jour l'affichage (cacher/montrer des noms)

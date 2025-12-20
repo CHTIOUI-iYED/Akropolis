@@ -44,7 +44,7 @@ Chantier::Chantier(int nb_joueurs): element(TUILES_PIOCHE) {
 
     // Cr�ation de toutes les tuiles
     size_t j = 0;
-    for (size_t i = 0; i < 6; i++) {
+    for (size_t i = 0; i < taille_de_pioche; i++) {
         if (j + 2 < element.size()) {
             pioche.push_back(new Tuile(i, element[j], element[j + 1], element[j + 2]));
             j += 3;
@@ -98,4 +98,71 @@ Chantier::~Chantier() {
         delete t;
     for (auto t : tuile_usees)
         delete t;
+}
+// --- HELPER pour convertir string -> TypeConstruction ---
+static TypeConstruction strToEnum(std::string s, std::string col = "") {
+    if (s == "Carriere") return TypeConstruction::K;
+    if (s == "Jardin") return TypeConstruction::J;
+    if (s == "Temple") return TypeConstruction::T;
+    if (s == "Marche") return TypeConstruction::M;
+    if (s == "Caserne") return TypeConstruction::C;
+    if (s == "Habitation") return TypeConstruction::H;
+    if (s == "Place") {
+        if (col == "bleu") return TypeConstruction::PB;
+        if (col == "vert") return TypeConstruction::PV;
+        if (col == "rouge") return TypeConstruction::PR;
+        if (col == "jaune") return TypeConstruction::PJ;
+        if (col == "violet") return TypeConstruction::PP;
+    }
+    return TypeConstruction::K;
+}
+
+void Chantier::sauvegarder(std::ostream& os) const {
+    // On sauvegarde la taille actuelle
+    os << taille_chantier << "\n";
+
+    // On sauvegarde la pioche
+    os << pioche.size() << "\n";
+    for (Tuile* t : pioche) {
+        os << t->get_id() << " "; // ID Tuile
+
+        // On doit sauvegarder les 3 composants de la tuile
+        for (int k = 0; k < 3; ++k) {
+            Construction* c = t->get_constru(k);
+            os << c->get_type_construction() << " ";
+            if (c->get_type_construction() == "Place") {
+                os << dynamic_cast<Place*>(c)->getCouleur() << " ";
+            }
+        }
+        os << "\n";
+    }
+}
+
+void Chantier::charger(std::istream& is) {
+    // Nettoyage complet
+    for (auto t : pioche) delete t;
+    pioche.clear();
+    // (Optionnel: vider tuile_usees si besoin)
+
+    is >> taille_chantier;
+
+    int taille_pioche;
+    is >> taille_pioche;
+
+    for (int i = 0; i < taille_pioche; ++i) {
+        int id;
+        is >> id;
+
+        std::vector<TypeConstruction> types;
+        for (int k = 0; k < 3; ++k) {
+            std::string type, col;
+            is >> type;
+            if (type == "Place") is >> col;
+            types.push_back(strToEnum(type, col));
+        }
+
+        // Reconstruction de la Tuile
+        Tuile* t = new Tuile(id, types[0], types[1], types[2]);
+        pioche.push_back(t);
+    }
 }

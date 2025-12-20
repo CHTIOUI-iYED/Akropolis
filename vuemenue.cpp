@@ -102,6 +102,7 @@ VueMenu::VueMenu(QWidget *parent) : QWidget(parent) {
 
     // Lancement
     connect(btnLancer, &QPushButton::clicked, this, &VueMenu::signalLancerPartie);
+    connect(btnReprendre, &QPushButton::clicked, this, &VueMenu::signalReprendrePartie);
 
     // Initialisation visuelle correcte
     updateAffichageNoms();

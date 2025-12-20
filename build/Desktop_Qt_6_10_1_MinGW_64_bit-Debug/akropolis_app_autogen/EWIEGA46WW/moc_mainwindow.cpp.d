@@ -205,6 +205,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLabel \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLineEdit \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QMainWindow \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/QMessageBox \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QPushButton \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QRadioButton \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/QScrollArea \
@@ -221,6 +222,8 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcheckbox.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcombobox.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qdialog.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgroupbox.h \
@@ -230,6 +233,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlcdnumber.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlineedit.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qmainwindow.h \
+  C:/Qt/6.10.1/mingw_64/include/QtWidgets/qmessagebox.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qpushbutton.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qradiobutton.h \
   C:/Qt/6.10.1/mingw_64/include/QtWidgets/qrubberband.h \
@@ -483,6 +487,7 @@ C:/Users/chtio/Documents/akropolis/build/Desktop_Qt_6_10_1_MinGW_64_bit-Debug/ak
   C:/Users/chtio/Documents/akropolis/jeu/Partie.h \
   C:/Users/chtio/Documents/akropolis/jeu/Score.h \
   C:/Users/chtio/Documents/akropolis/jeu/Variante.h \
+  C:/Users/chtio/Documents/akropolis/jeu/momen.h \
   C:/Users/chtio/Documents/akropolis/plateau/Carriere.h \
   C:/Users/chtio/Documents/akropolis/plateau/Caserne.h \
   C:/Users/chtio/Documents/akropolis/plateau/Chantier.h \

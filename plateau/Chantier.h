@@ -23,4 +23,6 @@ public:
     ~Chantier();
     Chantier(const Chantier&) = delete;
     Chantier& operator=(const Chantier&) = delete;
+    void sauvegarder(std::ostream& os) const;
+    void charger(std::istream& is);
 };

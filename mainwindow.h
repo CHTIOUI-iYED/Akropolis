@@ -16,6 +16,7 @@ public:
 public slots:
     // Slot appelé quand le signal "signalLancerPartie" est émis par le menu
     void onLancerPartie();
+    void chargerPartie();
 
 private:
     // Le widget qui gère les "pages" (Menu -> Jeu)

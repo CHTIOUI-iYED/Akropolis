@@ -5,6 +5,8 @@
 #include <QApplication>
 #include "exceptions/JoueurException.h"
 #include "jeu/IllustreConstructeur.h"
+#include "jeu/Caretaker.h"
+#include "jeu/momen.h"
 
 VuePartie::VuePartie(QWidget *parent) : QWidget(parent) {
 
@@ -143,8 +145,20 @@ void VuePartie::onJoueurVisuelChanged() {
 
 
 void VuePartie::onSauvegarderClicked() {
-    QMessageBox::information(this, "Sauvegarde", "Fonctionnalité de sauvegarde à venir !");
+    // Récupérer l'instance du jeu
+    Partie& partie = Partie::get_instance();
+
+    // Créer le Memento
+    Memento m = partie.creerMemento();
+
+    // Sauvegarder via le Caretaker
+    Caretaker caretaker;
+    caretaker.sauvegarderMemento(m, "savegame_qt.txt");
+
+    // Petit message de confirmation
+    QMessageBox::information(this, "Sauvegarde", "La partie a été sauvegardée avec succès !");
 }
+
 
 void VuePartie::onTuileChantierChoisie(int index) {
     try {

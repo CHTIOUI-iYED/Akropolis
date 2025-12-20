@@ -143,8 +143,8 @@ void Joueur::jouer_tour(Chantier& chantier, const std::vector<bool>& variantes) 
         std::cout << "> Choisir tuile (0-" << chantier.get_taille() - 1 << ") ou 'save'/'quit' : ";
         std::cin >> input;
 
-        if (input == "quit") throw JoueurException("Partie quittée");
-        if (input == "save") throw JoueurException("Partie sauvegardée");
+        if (input == "quit") throw JoueurException("QUIT");
+        if (input == "save") throw JoueurException("SAVE");
 
         try {
             index_tuile = std::stoi(input);
@@ -228,4 +228,20 @@ void Joueur::jouer_tour(Chantier& chantier, const std::vector<bool>& variantes) 
             }
         }
     }
+}
+void Joueur::sauvegarder(std::ostream& os) const {
+    // On utilise un caractère spécial "_" pour remplacer les espaces dans le nom si nécessaire
+    // ou on suppose que le nom n'a pas d'espace pour simplifier.
+    os << nom << "\n";
+    os << nb_pierres << "\n";
+    // Sauvegarder Score si nécessaire (mais score recalculable depuis la Cité)
+    cite->sauvegarder(os);
+}
+
+void Joueur::charger(std::istream& is) {
+    is >> nom;
+    is >> nb_pierres;
+    cite->charger(is);
+    // Recalcul du score après chargement pour être sûr
+    // score.maj_score(cite.get(), variantes); // Nécessite l'accès aux variantes
 }

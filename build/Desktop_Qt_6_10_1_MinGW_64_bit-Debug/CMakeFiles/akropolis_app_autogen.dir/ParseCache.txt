@@ -411,6 +411,7 @@ C:/Users/chtio/Documents/akropolis/vuemenue.h
 C:/Users/chtio/Documents/akropolis/abstract/Quartier.h
 C:/Users/chtio/Documents/akropolis/jeu/IllustreConstructeur.h
 C:/Users/chtio/Documents/akropolis/jeu/Partie.h
+C:/Users/chtio/Documents/akropolis/jeu/Caretaker.h
 C:/Users/chtio/Documents/akropolis/jeu/Joueur.h
 C:/Users/chtio/Documents/akropolis/abstract/Quartier.cpp
 C:/Users/chtio/Documents/akropolis/jeu/IllustreConstructeur.cpp
@@ -418,6 +419,7 @@ C:/Users/chtio/Documents/akropolis/jeu/Partie.cpp
 C:/Users/chtio/Documents/akropolis/vuemenue.cpp
 C:/Users/chtio/Documents/akropolis/jeu/IA.h
 C:/Users/chtio/Documents/akropolis/jeu/Score.h
+C:/Users/chtio/Documents/akropolis/jeu/momen.h
 C:/Users/chtio/Documents/akropolis/mainwindow.h
  mmc:Q_OBJECT
  mdp:C:/Qt/6.10.1/mingw_64/include/QtCore/QList
@@ -625,6 +627,7 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLabel
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLineEdit
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QMainWindow
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QMessageBox
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QPushButton
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QRadioButton
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QScrollArea
@@ -641,6 +644,8 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcheckbox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcombobox.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qdialog.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgroupbox.h
@@ -650,6 +655,7 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlcdnumber.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlineedit.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qmainwindow.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qmessagebox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qpushbutton.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qradiobutton.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qrubberband.h
@@ -904,6 +910,7 @@ C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Users/chtio/Documents/akropolis/jeu/Partie.h
  mdp:C:/Users/chtio/Documents/akropolis/jeu/Score.h
  mdp:C:/Users/chtio/Documents/akropolis/jeu/Variante.h
+ mdp:C:/Users/chtio/Documents/akropolis/jeu/momen.h
  mdp:C:/Users/chtio/Documents/akropolis/mainwindow.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Carriere.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Caserne.h
@@ -2361,6 +2368,7 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QHBoxLayout
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLCDNumber
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QLabel
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QMessageBox
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QPushButton
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QScrollArea
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/QTableWidget
@@ -2374,6 +2382,8 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qabstractspinbox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qboxlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qcombobox.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qdialog.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qdialogbuttonbox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qframe.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgridlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qgroupbox.h
@@ -2381,6 +2391,7 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayout.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlayoutitem.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qlcdnumber.h
+ mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qmessagebox.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qpushbutton.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qrubberband.h
  mdp:C:/Qt/6.10.1/mingw_64/include/QtWidgets/qscrollarea.h
@@ -2633,6 +2644,7 @@ C:/Users/chtio/Documents/akropolis/vuepartie.h
  mdp:C:/Users/chtio/Documents/akropolis/jeu/Partie.h
  mdp:C:/Users/chtio/Documents/akropolis/jeu/Score.h
  mdp:C:/Users/chtio/Documents/akropolis/jeu/Variante.h
+ mdp:C:/Users/chtio/Documents/akropolis/jeu/momen.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Carriere.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Caserne.h
  mdp:C:/Users/chtio/Documents/akropolis/plateau/Chantier.h

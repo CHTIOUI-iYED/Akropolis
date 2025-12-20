@@ -52,6 +52,8 @@ set(PROJECT_SOURCES
         jeu/IA.cpp
         jeu/IllustreConstructeur.h
         jeu/IA.h
+        jeu/momen.h
+        jeu/Caretaker.h
 
         # --- PLATEAU ---
         plateau/Chantier.cpp

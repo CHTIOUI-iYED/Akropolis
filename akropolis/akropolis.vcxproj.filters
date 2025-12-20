@@ -40,6 +40,8 @@
     <ClInclude Include="..\jeu\IA.h" />
     <ClInclude Include="..\jeu\IllustreConstructeur.h" />
     <ClInclude Include="..\reglesconstru.h" />
+    <ClInclude Include="..\jeu\momen.h" />
+    <ClInclude Include="..\jeu\Caretaker.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="akropolis.layout" />

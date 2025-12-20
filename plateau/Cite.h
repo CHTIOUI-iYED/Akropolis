@@ -26,5 +26,7 @@ public:
     const std::map<Coordonnee, std::unique_ptr<Hexagone>>& get_carte() const { return carte; }
     bool contient(const Coordonnee& c) const {return carte.find(c) != carte.end();}
 	~Cite() = default;
+    void sauvegarder(std::ostream& os) const;
+    void charger(std::istream& is);
 
 };

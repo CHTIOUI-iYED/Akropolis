@@ -106,7 +106,7 @@ void Habitation::modifier_points(int valeur){
 
 Habitation* Habitation::trouver_bout_chaine() {
         if (suivante != nullptr) {
-            suivante->trouver_bout_chaine();
+            return suivante->trouver_bout_chaine();
         }else{
             return this;
         }
@@ -114,7 +114,7 @@ Habitation* Habitation::trouver_bout_chaine() {
 
 Habitation* Habitation::trouver_debut_chaine() {
         if (precedente != nullptr) {
-            precedente->trouver_debut_chaine();
+            return precedente->trouver_debut_chaine();
         }else{
             return this;
         }
