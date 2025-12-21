@@ -18,15 +18,11 @@ private:
 
 public:
     Vuehexagone(const Coordonnee& coord,Hexagone* hexa, QWidget* parent = nullptr);
-
     void setConstruction(VueConstruction* c);
-
     bool isSelected() const { return clicked; }
     void setSelected(bool s) { clicked = s; update(); }
-
 signals:
     void hexClicked(int x, int y);
-
 protected:
     void paintEvent(QPaintEvent*) override;
     void mousePressEvent(QMouseEvent* event) override;

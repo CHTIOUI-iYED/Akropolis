@@ -25,7 +25,7 @@ public:
     const std::string& getNom() { return nom; }
     virtual void jouer_tour(Chantier& chantier, const std::vector<bool>& variantes);
     Cite* get_cite() const { return cite.get(); }
-	~Joueur() = default;
+	virtual ~Joueur() = default;
     Joueur(const Joueur&) = delete;
     void set_nb_pierres(int nb) { nb_pierres = nb; }
     int get_nb_pierres() { return nb_pierres; }

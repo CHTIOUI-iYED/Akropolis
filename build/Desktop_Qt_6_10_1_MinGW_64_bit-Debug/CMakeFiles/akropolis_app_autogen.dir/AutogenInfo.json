@@ -358,6 +358,12 @@
 			null
 		],
 		[
+			"C:/Users/chtio/Documents/akropolis/jeu/Memento.h",
+			"MU",
+			"BXPN2HZOU7/moc_Memento.cpp",
+			null
+		],
+		[
 			"C:/Users/chtio/Documents/akropolis/jeu/Partie.h",
 			"MU",
 			"BXPN2HZOU7/moc_Partie.cpp",
@@ -367,12 +373,6 @@
 			"C:/Users/chtio/Documents/akropolis/jeu/Score.h",
 			"MU",
 			"BXPN2HZOU7/moc_Score.cpp",
-			null
-		],
-		[
-			"C:/Users/chtio/Documents/akropolis/jeu/momen.h",
-			"MU",
-			"BXPN2HZOU7/moc_momen.cpp",
 			null
 		],
 		[

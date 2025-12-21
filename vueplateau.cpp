@@ -4,15 +4,11 @@
 #include <algorithm>
 #include "vueconstruction.h"
 
-VuePlateau::VuePlateau(Cite* c, QWidget* parent)
-    : QWidget(parent), cite(c)
+VuePlateau::VuePlateau(Cite* c, QWidget* parent): QWidget(parent), cite(c)
 {
-    // ON AUGMENTE CES VALEURS POUR ÉCARTER LES CASES
-    largeur_hex = 80; // Plus large
-    hauteur_hex = 70; // Plus haut (ratio pointu)
-
+    largeur_hex = 80;
+    hauteur_hex = 70;
     setMinimumSize(800, 600);
-
     if (cite != nullptr) {
         recreerInterface();
     }
@@ -24,7 +20,6 @@ void VuePlateau::setCite(Cite* c) {
 }
 
 void VuePlateau::recreerInterface() {
-    // 1. Nettoyage
     for (auto const& [coord, vue] : vues_hexagones) {
         delete vue;
     }
@@ -33,14 +28,11 @@ void VuePlateau::recreerInterface() {
     emit selectionChanged(0);
 
     if (!cite) return;
-
-    // --- RECUPERATION DES INFOS TEMPORAIRES ---
     // On regarde si une tuile est en cours de placement
     std::vector<Coordonnee> pos_temp = cite->get_position_temporaire();
     Tuile* tuile_temp = cite->get_tuile_temporaire();
     bool mode_temporaire = !pos_temp.empty() && tuile_temp != nullptr;
 
-    // 2. Création
     for (const auto& pair : cite->get_carte()) {
         const Coordonnee& coord = pair.first;
         Hexagone* hexa = pair.second.get();
@@ -50,26 +42,20 @@ void VuePlateau::recreerInterface() {
 
         bool a_affiche_temporaire = false;
 
-        // --- AJOUT : AFFICHAGE TEMPORAIRE ---
-        // Si on est en mode placement, on regarde si CETTE case correspond à la tuile en main
+        // Si on est en mode placement, on regarde si cette case correspond à la tuile en main
         if (mode_temporaire) {
             for (size_t i = 0; i < pos_temp.size(); ++i) {
                 if (pos_temp[i] == coord) {
-                    // Bingo ! C'est une case temporaire, on affiche la construction de la tuile
+                    // Si c'est une case temporaire, on affiche la construction de la tuile
                     VueConstruction* vc = new VueConstruction(tuile_temp->get_constru(i), vue);
-
-                    // On garde TA taille parfaite
                     vc->setFixedSize(largeur_hex, hauteur_hex);
                     vue->setConstruction(vc);
 
                     a_affiche_temporaire = true;
-                    break; // On a trouvé, pas besoin de cherher plus loin
+                    break;
                 }
             }
         }
-
-        // --- AFFICHAGE DE LA TUILE DE DÉPART (TON CODE D'ORIGINE) ---
-        // On ne l'affiche que si on n'a pas déjà affiché une tuile temporaire par dessus
         if (!a_affiche_temporaire) {
             bool est_pose_definitif = !hexa->get_est_vide() && hexa->get_constru() != nullptr;
             if (est_pose_definitif) {
@@ -78,8 +64,6 @@ void VuePlateau::recreerInterface() {
                 vue->setConstruction(vc);
             }
         }
-        // ---------------------------------------
-
         connect(vue, &Vuehexagone::hexClicked, this, &VuePlateau::onHexClicked);
     }
     rafraichir();
@@ -92,26 +76,16 @@ void VuePlateau::rafraichir()
 {
     int margeX = 40;
     int margeY = 40;
-
     for (const auto& pair : vues_hexagones) {
         const Coordonnee& c = pair.first;
         Vuehexagone* vue = pair.second;
-
         int grille_x = c.getX();
         int grille_y = c.getY();
-
-
         int pixelX = margeX + grille_x * (largeur_hex * 0.75);
-
-
         int pixelY = margeY + grille_y * hauteur_hex;
-
-
         if (grille_x % 2 != 0) {
             pixelY += hauteur_hex / 2;
         }
-
-        // 3. Application
         vue->move(pixelX, pixelY);
         vue->resize(largeur_hex, hauteur_hex);
         vue->raise();
@@ -121,10 +95,7 @@ void VuePlateau::rafraichir()
 
 void VuePlateau::onHexClicked(int x, int y) {
     Coordonnee c(x, y);
-
-
     auto it = std::find(selection.begin(), selection.end(), c);
-
     if (it != selection.end()) {
         selection.erase(it);
         vues_hexagones[c]->setSelected(false);

@@ -19,7 +19,7 @@ Chantier::Chantier(int nb_joueurs): element(TUILES_PIOCHE) {
     std::random_device rd;
     std::mt19937 g(rd());
 
-    // 1. On d�coupe en blocs de 3
+    //  On decoupe en blocs de 3
     std::vector<std::array<TypeConstruction, 3>> blocs;
 
        
@@ -31,10 +31,10 @@ Chantier::Chantier(int nb_joueurs): element(TUILES_PIOCHE) {
          blocs.push_back(arr);
         }
 
-     // 2. On m�lange les blocs (pas les �l�ments internes)
+     //  On melange les blocs (pas les elements internes)
      std::shuffle(blocs.begin(), blocs.end(), g);
 
-     // 3. On reconstruit le vecteur
+     //  On reconstruit le vecteur
      int index = 0;
      for (auto& bloc : blocs) {
          element[index++] = bloc[0];
@@ -42,7 +42,7 @@ Chantier::Chantier(int nb_joueurs): element(TUILES_PIOCHE) {
          element[index++] = bloc[2];}
 
 
-    // Cr�ation de toutes les tuiles
+    // Creation de toutes les tuiles
     size_t j = 0;
     for (size_t i = 0; i < taille_de_pioche; i++) {
         if (j + 2 < element.size()) {
@@ -83,7 +83,7 @@ void Chantier::maj_chantier(Tuile* tuile_a_supprimer) {
             taille_chantier--;
         }
         else {
-            // Si le chantier tombe à 1 tuile, on le refill immédiatement
+            // Si le chantier tombe à 1 tuile on le refill
             taille_chantier = taille_max_chantier;
         }
     }
@@ -99,9 +99,9 @@ Chantier::~Chantier() {
     for (auto t : tuile_usees)
         delete t;
 }
-// --- HELPER pour convertir string -> TypeConstruction ---
+//convertir string en TypeConstruction
 static TypeConstruction strToEnum(std::string s, std::string col = "") {
-    if (s == "Carriere") return TypeConstruction::K;
+    if (s == "carriere") return TypeConstruction::K;
     if (s == "Jardin") return TypeConstruction::J;
     if (s == "Temple") return TypeConstruction::T;
     if (s == "Marche") return TypeConstruction::M;
@@ -124,7 +124,7 @@ void Chantier::sauvegarder(std::ostream& os) const {
     // On sauvegarde la pioche
     os << pioche.size() << "\n";
     for (Tuile* t : pioche) {
-        os << t->get_id() << " "; // ID Tuile
+        os << t->get_id() << " "; 
 
         // On doit sauvegarder les 3 composants de la tuile
         for (int k = 0; k < 3; ++k) {
@@ -142,7 +142,6 @@ void Chantier::charger(std::istream& is) {
     // Nettoyage complet
     for (auto t : pioche) delete t;
     pioche.clear();
-    // (Optionnel: vider tuile_usees si besoin)
 
     is >> taille_chantier;
 

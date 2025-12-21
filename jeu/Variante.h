@@ -12,6 +12,8 @@ enum class Variante : std::size_t {
 };
 
 constexpr std::size_t NB_VARIANTES = static_cast<std::size_t>(Variante::Count);
+constexpr char VARIANTE_ABREVIATIONS[] = "HMCTJ";
+
 
 constexpr std::size_t idx(Variante v) {
     return static_cast<std::size_t>(v);
@@ -30,20 +32,12 @@ inline const char* to_string(Variante v) {
     }
 }
 
-inline int string_to_variante(const std::string& t, Variante& out) { // Renvoi 1 pour un Quartier, 2 pour une Place et 0 pour une Carrière
-    if (t == "Habitation") { out = Variante::Habitation; return 1; }
-    if (t == "Marche") { out = Variante::Marche;     return 1; }
-    if (t == "Caserne") { out = Variante::Caserne;    return 1; }
-    if (t == "Temple") { out = Variante::Temple;     return 1; }
-    if (t == "Jardin") { out = Variante::Jardin;     return 1; }
+inline void string_to_variante(const std::string& t, Variante& out) {
+    if (t == "Habitation" || t == "bleu") { out = Variante::Habitation; }
+    else if (t == "Marche" || t == "jaune") { out = Variante::Marche; }
+    else if (t == "Caserne" || t == "rouge") { out = Variante::Caserne; }
+    else if (t == "Temple" || t == "violet") { out = Variante::Temple; }
+    else if (t == "Jardin" || t == "vert") { out = Variante::Jardin; }
 
-    if (t == "bleu") { out = Variante::Habitation; return 2; }
-    if (t == "jaune") { out = Variante::Marche;     return 2; }
-    if (t == "rouge") { out = Variante::Caserne;    return 2; }
-    if (t == "violet") { out = Variante::Temple;     return 2; }
-    if (t == "vert") { out = Variante::Jardin;     return 2; }
-
-    if (t == "carriere") { return 0; }
-
-    else { return -1; }
+    else { out = Variante::Count; }
 }

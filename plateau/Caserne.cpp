@@ -2,16 +2,6 @@
 #include <vector>
 #include <iostream>
 
-//Caserne::Caserne(int id) : Quartier(id) {}
-
-//Caserne::Caserne(const Caserne& q) : Quartier(q) {}
-
-/*Caserne& Caserne::operator=(const Caserne& q) {
-    if (this != &q) {
-        Quartier::operator=(q);
-    }
-    return *this;
-}*/
 
 bool Caserne::est_valide(const std::vector<Construction*>& voisins) const {
     for (Construction* c : voisins) {

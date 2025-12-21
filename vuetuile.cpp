@@ -9,18 +9,14 @@ VueTuile::VueTuile(Tuile* t, QWidget *parent) : QWidget(parent), tuileModele(t) 
     estSelectionnee = false;
     setFixedSize(100, 100);
 
-    // --- Placement des 3 hexagones ---
+    // Placement des 3 hexagones
     for(int i=0; i<3; ++i) {
         Construction* c = (t != nullptr) ? t->get_constru(i) : nullptr;
         VueConstruction* vh = new VueConstruction(c, this);
         vh->setFixedSize(50, 44);
-
-        // IMPORTANT : Rend l'image transparente au clic pour que VueTuile reçoive l'événement
         vh->setAttribute(Qt::WA_TransparentForMouseEvents);
-
         int margeX = 5;
         int margeY = 5;
-
         if (i == 0) vh->move(margeX, margeY);
         else if (i == 1) vh->move(margeX, margeY + 44);
         else if (i == 2) vh->move(margeX + 37, margeY + 22);
@@ -39,18 +35,15 @@ void VueTuile::mousePressEvent(QMouseEvent *event) {
 }
 
 void VueTuile::paintEvent(QPaintEvent *event) {
-    // 1. Dessin standard (fond...)
     QWidget::paintEvent(event);
 
-    // 2. Si la tuile est sélectionnée, on dessine le cadre rouge
+    // Si la tuile est sélectionnée, on dessine le cadre rouge
     if (estSelectionnee) {
         QPainter painter(this);
-        QPen pen(Qt::red);   // Couleur Rouge
-        pen.setWidth(4);     // Epaisseur 4px
+        QPen pen(Qt::red);
+        pen.setWidth(4);
         painter.setPen(pen);
-        painter.setBrush(Qt::NoBrush); // Intérieur transparent
-
-        // On dessine le cadre
+        painter.setBrush(Qt::NoBrush);
         painter.drawRect(rect().adjusted(2, 2, -2, -2));
     }
 }

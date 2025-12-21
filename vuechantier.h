@@ -21,5 +21,5 @@ private slots:
 
 private:
     QHBoxLayout* layoutChantier;
-    std::vector<VueTuile*> listeVueTuiles; // Liste pour gérer l'affichage rouge
+    std::vector<VueTuile*> listeVueTuiles;
 };

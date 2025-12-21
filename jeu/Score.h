@@ -16,7 +16,7 @@ public:
         reset_score();
     }
 
-    // ------------------ Points quartiers ------------------
+    //  Points quartiers
 
     void reset_points_quartiers() {
         points_quartiers.fill(0);
@@ -30,7 +30,7 @@ public:
         return points_quartiers;
     }
 
-    // ------------------ Étoiles places ------------------
+    //  Étoiles places
 
     void reset_etoiles_places() {
         etoiles_places.fill(0);
@@ -44,7 +44,7 @@ public:
         return etoiles_places;
     }
 
-    // ------------------ Score global ------------------
+    // Score global
 
     void reset_score() {
         valeur_score = 0;
@@ -52,8 +52,7 @@ public:
         reset_etoiles_places();
     }
 
-    void maj_score(const Cite* cite,
-                   const std::vector<bool>& variantes);
+    void maj_score(const Cite* cite, const std::vector<bool>& variantes, int nb_pierres);
 
     int get_valeur_score() const { return valeur_score; }
     void set_valeur_score(int val) { valeur_score = val; }

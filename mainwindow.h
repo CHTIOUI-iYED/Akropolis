@@ -14,15 +14,14 @@ public:
     ~MainWindow();
 
 public slots:
-    // Slot appelé quand le signal "signalLancerPartie" est émis par le menu
     void onLancerPartie();
     void chargerPartie();
 
 private:
-    // Le widget qui gère les "pages" (Menu -> Jeu)
+    // Le widget qui gère les pages de menu vers jeu)
     QStackedWidget* stackedWidget;
 
-    // Tes deux écrans principaux
+    // Les deux écrans principaux
     VueMenu* vueMenu;
     VuePartie* vuePartie;
 };

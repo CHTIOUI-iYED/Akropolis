@@ -28,6 +28,6 @@ inline std::string couleur_par_tuile(int id_tuile) {
         "\033[1;31m", "\033[1;32m", "\033[1;33m", "\033[1;34m",
         "\033[1;35m", "\033[1;36m", "\033[1;37m"
     };
-    if (id_tuile < 0) return "\033[0m"; // hex vide ou non defini
+    if (id_tuile < 0) return "\033[0m"; // hexagone vide ou non defini
     return couleurs[id_tuile % couleurs.size()];
 }

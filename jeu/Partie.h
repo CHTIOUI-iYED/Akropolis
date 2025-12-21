@@ -7,7 +7,7 @@
 #include "../plateau/Chantier.h"
 #include "../jeu/IllustreConstructeur.h"
 #include "../jeu/Variante.h"
-#include "momen.h"
+#include "Memento.h"
 class Partie {
 private:
     static Partie* instance;
@@ -36,5 +36,6 @@ public:
     Chantier* get_chantier() const { return chantier; }
     Memento creerMemento();
     void retablirMemento(const Memento& m);
-
+    int get_index_joueur_courant() const { return indexJoueurCourant; }
+    void set_index_joueur_courant(int i) { indexJoueurCourant = i; }
 };

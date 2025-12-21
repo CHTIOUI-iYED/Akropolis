@@ -13,7 +13,7 @@ int appartient(const std::vector<Coordonnee>& vec, Coordonnee element) {
     return -1;
 }
 
-void Score::maj_score(const Cite* cite, const std::vector<bool>& variantes) {
+void Score::maj_score(const Cite* cite, const std::vector<bool>& variantes,int nb_pierres) {
 
     this->reset_score();
 
@@ -41,12 +41,13 @@ void Score::maj_score(const Cite* cite, const std::vector<bool>& variantes) {
 
         if (constr) {
             Variante v;
-
-            if (string_to_variante(constr->get_type_construction(), v) == 1) {
+            string_to_variante(constr->get_type_construction(), v);
+            Quartier* quart = dynamic_cast<Quartier*>(constr);
+            if (quart) {
 
                 // Cas spécial pour Habitation
                 if (v == Variante::Habitation) {
-                    Habitation* h = dynamic_cast<Habitation*>(constr);
+                    Habitation* h = dynamic_cast<Habitation*>(quart);
 
                     if (h->get_points() >= points_quartiers[idx(v)]) {
                         points_quartiers[idx(v)] = h->get_points();
@@ -57,41 +58,39 @@ void Score::maj_score(const Cite* cite, const std::vector<bool>& variantes) {
                         }
                     }
                 }
-                    // Autres cas :
+                // Autres cas :
                 else {
-                    if (constr->est_valide(cite->get_voisins(coord))) {
+                    if (quart->est_valide(cite->get_voisins(coord))) {
                         incrementer_points_quartiers(v, etage);
 
-                        if (constr->est_valide_variante(cite->get_voisins(coord), etage)
+                        if (quart->est_valide_variante(cite->get_voisins(coord), etage)
                             && variantes[idx(v)]) {
                             incrementer_points_quartiers(v, etage);
                         }
                     }
                 }
-            }else if (string_to_variante(constr->get_type_construction(), v) == 0){
-                 //Carriere, ne rien faire
             }
-            else{ 
+
+            else {
                 Place* place = dynamic_cast<Place*>(constr);
-                if (string_to_variante(place->getCouleur(), v) == 2){
+                if (place) {
+                    string_to_variante(place->getCouleur(), v);
                     incrementer_etoiles_places(v, place->getNbEtoiles());
-                }
-                else {
-                    // Construction inconnue, ne rien faire
                 }
             }
         }
     }
 
-    for (int i = 0; i < NB_VARIANTES; i++) {
+    for (size_t i = 0; i < NB_VARIANTES; i++) {
         valeur_score += points_quartiers[i] * etoiles_places[i]; //Calcul du score final
     }
+    valeur_score += nb_pierres;
 }
 
 
 void Score::afficher_score() const {
     const int colw = 9;
-    const std::string cols = "HMCTJ";
+    const std::string cols(VARIANTE_ABREVIATIONS);
 
     auto print_border = [&]() {
         std::cout << "+";

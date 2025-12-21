@@ -8,18 +8,18 @@ VueMenu::VueMenu(QWidget *parent) : QWidget(parent) {
     // Layout principal vertical
     QVBoxLayout* mainLayout = new QVBoxLayout(this);
     mainLayout->setSpacing(10);
-    mainLayout->setContentsMargins(50, 20, 50, 20); // Marges pour centrer un peu
+    mainLayout->setContentsMargins(50, 20, 50, 20);
 
-    // 1. Titre
+    // Titre
     titreJeu = new QLabel("AKROPOLIS");
     titreJeu->setAlignment(Qt::AlignCenter);
     titreJeu->setStyleSheet("font-size: 36px; font-weight: bold; color: #d35400; margin-bottom: 20px;");
     mainLayout->addWidget(titreJeu);
 
-    // 2. Groupe Mode Solo
-    groupModeSolo = new QGroupBox("Mode Solo (Contre l'Illustre Architecte)");
+    // Groupe mode solo
+    groupModeSolo = new QGroupBox("Mode Solo");
     groupModeSolo->setCheckable(true);
-    groupModeSolo->setChecked(false); // Par défaut désactivé (Mode Multi)
+    groupModeSolo->setChecked(false);
 
     QHBoxLayout* layoutSolo = new QHBoxLayout(groupModeSolo);
     radioSoloFacile = new QRadioButton("Facile");
@@ -33,14 +33,13 @@ VueMenu::VueMenu(QWidget *parent) : QWidget(parent) {
 
     mainLayout->addWidget(groupModeSolo);
 
-    // 3. Groupe Nombre de Joueurs
-    groupNbJoueurs = new QGroupBox("Nombre de joueurs (Humains)");
+    groupNbJoueurs = new QGroupBox("Nombre de joueurs");
     QHBoxLayout* layoutNb = new QHBoxLayout(groupNbJoueurs);
 
     radio2Joueurs = new QRadioButton("2");
     radio3Joueurs = new QRadioButton("3");
     radio4Joueurs = new QRadioButton("4");
-    radio2Joueurs->setChecked(true); // Par défaut 2 joueurs
+    radio2Joueurs->setChecked(true);
 
     layoutNb->addWidget(radio2Joueurs);
     layoutNb->addWidget(radio3Joueurs);
@@ -48,11 +47,10 @@ VueMenu::VueMenu(QWidget *parent) : QWidget(parent) {
 
     mainLayout->addWidget(groupNbJoueurs);
 
-    // 4. Groupe Noms des Joueurs (DYNAMIQUE)
-    groupNoms = new QGroupBox("Identité des Architectes");
+    // Groupe Noms des Joueurs
+    groupNoms = new QGroupBox("Identité des joueurs");
     layoutNoms = new QVBoxLayout(groupNoms);
 
-    // On crée 4 champs, mais on en cachera certains selon le choix
     for(int i = 0; i < 4; ++i) {
         QLineEdit* edit = new QLineEdit();
         edit->setPlaceholderText(QString("Nom du Joueur %1").arg(i + 1));
@@ -61,8 +59,7 @@ VueMenu::VueMenu(QWidget *parent) : QWidget(parent) {
     }
     mainLayout->addWidget(groupNoms);
 
-    // 5. Groupe Variantes (5 Checkboxes)
-    groupVariantes = new QGroupBox("Variantes de jeu");
+    groupVariantes = new QGroupBox("Variantes du jeu");
     QVBoxLayout* layoutVar = new QVBoxLayout(groupVariantes);
 
     QStringList nomsVariantes = {
@@ -80,21 +77,19 @@ VueMenu::VueMenu(QWidget *parent) : QWidget(parent) {
     }
     mainLayout->addWidget(groupVariantes);
 
-    // 6. Boutons d'action
-    btnLancer = new QPushButton("LANCER LA PARTIE");
+    // Boutons d'action
+    btnLancer = new QPushButton("Lancer une nouvelle partie");
     btnLancer->setMinimumHeight(50);
     btnLancer->setCursor(Qt::PointingHandCursor);
     btnLancer->setStyleSheet("background-color: #27ae60; color: white; font-size: 18px; font-weight: bold; border-radius: 5px;");
 
-    btnReprendre = new QPushButton("Reprendre une partie (Sauvegarde)");
+    btnReprendre = new QPushButton("Reprendre une partie sauvegardée");
 
     mainLayout->addWidget(btnLancer);
     mainLayout->addWidget(btnReprendre);
-    mainLayout->addStretch(); // Pousse tout vers le haut
+    mainLayout->addStretch();
 
-    // --- Connexions ---
-
-    // Mise à jour dynamique de l'interface
+    // Mise à jour de l'interface
     connect(groupModeSolo, &QGroupBox::toggled, this, &VueMenu::onConfigurationChanged);
     connect(radio2Joueurs, &QRadioButton::toggled, this, &VueMenu::onConfigurationChanged);
     connect(radio3Joueurs, &QRadioButton::toggled, this, &VueMenu::onConfigurationChanged);
@@ -117,34 +112,27 @@ void VueMenu::updateAffichageNoms() {
     int nbJoueursVoulus = 2;
 
     if (isSolo) {
-        // En solo, on joue contre l'IA, donc 1 seul joueur humain à saisir
-        groupNbJoueurs->setEnabled(false); // On grise le choix 2/3/4 joueurs
+        groupNbJoueurs->setEnabled(false);
         nbJoueursVoulus = 1;
     } else {
-        // En multi, on active le choix
         groupNbJoueurs->setEnabled(true);
         if (radio3Joueurs->isChecked()) nbJoueursVoulus = 3;
         else if (radio4Joueurs->isChecked()) nbJoueursVoulus = 4;
         else nbJoueursVoulus = 2;
     }
-
-    // On affiche ou cache les champs de texte
     for(int i = 0; i < listeEditsNoms.size(); ++i) {
         if (i < nbJoueursVoulus) {
             listeEditsNoms[i]->setVisible(true);
-            // Petit bonus UX : changer le placeholder si c'est solo
-            listeEditsNoms[i]->setPlaceholderText(isSolo ? "Votre Nom (vs IA)" : QString("Nom du Joueur %1").arg(i + 1));
+            listeEditsNoms[i]->setPlaceholderText(isSolo ? "Votre Nom " : QString("Nom du Joueur %1").arg(i + 1));
         } else {
             listeEditsNoms[i]->setVisible(false);
-            listeEditsNoms[i]->clear(); // On nettoie pour éviter des bugs
+            listeEditsNoms[i]->clear();
         }
     }
 }
 
-// --- Implémentation des Getters ---
-
 int VueMenu::getNbJoueurs() const {
-    if (groupModeSolo->isChecked()) return 2; // Solo = 1 Humain + 1 IA = 2 joueurs logiques pour le moteur
+    if (groupModeSolo->isChecked()) return 2;
     if (radio3Joueurs->isChecked()) return 3;
     if (radio4Joueurs->isChecked()) return 4;
     return 2;
@@ -168,7 +156,7 @@ QVector<bool> VueMenu::getVariantes() const {
     for(auto cb : listeCheckVariantes) {
         result.push_back(cb->isChecked());
     }
-    return result; // Retourne {true, false, true...} pour les 5 variantes
+    return result;
 }
 
 bool VueMenu::isModeSolo() const {
@@ -178,5 +166,5 @@ bool VueMenu::isModeSolo() const {
 int VueMenu::getNiveauDifficulte() const {
     if (radioSoloDifficile->isChecked()) return 2;
     if (radioSoloMoyen->isChecked()) return 1;
-    return 0; // Facile
+    return 0;
 }

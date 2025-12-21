@@ -19,7 +19,7 @@ Construction* Tuile::creerConstruction(TypeConstruction t)
     case TypeConstruction::PP: return new Place(id_tuile, "violet", 2);
 
     }
-    return nullptr; // ne devrait jamais arriver
+    return nullptr; 
 }
 
 

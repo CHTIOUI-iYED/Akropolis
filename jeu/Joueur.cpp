@@ -2,6 +2,7 @@
 #include <vector>
 #include <set>
 #include <iostream>
+#include <algorithm>
 
 void Joueur::confirmer_emplacement(Chantier& chantier){
     for (size_t i = 0; i < cite->get_position_temporaire().size(); i++) {
@@ -216,7 +217,7 @@ void Joueur::jouer_tour(Chantier& chantier, const std::vector<bool>& variantes) 
                 else if (input == "confirmer" || input == "c") {
                     confirmer_emplacement(chantier);
                     debiter_pierres(index_tuile);
-                    get_score().maj_score(cite, variantes);
+                    get_score().maj_score(cite, variantes,nb_pierres);
                     std::cout << "Coup valide !" << std::endl;
                     choix_action_termine = true;
                     placement_confirme = true;
@@ -230,18 +231,23 @@ void Joueur::jouer_tour(Chantier& chantier, const std::vector<bool>& variantes) 
     }
 }
 void Joueur::sauvegarder(std::ostream& os) const {
-    // On utilise un caractère spécial "_" pour remplacer les espaces dans le nom si nécessaire
-    // ou on suppose que le nom n'a pas d'espace pour simplifier.
-    os << nom << "\n";
+    std::string nom_safe = nom;
+    if (nom_safe.empty()) nom_safe = "Joueur_Inconnu";
+    std::replace(nom_safe.begin(), nom_safe.end(), ' ', '_');
+
+    os << nom_safe << "\n";
     os << nb_pierres << "\n";
-    // Sauvegarder Score si nécessaire (mais score recalculable depuis la Cité)
     cite->sauvegarder(os);
 }
 
 void Joueur::charger(std::istream& is) {
     is >> nom;
+    std::replace(nom.begin(), nom.end(), '_', ' ');
+
     is >> nb_pierres;
+    if (is.fail()) {
+        nb_pierres = 0;
+    }
+
     cite->charger(is);
-    // Recalcul du score après chargement pour être sûr
-    // score.maj_score(cite.get(), variantes); // Nécessite l'accès aux variantes
 }

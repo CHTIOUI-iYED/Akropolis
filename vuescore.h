@@ -3,7 +3,7 @@
 #include <QTableWidget>
 #include <QLabel>
 #include <QVBoxLayout>
-#include "jeu/Joueur.h" // Pour accéder aux scores
+#include "jeu/Joueur.h"
 
 class VueScore : public QWidget {
     Q_OBJECT
@@ -11,7 +11,6 @@ class VueScore : public QWidget {
 public:
     explicit VueScore(QWidget *parent = nullptr);
 
-    // Méthode pour mettre à jour l'affichage selon le joueur
     void updateScore(Joueur* joueur);
 
 private:

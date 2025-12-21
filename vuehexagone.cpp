@@ -4,10 +4,7 @@
 #define _USE_MATH_DEFINES
 #include <cmath>
 
-Vuehexagone::Vuehexagone(const Coordonnee& coord, Hexagone* hexa, QWidget* parent)
-    : QWidget(parent), x_coord(coord.getX()), y_coord(coord.getY()), hexagone(hexa){
-
-    // Taille par défaut
+Vuehexagone::Vuehexagone(const Coordonnee& coord, Hexagone* hexa, QWidget* parent): QWidget(parent), x_coord(coord.getX()), y_coord(coord.getY()), hexagone(hexa){
     setMinimumSize(80, 80);
     clicked = false;
 }
@@ -16,15 +13,10 @@ void Vuehexagone::paintEvent(QPaintEvent*)
 {
     QPainter painter(this);
     painter.setRenderHint(QPainter::Antialiasing);
-
-    // Taille de la "boite" donnée par le plateau (70x80)
     double w = width();
     double h = height();
     QPointF center(w / 2.0, h / 2.0);
-
-
     double rayon = (h / 2.0) - 8;
-
     QPolygonF hex;
     for (int i = 0; i < 6; i++) {
         double angle_deg = 60 * i;
@@ -33,7 +25,6 @@ void Vuehexagone::paintEvent(QPaintEvent*)
                        center.y() + rayon * sin(angle_rad));
     }
 
-    // Le reste ne change pas...
     if (clicked)
         painter.setPen(QPen(Qt::red, 3));
     else
@@ -41,8 +32,6 @@ void Vuehexagone::paintEvent(QPaintEvent*)
 
     painter.setBrush(QColor(220, 220, 220));
     painter.drawPolygon(hex);
-
-    // ... (Code de l'étage inchangé) ...
     int etage = hexagone->get_etage();
     if (etage > 0) {
         painter.setPen(Qt::black);
@@ -52,20 +41,9 @@ void Vuehexagone::paintEvent(QPaintEvent*)
     }
     painter.setBrush(QColor(220, 220, 220));
     painter.drawPolygon(hex);
-
-    // ---- DEBUG : AFFICHE LES COORDONNEES ----
     painter.setPen(Qt::black);
-    // Police plus petite pour que ça rentre
     painter.setFont(QFont("Arial", 8));
-
-    QRect rect(
-        center.x() - 20,
-        center.y() - 10,
-        40,
-        20
-        );
-
-    // ON AFFICHE X et Y AU LIEU DE L'ETAGE
+    QRect rect(center.x() - 20, center.y() - 10, 40, 20);
     QString debugCoord = QString("%1,%2").arg(x_coord).arg(y_coord);
     painter.drawText(rect, Qt::AlignCenter, debugCoord);
 }
@@ -80,21 +58,11 @@ void Vuehexagone::mousePressEvent(QMouseEvent* event) {
 void Vuehexagone::setConstruction(VueConstruction* c)
 {
     vueConstruction = c;
-
     if (vueConstruction) {
         vueConstruction->setParent(this);
-
-        // centrage manuel
         int size = width() - 10;
-        vueConstruction->setGeometry(
-            (width() / 2 - size / 2)-5,
-            (height() / 2 - size / 2)+10,
-            size,
-            size
-            );
-
+        vueConstruction->setGeometry((width() / 2 - size / 2)-5, (height() / 2 - size / 2)+10, size, size);
         vueConstruction->show();
     }
-
     update();
 }

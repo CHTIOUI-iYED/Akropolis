@@ -7,18 +7,18 @@
 Memento Partie::creerMemento() {
     std::stringstream ss;
 
-    // 1. Données globales
+    //  Données globales
     ss << nb_joueurs << "\n";
-    ss << indexJoueurCourant << "\n"; // Assurez-vous d'avoir cet attribut dans Partie
+    ss << indexJoueurCourant << "\n"; 
 
-    // 2. Variantes
+    //  Variantes
     for (bool b : variantes) ss << b << " ";
     ss << "\n";
 
-    // 3. Chantier
+    // Chantier
     chantier->sauvegarder(ss);
 
-    // 4. Joueurs
+    // Joueurs
     for (Joueur* j : joueurs) {
         // On sauvegarde le type pour savoir si c'est IA ou Humain au chargement
         if (dynamic_cast<IllustreConstructeur*>(j)) ss << "IA ";
@@ -46,7 +46,6 @@ void Partie::retablirMemento(const Memento& m) {
     chantier->charger(ss);
 
     // Restaurer Joueurs
-    // ATTENTION : Il faut vider le vecteur existant et recréer les joueurs
     for (Joueur* j : joueurs) delete j;
     joueurs.clear();
 
@@ -56,18 +55,17 @@ void Partie::retablirMemento(const Memento& m) {
 
         Joueur* j = nullptr;
         if (type == "IA") {
-            // Créer une IA (il faudra peut-être lire le niveau de difficulté aussi)
             j = new IllustreConstructeur(8, 8, "IA", "moyen", 0);
         }
         else {
             j = new Joueur(8, 8, "Tmp", 0);
         }
 
-        j->charger(ss); // Le joueur se remplit lui-même
+        j->charger(ss); 
         joueurs.push_back(j);
     }
     for (auto j : joueurs) {
-        j->get_score().maj_score(j->get_cite(), variantes);
+        j->get_score().maj_score(j->get_cite(), variantes,j->get_nb_pierres());
     }
 }
 
@@ -87,7 +85,6 @@ Partie& Partie::get_instance(bool c, const std::vector<bool>& var, const std::st
 Partie& Partie::get_instance() { return *instance; }
 
 
-//enlever le nombre de joueurs ca ne sert a rien, c'est un size du vecteur joueurs
 Partie::Partie(int j, bool c, const std::vector<bool>& var, const std::vector<std::string>& noms): nb_joueurs(j), courante(c), indexJoueurCourant(0) {
     variantes = var;
     chantier = new Chantier(nb_joueurs);
@@ -118,7 +115,7 @@ Partie::~Partie() {
 bool Partie::setCourante() { courante = true; return courante; }
 int Partie::getNbJoueurs() const { return nb_joueurs; }
 std::vector<Joueur*> Partie::determiner_classement() {
-    for (auto j : joueurs) j->get_score().maj_score(j->get_cite(), *(this->get_variantes()));
+    for (auto j : joueurs) j->get_score().maj_score(j->get_cite(), *(this->get_variantes()), j->get_nb_pierres());
     std::vector<Joueur*> cl = joueurs;
     std::sort(cl.begin(), cl.end(), [](Joueur* a, Joueur* b) { return a->get_score().get_valeur_score() > b->get_score().get_valeur_score(); });
     return cl;
@@ -129,7 +126,8 @@ void Partie::jouer() {
 
         // Boucle principale
         while (courante && !chantier->est_vide()) {
-            for (Joueur* j : joueurs) {
+            for (; indexJoueurCourant < joueurs.size(); ++indexJoueurCourant) {
+                Joueur* j = joueurs[indexJoueurCourant]; 
                 if (!courante) break;
 
                 std::cout << "\n-----------------------------------\n";
@@ -138,23 +136,22 @@ void Partie::jouer() {
 
                 j->get_score().afficher_score();
                 j->get_cite()->afficher_cite();
-                //chantier->afficher_chantier();
 
                 try {
-                    j->jouer_tour(*chantier, variantes);  // variantes passe à Joueur
-                    j->get_score().maj_score(j->get_cite(), variantes);
+                    j->jouer_tour(*chantier, variantes);  
+                    j->get_score().maj_score(j->get_cite(), variantes, j->get_nb_pierres());
                 }
                 catch (const JoueurException& e) {
                     std::string msg = e.what();
 
-                    // CAS 1 : SAUVEGARDE
+                    // SAUVEGARDE
                     if (msg == "SAVE") {
-                        // 1. Sauvegarde
+                        //  Sauvegarde
                         Caretaker caretaker;
                         Memento m = this->creerMemento();
                         caretaker.sauvegarderMemento(m, "sauvegarde.txt");
 
-                        // 2. Demande continuation
+                        // Demande de continuation
                         std::cout << "[Succes] Partie sauvegardee." << std::endl;
                         std::cout << "Voulez-vous continuer a jouer ? (o/n) : ";
                         char rep;
@@ -163,23 +160,22 @@ void Partie::jouer() {
                             courante = false;
                             break;
                         }
-                        // Si 'o', on ne fait rien, la boucle continue et le joueur reprend son tour
+                        // Si o, on ne fait rien, la boucle continue et le joueur reprend son tour
                     }
-                    // CAS 2 : QUITTER
+                    //  QUITTER
                     else if (msg == "QUIT") {
                         courante = false;
                         break;
                     }
-                    // CAS 3 : VRAIE ERREUR DE JEU
                     else {
                         std::cout << "/!\\ Erreur : " << msg << std::endl;
-                        // On ne quitte PAS, le joueur doit pouvoir réessayer
                     }
                 }
                 j->get_score().afficher_score();
                 j->get_cite()->afficher_cite();
                 std::cout << "-----------------------------------\n";
             }
+            indexJoueurCourant = 0;
         }
 
         std::cout << "=== PARTIE TERMINEE ===\n";

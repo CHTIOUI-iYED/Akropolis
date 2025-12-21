@@ -10,14 +10,10 @@
 #include <QComboBox>
 #include <QMessageBox>
 
-
-// --- INCLUSIONS DES SOUS-VUES ---
-// Assure-toi que ces fichiers existent (même vides pour l'instant)
 #include "vueplateau.h"
 #include "vuechantier.h"
 #include "vuescore.h"
 
-// --- INCLUSIONS DU BACKEND ---
 #include "jeu/Partie.h"
 #include "jeu/Joueur.h"
 
@@ -41,18 +37,15 @@ private slots:
     void onJoueurVisuelChanged();
 
 private:
-    // --- 1. LES SOUS-VUES (Les widgets enfants) ---
-    VuePlateau* vuePlateau;   // La zone de gauche (La Cité)
-    VueChantier* vueChantier; // La rivière de tuiles
-    VueScore* vueScore;       // Le tableau des scores
+    VuePlateau* vuePlateau;
+    VueChantier* vueChantier;
+    VueScore* vueScore;
     QPushButton* btnAnnuler;
 
 
-    // --- 2. INFORMATIONS JOUEUR (Haut Droite) ---
     QLabel* labelNomJoueur;
-    QLCDNumber* lcdPierres;   // Afficheur style "digital" pour les pierres
+    QLCDNumber* lcdPierres;
 
-    // --- 3. BOUTONS D'ACTION (Bas Droite) ---
     QPushButton* btnRotation;
     QPushButton* btnConfirmer;
     QComboBox* comboJoueurVisuel;
@@ -62,9 +55,8 @@ private:
     bool tuileEnCoursDePlacement;
     int indexJoueurCourant;
 
-    // --- 4. LAYOUTS (Mise en page) ---
-    QHBoxLayout* layoutPrincipal; // Divise la fenêtre en Gauche | Droite
-    QVBoxLayout* layoutDroit;     // Organise la colonne de droite verticalement
+    QHBoxLayout* layoutPrincipal;
+    QVBoxLayout* layoutDroit;
     QPushButton* btnSauvegarder;
     QPushButton* btnPlacer;
 };

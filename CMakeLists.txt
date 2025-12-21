@@ -41,7 +41,6 @@ set(PROJECT_SOURCES
         vuescore.cpp
         vuescore.h
 
-        # --- JEU ---
         jeu/Partie.cpp
         jeu/Partie.h
         jeu/Joueur.cpp
@@ -52,10 +51,9 @@ set(PROJECT_SOURCES
         jeu/IA.cpp
         jeu/IllustreConstructeur.h
         jeu/IA.h
-        jeu/momen.h
+        jeu/Memento.h
         jeu/Caretaker.h
 
-        # --- PLATEAU ---
         plateau/Chantier.cpp
         plateau/Chantier.h
         plateau/Cite.cpp
@@ -80,13 +78,10 @@ set(PROJECT_SOURCES
         plateau/Place.cpp
         plateau/Carriere.h
 
-
-        # --- ABSTRACT ---
         abstract/Construction.h
         abstract/Quartier.h
         abstract/Quartier.cpp
 
-        # --- EXCEPTIONS ---
         exceptions/JoueurException.h
         exceptions/JoueurException.cpp
 )

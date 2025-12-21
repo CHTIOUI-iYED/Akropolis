@@ -134,12 +134,12 @@ void Habitation::rejoindre_des_chaines(const std::vector<Construction*>& voisins
                             modifier_points(h_voisin->get_points());
                             h_voisin->modifier_points(etage+1);
 
-                            //Fusion en évitant les cycles :
+                            //Fusion en évitant les cycles 
 
                             Habitation* bout1 = trouver_bout_chaine();
                             Habitation* debut2 = h_voisin->trouver_debut_chaine();
 
-                            // Rupture des cycles en bout de chaîne :
+                            // Rupture des cycles en bout de chaîne 
                             if (bout1->suivante) {
                                 bout1->suivante->precedente = nullptr;
                                 bout1->suivante = nullptr;

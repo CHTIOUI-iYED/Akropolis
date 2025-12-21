@@ -89,9 +89,6 @@ void Cite::afficher_cite() const {
 
     int hauteur = (max_y - min_y + 1) * 2 + 2;
 
-    // =============================
-    //   En-têtes X
-    // =============================
     std::cout << "Y\\X|";
     for (int x = min_x; x <= max_x; x++)
         std::cout << std::setw(3) << x << "  ";
@@ -102,7 +99,7 @@ void Cite::afficher_cite() const {
         std::cout << "-----";
     std::cout << "\n";
 
-    //  Boucle principale
+ 
     for (int l = 0; l < hauteur; l++) {
 
         // Affichage axe Y
@@ -143,7 +140,7 @@ void Cite::afficher_cite() const {
 
                 Coordonnee c(x, y_grid);
 
-                // 1) Tuile temporaire 
+                // Tuile temporaire 
                 if (has_temp) {
                     auto it = std::find(position_temporaire.begin(),
                         position_temporaire.end(), c);
@@ -158,7 +155,7 @@ void Cite::afficher_cite() const {
                     }
                 }
 
-                // 2) Hexagone normal
+                // Hexagone normal
                 if (contient(c)) {
                     std::cout << "/";
                     carte.at(c)->afficher_hexagone();
@@ -172,15 +169,14 @@ void Cite::afficher_cite() const {
             }
 
             
-            // BAS DE L’HEXAGONE
+            // bes de l'hexagone
             std::cout << "\\___/";
         }
 
         std::cout << "\n";
     }
 }
-// --- FONCTION UTILITAIRE POUR RECREER LES CONSTRUCTIONS ---
-// (A placer en haut du fichier Cite.cpp ou en méthode privée)
+
 static Construction* fabriquerConstruction(std::string type, std::string couleur, int id) {
     if (type == "carriere") return new Carriere(id);
     if (type == "Jardin") return new Jardin(id);
@@ -199,11 +195,11 @@ static Construction* fabriquerConstruction(std::string type, std::string couleur
 }
 
 void Cite::sauvegarder(std::ostream& os) const {
-    // 1. Sauvegarde des tuiles/positions temporaires
+    // Sauvegarde des tuiles et les positions temporaires
     os << position_temporaire.size() << "\n";
-    // (On ne sauvegarde pas le détail temporaire, on l'annulera au chargement pour être propre)
 
-    // 2. Sauvegarde de la carte
+
+    // Sauvegarde de la carte
     os << carte.size() << "\n";
 
     for (const auto& pair : carte) {
@@ -214,18 +210,15 @@ void Cite::sauvegarder(std::ostream& os) const {
         os << hex->get_etage() << " ";
 
         if (hex->get_constru() != nullptr) {
-            os << "1 "; // 1 = Contient une construction
+            os << "1 "; 
             Construction* c = hex->get_constru();
             os << c->get_type_construction() << " ";
             os << c->get_id_mere() << " ";
-
-            // Cas spécial pour les Places qui ont une couleur
             if (c->get_type_construction() == "Place") {
                 Place* p = dynamic_cast<Place*>(c);
                 os << (p ? p->getCouleur() : "inconnue") << " ";
             }
-
-            // Cas spécial pour Habitation (points)
+ 
             if (c->get_type_construction() == "Habitation") {
                 Habitation* h = dynamic_cast<Habitation*>(c);
                 os << (h ? h->get_points() : 0) << " ";
@@ -233,7 +226,7 @@ void Cite::sauvegarder(std::ostream& os) const {
             }
         }
         else {
-            os << "0 "; // 0 = Vide
+            os << "0 "; 
         }
         os << "\n";
     }

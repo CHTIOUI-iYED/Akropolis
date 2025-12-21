@@ -11,14 +11,13 @@ class VueTuile : public QWidget {
 public:
     explicit VueTuile(Tuile* tuile, QWidget *parent = nullptr);
 
-    // Active ou désactive le cadre rouge de sélection
     void setSelectionnee(bool etat) {
         estSelectionnee = etat;
-        update(); // Force le redessin immédiat
+        update();
     }
 
 signals:
-    void tuileClicked(); // Signal émis lors du clic
+    void tuileClicked();
 
 protected:
     void mousePressEvent(QMouseEvent *event) override;

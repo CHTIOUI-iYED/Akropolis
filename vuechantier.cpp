@@ -26,18 +26,16 @@ VueChantier::VueChantier(QWidget *parent) : QWidget(parent) {
 }
 
 void VueChantier::updateChantier() {
-    // 1. Nettoyage
     QLayoutItem* item;
     while ((item = layoutChantier->takeAt(0)) != nullptr) {
         if (item->widget()) item->widget()->deleteLater();
         delete item;
     }
-    listeVueTuiles.clear(); // On vide la liste
+    listeVueTuiles.clear();
 
     Chantier* chantier = Partie::get_instance().get_chantier();
     if (!chantier) return;
 
-    // 2. Affichage des tuiles
     for (int i = 0; i < chantier->get_taille(); ++i) {
         Tuile* t = chantier->get_tuile(i);
 
@@ -47,16 +45,12 @@ void VueChantier::updateChantier() {
         vlay->setSpacing(2);
 
         VueTuile* vt = new VueTuile(t, this);
-
-        // On stocke la vue dans la liste
         listeVueTuiles.push_back(vt);
 
-        // Connexion du clic
         connect(vt, &VueTuile::tuileClicked, this, [this, i](){
             this->onTuileSelectionnee(i);
         });
 
-        // --- GESTION DU PRIX ---
         int cout = chantier->calculer_cout_piocher_tuile(i);
         QLabel* lblPrix = new QLabel();
 
@@ -65,7 +59,6 @@ void VueChantier::updateChantier() {
             lblPrix->setStyleSheet("color: green; font-weight: bold; font-size: 12px;");
         } else {
             lblPrix->setText(QString("%1 Pierre%2").arg(cout).arg(cout > 1 ? "s" : ""));
-            // ICI : On garde la couleur rouge brique comme tu le souhaitais
             lblPrix->setStyleSheet("color: #c0392b; font-weight: bold; font-size: 12px;");
         }
         lblPrix->setAlignment(Qt::AlignCenter);
@@ -80,16 +73,13 @@ void VueChantier::updateChantier() {
 }
 
 void VueChantier::onTuileSelectionnee(int index) {
-    // 1. On gère l'affichage du CADRE ROUGE (Exclusif)
     for (size_t i = 0; i < listeVueTuiles.size(); ++i) {
         if ((int)i == index) {
-            listeVueTuiles[i]->setSelectionnee(true);  // Celle cliquée s'allume
+            listeVueTuiles[i]->setSelectionnee(true);
         } else {
-            listeVueTuiles[i]->setSelectionnee(false); // Les autres s'éteignent
+            listeVueTuiles[i]->setSelectionnee(false);
         }
     }
-
-    // 2. On notifie VuePartie pour qu'il mette à jour la logique du jeu
     emit tuileSelectionnee(index);
 }
 void VueChantier::forcerSelection(int index) {

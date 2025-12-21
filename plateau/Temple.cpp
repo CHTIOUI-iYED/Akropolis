@@ -2,16 +2,7 @@
 #include <vector>
 #include <iostream>
 
-//Temple::Temple(int id, bool v) : Quartier(id, v) {}
 
-//Temple::Temple(const Temple& q) : Quartier(q) {}
-
-/*Temple& Temple::operator=(const Temple& q) {
-    if (this != &q) {
-        Quartier::operator=(q);
-    }
-    return *this;
-}*/
 
 bool Temple::est_valide(const std::vector<Construction*>& voisins)const {
     for (Construction* voisin : voisins) {

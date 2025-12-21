@@ -24,7 +24,7 @@ void IAFacile::jouer_tour(Joueur&j, Chantier& c, const std::vector<bool>& varian
 }
 
 
-    //prend la tuile la moins chère et la plae au meilleur endroit possible 
+//prend la tuile la moins chère et la plae au meilleur endroit possible 
 void IAMoyen::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& variantes)
 {
     j.choisir_tuile(0, c);
@@ -49,7 +49,7 @@ void IAMoyen::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& varian
                     // simulation
                     Score score_temp = score_initial;
                     j.placer_tuiles_temporairement(c1, c2, c3, tuile_temp);
-                    score_temp.maj_score(j.get_cite(), variantes);
+                    score_temp.maj_score(j.get_cite(), variantes, j.get_nb_pierres());
 
                     int score_potentiel = score_temp.get_valeur_score();
 
@@ -69,12 +69,11 @@ void IAMoyen::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& varian
 
     if (coup_trouve) {
         // état temporaire = meilleur coup
-        j.get_score().maj_score(j.get_cite(), variantes);
+        j.get_score().maj_score(j.get_cite(), variantes, j.get_nb_pierres());
         j.confirmer_emplacement(c);
         return;
     }
 
-    // aucun coup meilleur → placement par défaut
     j.confirmer_emplacement(c);
 }
 
@@ -84,7 +83,7 @@ void IADifficile::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& va
     bool coup_trouve = false;
     double meilleur_score_combine = -1e9;
 
-    Score score_initial = j.get_score();  // snapshot complet
+	Score score_initial = j.get_score();  // copie du score initial
     Tuile* tuile_initiale = j.get_cite()->get_tuile_temporaire();
 
     const double k_etoiles = 2.0;       
@@ -112,11 +111,11 @@ void IADifficile::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& va
                     if (c3 == c1 || c3 == c2) continue;
 
                     try {
-                        // Simulation sur une copie du score
+						// Simulation sur la copie du score
                         Score score_temp = score_initial;
 
                         j.placer_tuiles_temporairement(c1, c2, c3, tuile_temp);
-                        score_temp.maj_score(j.get_cite(), variantes);
+                        score_temp.maj_score(j.get_cite(), variantes,j.get_nb_pierres());
 
                         const std::array<int, NB_VARIANTES> etoiles = score_temp.get_etoiles_places();
                         const std::array<int, NB_VARIANTES> points_quartiers = score_temp.get_points_quartiers();
@@ -134,7 +133,7 @@ void IADifficile::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& va
                             if (cons && cons->get_type_construction() == "carriere")
                                 gain_pierres++;
 
-                            // Places via la tuile
+                          
                             Construction* constr_tuile = tuile_temp->get_constru(indice);
                             if (constr_tuile && constr_tuile->get_type_construction() == "Place") {
                                 if (Place* place = dynamic_cast<Place*>(constr_tuile)) {
@@ -172,9 +171,6 @@ void IADifficile::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& va
                             // mémoriser le meilleur coup
 
                         }
-
-                        // rollback automatique via snapshot : rien à faire
-
                     }
                     catch (const JoueurException&) {}
                 }
@@ -183,7 +179,7 @@ void IADifficile::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& va
     }
 
     if (coup_trouve) {
-        j.get_score().maj_score(j.get_cite(), variantes);
+        j.get_score().maj_score(j.get_cite(), variantes, j.get_nb_pierres());
         j.confirmer_emplacement(c);  // mise à jour du score réelle
         return;
     }
@@ -191,8 +187,5 @@ void IADifficile::jouer_tour(Joueur& j, Chantier& c, const std::vector<bool>& va
     throw JoueurException("IA bloquée : aucun coup possible");
 }
 
-
-//corrections à apporter
-    //ia difficile: on peut optimiser le nombre de pierres aussi
 
 

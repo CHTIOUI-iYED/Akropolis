@@ -1,5 +1,3 @@
-// akropolis.cpp : Ce fichier contient la fonction 'main'. L'exécution du programme commence et se termine à cet endroit.
-//
 
 #include <iostream>
 #include <vector>
@@ -9,31 +7,18 @@
 
 int main()
 {
-	//bool variantes[5] = { false, false, false, false, false };
-	//std::vector<std::string> noms = { "Alice", "Bob" };
-
-	//// Crée ou récupère l'instance unique
-	//Partie& partie = Partie::get_instance(2, true, variantes, noms);
-
-
-	//bool variantes[5] = { false, false, false, false, false };
-	//const std::string nom= "Alice";
-	//const std::string facile = "moyen";
-	//Partie& partie = Partie::get_instance(true, variantes, nom, facile);
-	//partie.jouer();
-	//return 0;
     std::cout << "=== AKROPOLIS ===\n\n";
 
-    // --- AJOUT : MENU DE DÉPART ---
+    // MENU DE DÉPART 
     std::cout << "1. Nouvelle Partie\n";
     std::cout << "2. Charger la derniere sauvegarde\n";
     std::cout << "> Choix : ";
 
     int choixMenu;
     std::cin >> choixMenu;
-    std::cin.ignore(); // Nettoyage buffer indispensable
+    std::cin.ignore(); // Nettoyage buffer
 
-    // --- CAS CHARGEMENT ---
+    // CAS CHARGEMENT 
     if (choixMenu == 2) {
         try {
             Caretaker caretaker;
@@ -56,7 +41,6 @@ int main()
         catch (std::exception& e) {
             std::cerr << "/!\\ Erreur de chargement : " << e.what() << std::endl;
             std::cout << "Lancement d'une nouvelle partie par defaut...\n\n";
-            // Si ça plante, on continue vers le code "Nouvelle Partie" ci-dessous
         }
     }
 
@@ -68,7 +52,7 @@ int main()
 
         std::cout << "=== AKROPOLIS ===\n\n";
 
-        // --- Mode de jeu ---
+        // Mode de jeu
         std::cout << "Souhaitez-vous jouer en mode solo ? (o/n) : ";
         std::cin >> reponse;
         solo = (reponse == 'o' || reponse == 'O');
@@ -76,7 +60,7 @@ int main()
         std::cin.ignore(); // nettoyage buffer
 
         if (!solo) {
-            // ---------- MULTI ----------
+            // MULTI
             int nb_joueurs;
             std::vector<std::string> noms;
 
@@ -116,7 +100,7 @@ int main()
             partie.jouer();
         }
         else {
-            // ---------- SOLO ----------
+            // SOLO
             std::string nom;
             std::string difficulte;
 
@@ -166,14 +150,3 @@ int main()
         return 0;
     }
 
-
-// Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage
-// Déboguer le programme : F5 ou menu Déboguer > Démarrer le débogage
-
-// Astuces pour bien démarrer : 
-//   1. Utilisez la fenêtre Explorateur de solutions pour ajouter des fichiers et les gérer.
-//   2. Utilisez la fenêtre Team Explorer pour vous connecter au contrôle de code source.
-//   3. Utilisez la fenêtre Sortie pour voir la sortie de la génération et d'autres messages.
-//   4. Utilisez la fenêtre Liste d'erreurs pour voir les erreurs.
-//   5. Accédez à Projet > Ajouter un nouvel élément pour créer des fichiers de code, ou à Projet > Ajouter un élément existant pour ajouter des fichiers de code existants au projet.
-//   6. Pour rouvrir ce projet plus tard, accédez à Fichier > Ouvrir > Projet et sélectionnez le fichier .sln.
