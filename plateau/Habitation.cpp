@@ -35,7 +35,7 @@ void afficher_habitation(Habitation* h) {
 int Habitation::compteur_id_chaine = 0;
 
 bool Habitation::est_valide_variante(const std::vector<Construction*>& voisins, const int etage) const {
-    return (points > 10);
+    return (points >= 10);
 }
 std::string Habitation::get_type_construction() const {
     return "Habitation";

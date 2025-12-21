@@ -3,8 +3,8 @@
 #pragma once
 #include <QWidget>
 #include "vueconstruction.h"
-#include "../plateau/Hexagone.h"
-#include "../plateau/Coordonnee.h"
+#include "plateau/Hexagone.h"
+#include "plateau/Coordonnee.h"
 
 class Vuehexagone : public QWidget {
     Q_OBJECT

@@ -18,7 +18,7 @@ bool Marche::est_valide_variante(const std::vector<Construction*>& voisins, cons
     for (Construction* voisin : voisins) {
         if (voisin != nullptr) {
             Place* p = dynamic_cast<Place*>(voisin);
-            if (p != nullptr && p->getCouleur() == "Rouge") {
+            if (p != nullptr && p->getCouleur() == "Jaune") {
                 return true;
             }
         }

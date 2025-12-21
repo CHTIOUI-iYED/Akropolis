@@ -18,7 +18,7 @@ public slots:
     void chargerPartie();
 
 private:
-    // Le widget qui gère les pages de menu vers jeu)
+    // Le widget qui gère les pages de menu vers jeu
     QStackedWidget* stackedWidget;
 
     // Les deux écrans principaux

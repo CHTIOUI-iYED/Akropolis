@@ -11,6 +11,8 @@ private:
     std::array<int, NB_VARIANTES> points_quartiers{};
     std::array<int, NB_VARIANTES> etoiles_places{};
 
+    void set_valeur_score(int val) { valeur_score = val; }
+
 public:
     Score() : valeur_score(0) {
         reset_score();
@@ -52,10 +54,11 @@ public:
         reset_etoiles_places();
     }
 
-    void maj_score(const Cite* cite, const std::vector<bool>& variantes, int nb_pierres);
+    void maj_score(const Cite* cite, const std::vector<bool>& variantes);
 
     int get_valeur_score() const { return valeur_score; }
-    void set_valeur_score(int val) { valeur_score = val; }
+
+    void ajouter_pierres(int nb) { valeur_score += nb; }
 
     void afficher_score() const;
 };

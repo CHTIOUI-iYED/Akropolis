@@ -31,7 +31,7 @@ VueScore::VueScore(QWidget *parent) : QWidget(parent) {
 void VueScore::updateScore(Joueur* joueur) {
     if (!joueur) return;
     const std::vector<bool>* variantes = Partie::get_instance().get_variantes();
-    if (variantes) joueur->get_score().maj_score(joueur->get_cite(), *variantes,  joueur->get_nb_pierres());
+    if (variantes) joueur->get_score().maj_score(joueur->get_cite(), *variantes);
     Score& s = joueur->get_score();
     QStringList types = {"Habitations", "Marchés", "Casernes", "Temples", "Jardins"};
     for(int i=0; i<5; ++i) {

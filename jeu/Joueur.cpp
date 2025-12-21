@@ -217,7 +217,7 @@ void Joueur::jouer_tour(Chantier& chantier, const std::vector<bool>& variantes) 
                 else if (input == "confirmer" || input == "c") {
                     confirmer_emplacement(chantier);
                     debiter_pierres(index_tuile);
-                    get_score().maj_score(cite, variantes,nb_pierres);
+                    get_score().maj_score(cite, variantes);
                     std::cout << "Coup valide !" << std::endl;
                     choix_action_termine = true;
                     placement_confirme = true;

@@ -3,16 +3,34 @@
   "WorkspaceRootPath": "C:\\Users\\chtio\\Documents\\akropolis\\akropolis\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\reglesconstru.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Score.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Marche.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Marche.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Memento.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\reglesconstru.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5FFBF6D5-54BC-4E07-85FC-6C712650C311}|akropolis.vcxproj|C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Caretaker.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
@@ -25,7 +43,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Bookmark",
@@ -33,7 +51,85 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
+              "Title": "Marche.cpp",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Marche.cpp",
+              "RelativeDocumentMoniker": "..\\plateau\\Marche.cpp",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Marche.cpp",
+              "RelativeToolTip": "..\\plateau\\Marche.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-21T13:42:37.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Marche.h",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Marche.h",
+              "RelativeDocumentMoniker": "..\\plateau\\Marche.h",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Marche.h",
+              "RelativeToolTip": "..\\plateau\\Marche.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-21T13:42:34.776Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Score.cpp",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Score.cpp",
+              "RelativeDocumentMoniker": "..\\jeu\\Score.cpp",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Score.cpp",
+              "RelativeToolTip": "..\\jeu\\Score.cpp",
+              "ViewState": "AgIAACUAAAAAAAAAAAAAADIAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-21T11:23:20.154Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Jardin.h",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.h",
+              "RelativeDocumentMoniker": "..\\plateau\\Jardin.h",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.h",
+              "RelativeToolTip": "..\\plateau\\Jardin.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-21T11:23:16.385Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Joueur.cpp",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.cpp",
+              "RelativeDocumentMoniker": "..\\jeu\\Joueur.cpp",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Joueur.cpp",
+              "RelativeToolTip": "..\\jeu\\Joueur.cpp",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-21T11:22:44.773Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Partie.cpp",
+              "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.cpp",
+              "RelativeDocumentMoniker": "..\\jeu\\Partie.cpp",
+              "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.cpp",
+              "RelativeToolTip": "..\\jeu\\Partie.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-21T02:57:42.884Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "reglesconstru.h",
               "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\reglesconstru.h",
               "RelativeDocumentMoniker": "..\\reglesconstru.h",
@@ -41,12 +137,11 @@
               "RelativeToolTip": "..\\reglesconstru.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-21T02:50:16.779Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-21T02:50:16.779Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "Memento.h",
               "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Memento.h",
               "RelativeDocumentMoniker": "..\\jeu\\Memento.h",
@@ -59,7 +154,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 9,
               "Title": "Partie.h",
               "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Partie.h",
               "RelativeDocumentMoniker": "..\\jeu\\Partie.h",
@@ -67,12 +162,11 @@
               "RelativeToolTip": "..\\jeu\\Partie.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-21T00:29:20.425Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-21T00:29:20.425Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 10,
               "Title": "Caretaker.h",
               "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\jeu\\Caretaker.h",
               "RelativeDocumentMoniker": "..\\jeu\\Caretaker.h",
@@ -80,18 +174,17 @@
               "RelativeToolTip": "..\\jeu\\Caretaker.h",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-12-20T23:06:16.315Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-20T23:06:16.315Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "Jardin.cpp",
               "DocumentMoniker": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.cpp",
               "RelativeDocumentMoniker": "..\\plateau\\Jardin.cpp",
               "ToolTip": "C:\\Users\\chtio\\Documents\\akropolis\\plateau\\Jardin.cpp",
               "RelativeToolTip": "..\\plateau\\Jardin.cpp",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-12-20T22:35:03.21Z",
               "EditorCaption": ""

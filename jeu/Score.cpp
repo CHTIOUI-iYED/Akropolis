@@ -13,7 +13,7 @@ int appartient(const std::vector<Coordonnee>& vec, Coordonnee element) {
     return -1;
 }
 
-void Score::maj_score(const Cite* cite, const std::vector<bool>& variantes,int nb_pierres) {
+void Score::maj_score(const Cite* cite, const std::vector<bool>& variantes) {
 
     this->reset_score();
 
@@ -84,7 +84,6 @@ void Score::maj_score(const Cite* cite, const std::vector<bool>& variantes,int n
     for (size_t i = 0; i < NB_VARIANTES; i++) {
         valeur_score += points_quartiers[i] * etoiles_places[i]; //Calcul du score final
     }
-    valeur_score += nb_pierres;
 }
 
 

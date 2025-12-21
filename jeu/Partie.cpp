@@ -65,7 +65,7 @@ void Partie::retablirMemento(const Memento& m) {
         joueurs.push_back(j);
     }
     for (auto j : joueurs) {
-        j->get_score().maj_score(j->get_cite(), variantes,j->get_nb_pierres());
+        j->get_score().maj_score(j->get_cite(), variantes);
     }
 }
 
@@ -113,9 +113,14 @@ Partie::~Partie() {
 }
 
 bool Partie::setCourante() { courante = true; return courante; }
+
 int Partie::getNbJoueurs() const { return nb_joueurs; }
+
 std::vector<Joueur*> Partie::determiner_classement() {
-    for (auto j : joueurs) j->get_score().maj_score(j->get_cite(), *(this->get_variantes()), j->get_nb_pierres());
+    for (auto j : joueurs) {
+        j->get_score().maj_score(j->get_cite(), *(this->get_variantes()));
+        j->get_score().ajouter_pierres(j->get_nb_pierres());
+    }
     std::vector<Joueur*> cl = joueurs;
     std::sort(cl.begin(), cl.end(), [](Joueur* a, Joueur* b) { return a->get_score().get_valeur_score() > b->get_score().get_valeur_score(); });
     return cl;
@@ -139,7 +144,7 @@ void Partie::jouer() {
 
                 try {
                     j->jouer_tour(*chantier, variantes);  
-                    j->get_score().maj_score(j->get_cite(), variantes, j->get_nb_pierres());
+                    j->get_score().maj_score(j->get_cite(), variantes);
                 }
                 catch (const JoueurException& e) {
                     std::string msg = e.what();
