@@ -21,3 +21,5 @@ CMakeFiles/
 # Generated folders
 Debug/
 Release/
+build/
+.vs/
